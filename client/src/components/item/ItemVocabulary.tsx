@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import type { ItemVocabularyTier } from '../../lib/item';
+import { FlipCard } from '../flipcard/FlipCard';
+import { FlipCardRail } from '../flipcard/FlipCardRail';
 
 /**
- * Bộ từ vựng (§8 · US57): 4 bậc cố định xếp dọc, mỗi bậc = tiêu đề phụ H3
- * (`tier_label` từ payload) + lưới từ theo ngôn ngữ đang chọn (term · phiên âm ·
- * giải thích). MVP ticket 08 hiển thị mặt ngữ nghĩa; flipcard 3D + gating (💗/📝)
- * thuộc ticket flipcard riêng.
+ * Bộ từ vựng (§8.699 · US18–19/57): 4 bậc cố định xếp dọc, mỗi bậc = tiêu đề phụ H3
+ * (`tier_label` từ payload) + hàng flipcard (Rail 3–4 / 2 mobile). Mỗi từ lật được:
+ * trước = tên tiếng Việt (`term_vi`) + tag bậc + loa + hint "Lật thẻ"; sau = bản dịch
+ * theo ngôn ngữ đang chọn + phiên âm + giải thích + 💗/📝 (gating — popup login ticket 12).
  */
 export function ItemVocabulary({
   vocabulary,
@@ -32,15 +34,20 @@ export function ItemVocabulary({
               </span>
               {tier.tier_label}
             </h3>
-            <ul className="item-vocab__words">
+            <FlipCardRail label={tier.tier_label}>
               {tier.words.map((word, index) => (
-                <li className="word-card" key={`${tier.tier}-${index}`}>
-                  <span className="word-card__term">{word.term}</span>
-                  <span className="word-card__phonetic">{word.phonetic}</span>
-                  <p className="word-card__gloss">{word.explanation}</p>
+                <li className="flipcard-rail__item" key={`${tier.tier}-${index}`}>
+                  <FlipCard
+                    tag={tier.tier_label}
+                    title={word.term_vi}
+                    audioLabel={word.term_vi}
+                    translation={word.term}
+                    phonetic={word.phonetic}
+                    explanation={word.explanation}
+                  />
                 </li>
               ))}
-            </ul>
+            </FlipCardRail>
           </div>
         ))}
       </div>

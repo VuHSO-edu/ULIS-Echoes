@@ -74,6 +74,15 @@ export const ko = {
       retry: '다시 시도',
       tabAria: '언어: {{name}}',
     },
+    flipcard: {
+      reverse: '카드 뒤집기',
+      save: '내 라이브러리에 저장',
+      saved: '내 라이브러리에 저장됨',
+      note: '메모',
+      prev: '이전 카드 — {{label}}',
+      next: '다음 카드 — {{label}}',
+      demo: '사용해 보기',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

@@ -74,6 +74,15 @@ export const zh = {
       retry: '重试',
       tabAria: '语言：{{name}}',
     },
+    flipcard: {
+      reverse: '翻卡',
+      save: '保存到我的学习库',
+      saved: '已保存到我的学习库',
+      note: '笔记',
+      prev: '上一张卡 — {{label}}',
+      next: '下一张卡 — {{label}}',
+      demo: '试试',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

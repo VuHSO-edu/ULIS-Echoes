@@ -74,6 +74,15 @@ export const ja = {
       retry: '再試行',
       tabAria: '言語: {{name}}',
     },
+    flipcard: {
+      reverse: 'カードをめくる',
+      save: 'マイライブラリに保存',
+      saved: 'マイライブラリに保存済み',
+      note: 'メモ',
+      prev: '前のカード — {{label}}',
+      next: '次のカード — {{label}}',
+      demo: '試してみる',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

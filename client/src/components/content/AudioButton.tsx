@@ -7,6 +7,8 @@ interface AudioButtonProps {
   /** Nhãn âm thanh phát (tên item theo locale hiện tại) */
   label: string;
   className?: string;
+  /** Kiểm soát focus (flipcard ẩn mặt loa khi đã lật — tránh tab vào aria-hidden) */
+  tabIndex?: number;
 }
 
 /**
@@ -15,7 +17,7 @@ interface AudioButtonProps {
  * Trạng thái: ready ↔ playing; khi có file TTS thật sẽ thay bằng state loading/error
  * + toast "Âm thanh chưa sẵn sàng" (components/Toasts — ticket sau).
  */
-export function AudioButton({ label, className }: AudioButtonProps) {
+export function AudioButton({ label, className, tabIndex }: AudioButtonProps) {
   const { t } = useTranslation();
   const [playing, setPlaying] = useState(false);
 
@@ -45,6 +47,7 @@ export function AudioButton({ label, className }: AudioButtonProps) {
       className={`audio-btn${playing ? ' is-playing' : ''}${className ? ` ${className}` : ''}`}
       aria-label={name}
       aria-pressed={playing}
+      tabIndex={tabIndex}
       data-testid="audio-btn"
       onClick={toggle}
     >

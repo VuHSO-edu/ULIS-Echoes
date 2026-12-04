@@ -11,7 +11,10 @@ import { http } from './api';
  */
 
 export interface ItemVocabularyWord {
+  /** Từ theo ngôn ngữ đang xem (bản dịch/long-form theo locale) */
   term: string;
+  /** Tên tiếng Việt gốc — mặt trước flipcard §6.8 (luôn có, mọi locale) */
+  term_vi: string;
   /** Phiên âm theo hệ chữ của ngôn ngữ đang xem (IPA/Pinyin/Romaji/…) */
   phonetic: string;
   explanation: string;

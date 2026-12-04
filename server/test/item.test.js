@@ -113,12 +113,20 @@ test('item: theo locale — tên, phiên âm, từ vựng và nhãn danh mục �
   assert.equal(d.phonetic, 'hé fěn');
   assert.equal(d.category_label, '饮食');
   assert.equal(d.vocabulary[0].words[0].term, '河粉');
+  assert.equal(d.vocabulary[0].words[0].term_vi, 'Phở', 'flipcard cần term_vi (tên tiếng Việt) dù locale khác');
   assert.equal(d.vocabulary[0].words[0].phonetic, 'hé fěn');
   assert.ok(d.vocabulary[0].words[0].explanation.length > 0, 'giải thích theo locale');
 
   const en = await request(app).get('/api/content/items/pho?locale=en');
   assert.equal(en.body.data.name, 'Phở');
   assert.equal(en.body.data.category_label, 'Cuisine');
+  // Mặt trước flipcard = tên tiếng Việt mọi locale (JOIN thêm term_vi luôn có).
+  for (const locale of LOCALES) {
+    const r = await request(app).get(`/api/content/items/pho?locale=${locale}`);
+    const first = r.body.data.vocabulary[0].words[0];
+    assert.ok(first.term_vi && first.term_vi.length > 0, `${locale}: term_vi không rỗng`);
+    assert.equal(first.term_vi, 'Phở', `${locale}: term_vi = tên tiếng Việt gốc`);
+  }
   db.close();
 });
 

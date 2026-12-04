@@ -59,11 +59,15 @@ export function getItem(db, { slug, locale } = {}) {
     .filter((p) => p.length > 0);
 
   // Từ vựng 8–12 từ nhóm 4 bậc cố định (US57): ORDER BY tier → từng bậc liền mạch.
+  // `term_vi` luôn theo bản tiếng Việt (JOIN thêm locale 'vi') — flipcard §6.8
+  // cần mặt trước hiện TÊN TIẾNG VIỆT dù đang xem ở ngôn ngữ khác.
   const vocabRows = db
     .prepare(
-      `SELECT v.tier, v.tier_label_vi, v.sort_order, vl.term, vl.phonetic, vl.explanation
+      `SELECT v.tier, v.tier_label_vi, v.sort_order, vl.term, vl.phonetic, vl.explanation,
+              vlvi.term AS term_vi
          FROM vocabulary v
          JOIN vocabulary_locales vl ON vl.vocabulary_id = v.id AND vl.locale = ?
+         JOIN vocabulary_locales vlvi ON vlvi.vocabulary_id = v.id AND vlvi.locale = 'vi'
         WHERE v.item_id = ?
         ORDER BY v.tier, v.sort_order`,
     )
@@ -76,6 +80,7 @@ export function getItem(db, { slug, locale } = {}) {
     }
     vocabulary[vocabulary.length - 1].words.push({
       term: r.term,
+      term_vi: r.term_vi,
       phonetic: r.phonetic,
       explanation: r.explanation,
     });

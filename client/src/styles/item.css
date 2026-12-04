@@ -196,36 +196,7 @@
   font-weight: var(--weight-head);
   font-variant-numeric: tabular-nums;
 }
-.item-vocab__words {
-  list-style: none;
-  margin: var(--space-md) 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: var(--space-md);
-}
-.word-card {
-  display: grid;
-  gap: var(--space-2xs);
-  padding: var(--space-md);
-  border-radius: var(--radius-m);
-  background-color: var(--surface-raised);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-1);
-}
-.word-card__term {
-  font-weight: var(--weight-strong);
-}
-.word-card__phonetic {
-  font-family: var(--font-ipa);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-.word-card__gloss {
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
+/* Từng bậc = hàng flipcard (FlipCardRail §6.8) — style trong flipcard.css */
 
 /* ---------- Skeleton item (§12.1 — theo shape hình + bài + hàng từ vựng) ---------- */
 .item-skeleton {

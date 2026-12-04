@@ -74,6 +74,15 @@ export const vi = {
       retry: 'Thử lại',
       tabAria: 'Ngôn ngữ: {{name}}',
     },
+    flipcard: {
+      reverse: 'Lật thẻ',
+      save: 'Lưu vào Ôn tập',
+      saved: 'Đã lưu vào Ôn tập',
+      note: 'Ghi chú',
+      prev: 'Thẻ trước — {{label}}',
+      next: 'Thẻ kế tiếp — {{label}}',
+      demo: 'Dùng thử',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

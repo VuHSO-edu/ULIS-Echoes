@@ -74,6 +74,15 @@ export const fr = {
       retry: 'Réessayer',
       tabAria: 'Langue : {{name}}',
     },
+    flipcard: {
+      reverse: 'Retourner la carte',
+      save: 'Enregistrer dans ma bibliothèque',
+      saved: 'Enregistré dans ma bibliothèque',
+      note: 'Note',
+      prev: 'Carte précédente — {{label}}',
+      next: 'Carte suivante — {{label}}',
+      demo: 'Essayer',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

@@ -50,17 +50,17 @@ const viItem: ItemData = {
   ],
   vocabulary: [
     { tier: 1, tier_label: 'Tên gọi & biến thể', words: [
-      { term: 'Phở', phonetic: '/fɤː˧˩/', explanation: 'Món mì nước dùng đặc trưng của Việt Nam.' },
-      { term: 'Phở bò', phonetic: '/fɤː˧˩ ʔɓɔ˨˩/', explanation: 'Biến thể dùng thịt bò.' },
+      { term: 'Phở', term_vi: 'Phở', phonetic: '/fɤː˧˩/', explanation: 'Món mì nước dùng đặc trưng của Việt Nam.' },
+      { term: 'Phở bò', term_vi: 'Phở bò', phonetic: '/fɤː˧˩ ʔɓɔ˨˩/', explanation: 'Biến thể dùng thịt bò.' },
     ] },
     { tier: 2, tier_label: 'Nguyên liệu / thành phần', words: [
-      { term: 'Bánh phở', phonetic: '/ʔɓajŋ̟˧˥ fɤː˧˩/', explanation: 'Sợi bánh dẹt từ bột gạo.' },
+      { term: 'Bánh phở', term_vi: 'Bánh phở', phonetic: '/ʔɓajŋ̟˧˥ fɤː˧˩/', explanation: 'Sợi bánh dẹt từ bột gạo.' },
     ] },
     { tier: 3, tier_label: 'Động từ / đặc tính chế biến', words: [
-      { term: 'Ninh (hầm)', phonetic: '/niŋ˧˧/', explanation: 'Nấu xương ở lửa nhỏ lâu giờ.' },
+      { term: 'Ninh (hầm)', term_vi: 'Ninh (hầm)', phonetic: '/niŋ˧˧/', explanation: 'Nấu xương ở lửa nhỏ lâu giờ.' },
     ] },
     { tier: 4, tier_label: 'Thuật ngữ văn hóa', words: [
-      { term: 'Quán phở bình dân', phonetic: '/kʷaːŋ˧˥ fɤː˧˩ ʔɓiɲ˨˩ z̞ən˧˧/', explanation: 'Hàng quán giản dị trên vỉa hè.' },
+      { term: 'Quán phở bình dân', term_vi: 'Quán phở bình dân', phonetic: '/kʷaːŋ˧˥ fɤː˧˩ ʔɓiɲ˨˩ z̞ən˧˧/', explanation: 'Hàng quán giản dị trên vỉa hè.' },
     ] },
   ],
 };
@@ -81,17 +81,17 @@ const enItem: ItemData = {
   ],
   vocabulary: [
     { tier: 1, tier_label: 'Tên gọi & biến thể', words: [
-      { term: 'Phở', phonetic: '/fəː/', explanation: "Vietnam's signature noodle soup." },
-      { term: 'Beef phở', phonetic: '/biːf fəː/', explanation: 'The beef version.' },
+      { term: 'Phở', term_vi: 'Phở', phonetic: '/fəː/', explanation: "Vietnam's signature noodle soup." },
+      { term: 'Beef phở', term_vi: 'Phở bò', phonetic: '/biːf fəː/', explanation: 'The beef version.' },
     ] },
     { tier: 2, tier_label: 'Nguyên liệu / thành phần', words: [
-      { term: 'Rice noodle', phonetic: 'raɪs ˈnuːdəl', explanation: 'Flat noodles made from rice flour.' },
+      { term: 'Rice noodle', term_vi: 'Bánh phở', phonetic: 'raɪs ˈnuːdəl', explanation: 'Flat noodles made from rice flour.' },
     ] },
     { tier: 3, tier_label: 'Động từ / đặc tính chế biến', words: [
-      { term: 'to simmer', phonetic: 'tə ˈsɪmə', explanation: 'Cooking bones over low heat for hours.' },
+      { term: 'to simmer', term_vi: 'Ninh (hầm)', phonetic: 'tə ˈsɪmə', explanation: 'Cooking bones over low heat for hours.' },
     ] },
     { tier: 4, tier_label: 'Thuật ngữ văn hóa', words: [
-      { term: 'humble phở stall', phonetic: 'ˈhʌmbəl fəː stɔːl', explanation: 'A simple street stall.' },
+      { term: 'humble phở stall', term_vi: 'Quán phở bình dân', phonetic: 'ˈhʌmbəl fəː stɔːl', explanation: 'A simple street stall.' },
     ] },
   ],
 };
@@ -133,9 +133,10 @@ describe('Ticket 08 — Item page /item/:slug', () => {
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
     expect(tabs.map((t) => t.textContent)).toEqual(['VI', 'EN', '中文', '한국어', '日本語', 'FR']);
 
-    // Tên + phiên âm + nút loa cạnh tên (phiên âm lặp giữa title và word-card → getAllByText)
+    // Tên + phiên âm + nút loa cạnh tên (phiên âm lặp giữa title và word-card → getAllByText;
+    // loa mục + loa từng flipcard cùng tên → getAllByRole)
     expect(screen.getAllByText('/fɤː˧˩/').length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'Nghe phát âm: Phở' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Nghe phát âm: Phở' }).length).toBeGreaterThan(0);
 
     // Ảnh slot placeholder type-at-scale (§5.3) hiện tên mục
     const media = container.querySelector<HTMLElement>('.item-media[data-slot="placeholder"]');
@@ -191,9 +192,10 @@ describe('Ticket 08 — Item page /item/:slug', () => {
     const vocab = screen.getByTestId('item-vocab');
     const words = within(vocab).getAllByRole('listitem');
     expect(words).toHaveLength(5); // 2 + 1 + 1 + 1
-    // Mỗi từ hiển thị term + phiên âm + giải thích theo tiếng Việt
+    // Mặt trước flipcard §6.8: tên tiếng Việt là tiêu đề (ảnh placeholder aria-hidden không tính)
     const firstWord = words[0];
-    expect(within(firstWord).getByText('Phở')).toBeInTheDocument();
+    expect(within(firstWord).getByText('Phở', { selector: '.flipcard__title' })).toBeInTheDocument();
+    // Phiên âm + giải thích theo tiếng Việt (mặt sau — aria-hidden tới khi lật)
     expect(within(firstWord).getByText('/fɤː˧˩/')).toBeInTheDocument();
     expect(within(firstWord).getByText('Món mì nước dùng đặc trưng của Việt Nam.')).toBeInTheDocument();
   });
