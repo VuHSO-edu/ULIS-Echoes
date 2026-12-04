@@ -17,6 +17,7 @@ import { ThemeProvider } from './lib/theme';
 import { STORAGE_KEY as LANG_KEY } from './i18n';
 import { THEME_STORAGE_KEY } from './lib/themeService';
 import { fetchCatalog } from './lib/catalog';
+import { fetchItem } from './lib/item';
 
 // Landing (ticket 06) mount MainContentSection → mock catalog để smoke test
 // chrome không phụ thuộc network. Mock KHONG resolve: hành vi loading/data/
@@ -26,8 +27,19 @@ vi.mock('./lib/catalog', () => ({
   fetchCatalog: vi.fn(),
 }));
 
+// ItemPage (ticket 08) mount hook useItem → mock tương tự catalog. Smoketest
+// chỉ cần wrapper `data-testid="item"` + `data-slug`; nội dung/payload được
+// test riêng ở ItemPage.test.tsx.
+vi.mock('./lib/item', () => ({
+  fetchItem: vi.fn(),
+}));
+
 function neverResolve() {
   return new Promise<import('./lib/catalog').CatalogData>(() => {});
+}
+
+function neverResolveItem() {
+  return new Promise<import('./lib/item').ItemData>(() => {});
 }
 
 function renderApp(entry = '/') {
@@ -44,6 +56,8 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
     document.documentElement.dataset.theme = 'light';
     vi.mocked(fetchCatalog).mockReset();
     vi.mocked(fetchCatalog).mockImplementation(neverResolve);
+    vi.mocked(fetchItem).mockReset();
+    vi.mocked(fetchItem).mockImplementation(neverResolveItem);
   });
 
   it('trang chủ render: wordmark + slogan ngắn verbatim + footer', async () => {

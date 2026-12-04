@@ -64,6 +64,16 @@ export const vi = {
       audioStop: 'Dừng phát âm: {{name}}',
       openItem: 'Mở mục {{name}}',
     },
+    item: {
+      breadcrumb: 'Đường dẫn trang',
+      vocabularyTitle: 'Bộ từ vựng',
+      vocabularyNote: '4 bậc gắn ngữ cảnh giới thiệu',
+      imageCaption: 'Ảnh minh họa — chờ cập nhật',
+      loading: 'Đang tải mục',
+      error: 'Không tải được mục này, bạn hãy thử lại sau.',
+      retry: 'Thử lại',
+      tabAria: 'Ngôn ngữ: {{name}}',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

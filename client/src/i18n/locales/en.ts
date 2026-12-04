@@ -64,6 +64,16 @@ export const en = {
       audioStop: 'Stop pronunciation: {{name}}',
       openItem: 'Open item {{name}}',
     },
+    item: {
+      breadcrumb: 'Breadcrumb',
+      vocabularyTitle: 'Vocabulary',
+      vocabularyNote: '4 tiers tied to real introduction context',
+      imageCaption: 'Illustration — coming soon',
+      loading: 'Loading item',
+      error: 'Could not load this item, please try again later.',
+      retry: 'Retry',
+      tabAria: 'Language: {{name}}',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

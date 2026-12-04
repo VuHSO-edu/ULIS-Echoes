@@ -64,6 +64,16 @@ export const ko = {
       audioStop: '발음 멈추기: {{name}}',
       openItem: '항목 열기 {{name}}',
     },
+    item: {
+      breadcrumb: '이동 경로',
+      vocabularyTitle: '어휘',
+      vocabularyNote: '설명 맥락에 맞춘 4단계',
+      imageCaption: '일러스트 — 준비 중',
+      loading: '항목을 불러오는 중',
+      error: '이 항목을 불러오지 못했습니다. 나중에 다시 시도해 주세요.',
+      retry: '다시 시도',
+      tabAria: '언어: {{name}}',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

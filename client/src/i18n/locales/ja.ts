@@ -64,6 +64,16 @@ export const ja = {
       audioStop: '発音を停止: {{name}}',
       openItem: '項目を開く {{name}}',
     },
+    item: {
+      breadcrumb: 'ページの所在',
+      vocabularyTitle: '語彙',
+      vocabularyNote: '紹介の文脈に沿った4つの段階',
+      imageCaption: 'イラスト — 準備中',
+      loading: '項目を読み込み中',
+      error: 'この項目を読み込めませんでした。あとでもう一度お試しください。',
+      retry: '再試行',
+      tabAria: '言語: {{name}}',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

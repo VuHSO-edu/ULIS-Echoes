@@ -1,0 +1,333 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) · pre-emit critique: P5 H4 E5 S4 R5 V5 · waivers: - */
+/* critique: P5 H4 E5 S4 R5 V5 — Item page: breadcrumb · language tabs (underline) · ảnh 16:9 + bài 4 đoạn · từ vựng 4 bậc. */
+
+/* =========================================================================
+   Sắc Việt — item.css: trang chi tiết /item/:slug (ticket 08 · design §8)
+   Breadcrumb body face · tabs underline 2px (F1, không pill) · ảnh slot 16:9
+   type-at-scale (§5.3) trái / prose 64ch 1.65 phải (US56) · từ vựng 4 bậc dọc
+   (US57). Skeleton shimmer 1.6s (§12.1, base.css đã tắt khi reduced-motion).
+   Chỉ transform + opacity cho động tác (10a).
+   ========================================================================= */
+
+.item-page__status {
+  color: var(--text-muted);
+}
+.item-page__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+}
+.item-page__body {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+/* ---------- Breadcrumb (§8 — body face, không wrap, 49b) ---------- */
+.breadcrumb {
+  margin-bottom: var(--space-md);
+}
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+.breadcrumb__sep {
+  color: var(--text-decor);
+}
+.breadcrumb__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.breadcrumb__item--current .breadcrumb__label {
+  color: var(--text-secondary);
+}
+
+/* ---------- Language tabs (§6.10 pattern 1 — underline 2px, không pill) ---------- */
+.item-tabs {
+  display: flex;
+  gap: var(--space-lg);
+  overflow-x: auto;
+  padding-block: var(--space-xs) var(--space-lg);
+}
+.item-tabs__tab {
+  padding-block: var(--space-2xs);
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.item-tabs__tab:hover {
+  color: var(--text-primary);
+}
+.item-tabs__tab:active {
+  color: var(--accent-press);
+}
+.item-tabs__tab.is-active {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent-strong);
+}
+
+/* ---------- Title: tên mục + phiên âm + nút loa (§8 · §6.9) ---------- */
+.item-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.item-title__name {
+  font-size: var(--text-display-s);
+}
+.item-title__phonetic {
+  font-family: var(--font-ipa);
+  font-size: var(--text-lead);
+  color: var(--text-muted);
+}
+.item-title__audio {
+  align-self: center;
+}
+
+/* ---------- Ảnh slot + bài viết (§8 · US56) ---------- */
+.item-article {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.item-media {
+  margin: 0;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background-color: var(--surface-well);
+  color: var(--text-primary);
+}
+.item-media__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.item-media__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Placeholder type-at-scale (§5.3): tên mục serif to trên giấy, không vẽ chủ thể */
+.item-media__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-section);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--text-primary);
+}
+.item-media__caption {
+  padding: var(--space-xs) var(--space-md);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+/* Prose: 64ch · line-height 1.65 (§8) */
+.item-article__prose {
+  max-width: 64ch;
+}
+.item-article__p {
+  position: relative;
+  padding-inline-start: calc(var(--space-lg) + var(--space-sm));
+  line-height: 1.65;
+}
+.item-article__n {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-strong);
+}
+
+/* ---------- Bộ từ vựng 4 bậc (US57) ---------- */
+.item-vocab__title {
+  font-size: var(--text-section);
+}
+.item-vocab__note {
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+}
+.item-vocab__tiers {
+  display: grid;
+  gap: var(--space-xl);
+}
+.item-vocab__tier-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-title);
+}
+.item-vocab__tier-no {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-wash);
+  color: var(--accent-strong);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-head);
+  font-variant-numeric: tabular-nums;
+}
+.item-vocab__words {
+  list-style: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.word-card {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-m);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+.word-card__term {
+  font-weight: var(--weight-strong);
+}
+.word-card__phonetic {
+  font-family: var(--font-ipa);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.word-card__gloss {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---------- Skeleton item (§12.1 — theo shape hình + bài + hàng từ vựng) ---------- */
+.item-skeleton {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+}
+.item-skeleton__crumb {
+  width: min(260px, 60%);
+}
+.item-skeleton__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.item-skeleton__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-xl);
+}
+.item-skeleton__text {
+  display: grid;
+  gap: var(--space-md);
+}
+.item-skeleton__vocab {
+  display: grid;
+  gap: var(--space-md);
+}
+.item-skeleton__words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.skeleton {
+  display: block;
+  border-radius: var(--radius-s);
+  background-color: var(--surface-well);
+  background-image: linear-gradient(100deg, transparent 30%, var(--surface-raised) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s linear infinite;
+}
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton--bar {
+  height: 14px;
+}
+.skeleton--title {
+  height: 44px;
+  width: min(320px, 60%);
+}
+.skeleton--phon {
+  height: 20px;
+  width: 140px;
+}
+.skeleton--line {
+  height: 16px;
+}
+.skeleton--line-short {
+  width: 70%;
+}
+.skeleton--media {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-m);
+}
+.skeleton--vocabline {
+  height: 28px;
+  width: min(240px, 60%);
+}
+.skeleton--card {
+  height: 96px;
+  border-radius: var(--radius-m);
+}
+
+/* =========================================================================
+   Responsive (§16): ≤800 ảnh→bài (ảnh trước) + tabs scroll ngang; từ vựng tự
+   về 1 cột qua auto-fit.
+   ========================================================================= */
+@media (max-width: 800px) {
+  .item-article {
+    grid-template-columns: 1fr;
+  }
+  .item-skeleton__grid {
+    grid-template-columns: 1fr;
+  }
+  .item-tabs {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
+
+@media (max-width: 640px) {
+  .item-page__body {
+    gap: var(--space-xl);
+  }
+  .item-vocab__tiers {
+    gap: var(--space-lg);
+  }
+}

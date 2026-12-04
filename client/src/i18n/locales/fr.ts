@@ -64,6 +64,16 @@ export const fr = {
       audioStop: 'Arrêter la prononciation : {{name}}',
       openItem: 'Ouvrir l’élément {{name}}',
     },
+    item: {
+      breadcrumb: 'Fil d’Ariane',
+      vocabularyTitle: 'Vocabulaire',
+      vocabularyNote: '4 niveaux liés au contexte de présentation',
+      imageCaption: 'Illustration — à venir',
+      loading: 'Chargement de l’élément',
+      error: 'Impossible de charger cet élément, réessayez plus tard.',
+      retry: 'Réessayer',
+      tabAria: 'Langue : {{name}}',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

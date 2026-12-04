@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/tokens.css';
 import './styles/layout.css';
 import './styles/content.css';
+import './styles/item.css';
 
 // i18n bất đồng bộ (tài nguyên nội bộ) — khởi tạo xong mới render TỪ app chrome
 initI18n();

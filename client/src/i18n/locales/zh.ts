@@ -64,6 +64,16 @@ export const zh = {
       audioStop: '停止播放：{{name}}',
       openItem: '打开条目 {{name}}',
     },
+    item: {
+      breadcrumb: '面包屑导航',
+      vocabularyTitle: '词汇表',
+      vocabularyNote: '4 个层级，紧扣讲解语境',
+      imageCaption: '插图 — 筹备中',
+      loading: '正在加载条目',
+      error: '无法加载该条目，请稍后重试。',
+      retry: '重试',
+      tabAria: '语言：{{name}}',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:
