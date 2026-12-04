@@ -28,3 +28,8 @@ export function unauthorized(message = 'Yêu cầu đăng nhập để tiếp t�
 export function notFound(message = 'Không tìm thấy tài nguyên', options) {
   return new HttpError(404, 'NOT_FOUND', message, options);
 }
+
+/** Lỗi 429 — quá nhanh (resend OTP trước 60s, rate-limit). */
+export function tooManyRequests(message = 'Gửi lại quá nhanh, chờ một lát', options) {
+  return new HttpError(429, 'TOO_MANY_REQUESTS', message, options);
+}

@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Gửi OTP → xác minh thành công tạo session (cookie httpOnly)
-- [ ] OTP sai → lỗi chuẩn; OTP hết hạn 10 phút → lỗi chuẩn (US68)
-- [ ] Resend bị chặn trước 60s; reload/đóng giữa chừng → OTP+email còn hiệu lực (US68)
-- [ ] login-demo chỉ chạy ở dev; logout xóa session
-- [ ] Endpoint gating (favorite/note/download/bookmark/upvote/comment/suggestion) trả 401 khi guest (US22)
-- [ ] Test: gửi/xác minh OTP, hết hạn, cooldown resend, reload-recovery, 401 gating
+- [x] Gửi OTP → xác minh thành công tạo session (cookie httpOnly)
+- [x] OTP sai → lỗi chuẩn; OTP hết hạn 10 phút → lỗi chuẩn (US68)
+- [x] Resend bị chặn trước 60s; reload/đóng giữa chừng → OTP+email còn hiệu lực (US68)
+- [x] login-demo chỉ chạy ở dev; logout xóa session
+- [x] Endpoint gating (favorite/note/download/bookmark/upvote/comment/suggestion) trả 401 khi guest (US22)
+- [x] Test: gửi/xác minh OTP, hết hạn, cooldown resend, reload-recovery, 401 gating
