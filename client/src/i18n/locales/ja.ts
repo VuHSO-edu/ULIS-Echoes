@@ -1,0 +1,77 @@
+export const ja = {
+  translation: {
+    app: {
+      name: 'Sắc Việt',
+      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+    },
+    nav: {
+      cuisine: '料理',
+      culture: '文化',
+      architecture: '建築',
+      search: '料理、風習、祭りを検索…',
+      login: 'ログイン',
+      library: 'マイ学習',
+      home: 'ホーム',
+      language: '言語',
+      theme: '表示',
+      openMenu: 'メニューを開く',
+      closeMenu: 'メニューを閉じる',
+    },
+    theme: {
+      label: '表示',
+      light: 'ライト',
+      dark: 'ダーク',
+      system: 'システム',
+      switchAria: '表示: {{name}}',
+    },
+    lang: {
+      label: '言語',
+      currentAria: '言語: {{code}} — 選択中',
+      optionAria: '言語を選択 {{name}}',
+    },
+    footer: {
+      explore: '探す',
+      project: 'プロジェクト',
+      contact: '連絡先',
+      email: 'メール',
+      phone: '電話',
+      facebook: 'Facebook',
+      zalo: 'Zalo',
+      instagram: 'Instagram',
+      forms: 'Google フォーム意見',
+      join: 'プロジェクトに参加',
+      faq: 'よくある質問',
+      rights: '© 2026 Sắc Việt',
+      draft: '内容はレビュー待ちの草稿です（ULIS）',
+      placeholder: '（準備中）',
+    },
+    notFound: {
+      title: 'ページが見つかりません',
+      body: 'お探しのページは存在しないか、移動しました。',
+      home: 'ホームへ',
+    },
+    landing: {
+      heroReveal: 'メインコンテンツは構築中です（ticket 06+）。',
+    },
+    content: {
+      mainTitle: '主なコンテンツ',
+      comingSoon: '近日公開',
+      loading: '読み込み中',
+      error: 'コンテンツを読み込めませんでした。あとでもう一度お試しください。',
+      retry: '再試行',
+      audioPlay: '発音を再生: {{name}}',
+      audioStop: '発音を停止: {{name}}',
+      openItem: '項目を開く {{name}}',
+    },
+    meta: {
+      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      description:
+        'ベトナムの食と文化の語彙と解説を6言語で。正しい意味、標準の発音、自信を持ったガイドを。',
+    },
+    pages: {
+      search: '検索',
+      library: 'マイ学習',
+    },
+  },
+} as const;

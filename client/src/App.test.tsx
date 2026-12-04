@@ -1,0 +1,145 @@
+/**
+ * Smoke test ticket 04 — frontend skeleton.
+ * Theo SPEC testing decisions: đúng tối thiểu, không test UI dày:
+ *  1. 4 route + 404 render được, giữ header/footer (Layout).
+ *  2. Đổi ngôn ngữ dịch chrome (mặc định vi, lưu lựa chọn).
+ *  3. Theme tri-state chuyển + lưu, không flash (data-theme).
+ *  4. title/meta/OG/favicon hiện diện ở index.html.
+ */
+import { describe, expect, it, beforeEach, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { App } from './App';
+import { ThemeProvider } from './lib/theme';
+import { STORAGE_KEY as LANG_KEY } from './i18n';
+import { THEME_STORAGE_KEY } from './lib/themeService';
+import { fetchCatalog } from './lib/catalog';
+
+// Landing (ticket 06) mount MainContentSection → mock catalog để smoke test
+// chrome không phụ thuộc network. Mock KHONG resolve: hành vi loading/data/
+// error của catalog được test riêng ở MainContentSection.test.tsx; ở đây một
+// promise treo tránh state update ngoài act() và giữ test chrome khép kín.
+vi.mock('./lib/catalog', () => ({
+  fetchCatalog: vi.fn(),
+}));
+
+function neverResolve() {
+  return new Promise<import('./lib/catalog').CatalogData>(() => {});
+}
+
+function renderApp(entry = '/') {
+  return render(
+    <ThemeProvider>
+      <App initialEntries={[entry]} />
+    </ThemeProvider>
+  );
+}
+
+describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    document.documentElement.dataset.theme = 'light';
+    vi.mocked(fetchCatalog).mockReset();
+    vi.mocked(fetchCatalog).mockImplementation(neverResolve);
+  });
+
+  it('trang chủ render: wordmark + slogan ngắn verbatim + footer', async () => {
+    renderApp('/');
+
+    // Wordmark + slogan ngắn BẮT BUỘC (US65) — chuỗi verbatim, không đổi.
+    // Bọc trong header để tránh trùng chữ ở footer (wordmark lặp ở mast footer).
+    const header = within(screen.getByTestId('header'));
+    expect(header.getByText('Sắc Việt')).toBeInTheDocument();
+    expect(header.getByText('Tinh hoa ẩm thực & văn hóa Việt')).toBeInTheDocument();
+
+    // Header + Footer đều hiện qua Layout
+    expect(screen.getByTestId('header')).toBeInTheDocument();
+    expect(screen.getByTestId('footer')).toBeInTheDocument();
+    expect(screen.getByTestId('landing')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['/', 'landing'],
+    ['/search?q=pho', 'search'],
+    ['/my-library', 'my-library'],
+    ['/item/pho', 'item'],
+    ['/khong-ton-tai', 'not-found'],
+  ])('route %s render được (giữ header/footer)', async (path, testId) => {
+    renderApp(path);
+    expect(screen.getByTestId('header')).toBeInTheDocument();
+    expect(screen.getByTestId('footer')).toBeInTheDocument();
+    expect(screen.getByTestId(testId)).toBeInTheDocument();
+  });
+
+  it('item route truyền slug vào page', async () => {
+    renderApp('/item/banh-mi');
+    expect(screen.getByTestId('item')).toHaveAttribute('data-slug', 'banh-mi');
+  });
+
+  it('search route giữ q từ URL', async () => {
+    renderApp('/search?q=phở');
+    const search = screen.getByTestId('search');
+    expect(search).toHaveTextContent('phở');
+  });
+
+  it('đổi ngôn ngữ dịch chrome (mặc định vi → lưu localStorage)', async () => {
+    renderApp('/');
+
+    // Mặc định vi — chuỗi dịch chrome (nav + footer, dùng getAllByText)
+    expect(screen.getAllByText('Ẩm thực').length).toBeGreaterThan(0);
+
+    // Mở dropdown -> chọn English (bấm trực tiếp vào nút trong option; nút có
+    // aria-label "Chọn ngôn ngữ English")
+    const langTrigger = screen.getByRole('button', { name: /Ngôn ngữ: VI/i });
+    await userEvent.click(langTrigger);
+    const englishOption = screen.getByRole('button', { name: /Chọn ngôn ngữ English/ });
+    await userEvent.click(englishOption);
+
+    // Chrome dịch sang en
+    expect(screen.getAllByText('Cuisine').length).toBeGreaterThan(0);
+    expect(localStorage.getItem(LANG_KEY)).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+    // Slogan ngắn là chuỗi verbatim, không dịch
+    expect(
+      screen.getByText('Tinh hoa ẩm thực & văn hóa Việt')
+    ).toBeInTheDocument();
+  });
+
+  it('theme tri-state: chuyển Tối/Sáng + lưu lựa chọn', async () => {
+    renderApp('/');
+
+    // Mặc định system -> dataset light (mock matches=false)
+    const themeTrigger = screen.getByRole('button', { name: /Giao diện: Theo hệ thống/i });
+    await userEvent.click(themeTrigger);
+
+    const darkOption = screen.getByRole('menuitemradio', { name: 'Tối' });
+    await userEvent.click(darkOption);
+
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+
+    // Mở lại -> chọn Sáng
+    await userEvent.click(screen.getByRole('button', { name: /Giao diện: Tối/i }));
+    const lightOption = screen.getByRole('menuitemradio', { name: 'Sáng' });
+    await userEvent.click(lightOption);
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+  });
+
+  it('index.html có title/meta/OG/favicon (bootstrap không flash)', () => {
+    // CheckLIST ticket 04 mục 4: title · meta description · OG · favicon hiện diện.
+    const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+
+    expect(html).toMatch(/<title>Sắc Việt: Tinh hoa ẩm thực & văn hóa Việt<\/title>/);
+    expect(html).toMatch(/name="description"/);
+    expect(html).toMatch(/property="og:title"/);
+    expect(html).toMatch(/property="og:image"/);
+    expect(html).toMatch(/rel="icon"/);
+    expect(html).toMatch(/data-theme|dataset\.theme/); // inline script chống flash
+    expect(html).toMatch(/fonts\.googleapis\.com/); // font-display swap
+  });
+});

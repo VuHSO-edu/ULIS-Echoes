@@ -1,0 +1,241 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) · pre-emit critique: P5 H4 E5 S4 R5 V5 · waivers: - */
+/* critique: P5 H4 E5 S4 R5 V5 — Main Content: 3 khối danh mục + subgroup Switcher tabs + preview grid (R3-F4). */
+
+/* =========================================================================
+   Sắc Việt — content.css: section "Nội dung chính" (ticket 06 · design §7.4)
+   Switcher tabs segmented → grid card preview; nhóm trống gộp 1 thẻ "Sắp cập nhật".
+   Token component theo §6.7/§6.9/§6.10; chỉ transform + opacity.
+   ========================================================================= */
+
+.content-section {
+  padding-block: var(--space-2xl) var(--section-gap);
+}
+.content-section__head {
+  margin-bottom: var(--space-lg);
+}
+.content-section__title {
+  font-size: var(--text-section);
+}
+
+/* Ba khối danh mục xếp dọc (không cột 3 — §7.4). */
+.content-section__blocks {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+/* ---------- Khối danh mục ---------- */
+.cat-block {
+  display: grid;
+  gap: var(--space-md);
+  scroll-margin-top: calc(var(--header-h-lg) + var(--space-sm));
+}
+.cat-block__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+.cat-block__title {
+  font-size: var(--text-title);
+}
+/* Tên gốc EN nhỏ cạnh H3 — label taxonomial (không eyebrow, không caps). */
+.cat-block__en {
+  margin-inline-start: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-body);
+  color: var(--text-muted);
+}
+
+/* Subgroup tabs — segmented (active: accent-tint + viền rule-strong §6.10). */
+.cat-block__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.cat-block__tab {
+  height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  border: 1px solid var(--border-rule-strong);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+.cat-block__tab:hover {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+}
+.cat-block__tab:active {
+  background-color: var(--surface-raised);
+}
+.cat-block__tab.is-active {
+  background-color: var(--accent-wash);
+  border-color: var(--border-rule-strong);
+  color: var(--accent-strong);
+}
+
+/* Grid card preview — 2 cột, giảm 1 cột khi hẹp (auto-fit tránh orphan F20). */
+.cat-block__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+/* ---------- Card preview item (§6.7) ---------- */
+.card-preview {
+  position: relative;
+  padding: var(--space-sm);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out);
+}
+.card-preview:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+
+.card-preview__link {
+  display: grid;
+  gap: var(--space-sm);
+}
+.card-preview__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background-color: var(--surface-well);
+  color: var(--text-primary);
+}
+.card-preview__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-preview__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-section);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--text-primary);
+}
+.card-preview__tag {
+  position: absolute;
+  top: var(--space-sm);
+  inset-inline-start: var(--space-sm);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-overlay);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+.card-preview__title {
+  font-size: var(--text-title);
+}
+.card-preview__topics {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Loa nhỏ — nút riêng, đè góc trái hình (aria-label đầy đủ §6.9). */
+.card-preview__audio {
+  position: absolute;
+  top: var(--space-sm);
+  inset-inline-end: var(--space-sm);
+}
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-overlay);
+  color: var(--text-primary);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.audio-btn:hover {
+  background-color: var(--surface-raised);
+  color: var(--accent-strong);
+}
+.audio-btn:active {
+  background-color: var(--surface-raised);
+}
+.audio-btn.is-playing {
+  background-color: var(--accent-wash);
+  color: var(--accent-strong);
+}
+
+/* ---------- Card "Sắp cập nhật" (nhóm trống — không link, không hover) ---------- */
+.card-preview--soon {
+  background-color: var(--surface-well);
+  color: var(--text-muted);
+  box-shadow: none;
+  transition: none;
+}
+.card-preview--soon:hover {
+  transform: none;
+  box-shadow: none;
+}
+.card-preview--soon .card-preview__media {
+  background-color: var(--surface-well);
+  color: var(--text-muted);
+}
+.card-preview__soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-title);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- Loading / error (§12) ---------- */
+.content-section__status {
+  color: var(--text-muted);
+}
+.content-section__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+}
+
+/* =========================================================================
+   Responsive (§16): ≤800 tabs scroll ngang (không wrap) · ≤640 grid 1 cột
+   ========================================================================= */
+@media (max-width: 800px) {
+  .cat-block__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
+
+@media (max-width: 640px) {
+  .content-section__blocks {
+    gap: var(--space-xl);
+  }
+}

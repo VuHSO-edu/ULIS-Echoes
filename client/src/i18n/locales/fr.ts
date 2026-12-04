@@ -1,0 +1,77 @@
+export const fr = {
+  translation: {
+    app: {
+      name: 'Sắc Việt',
+      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+    },
+    nav: {
+      cuisine: 'Cuisine',
+      culture: 'Culture',
+      architecture: 'Architecture',
+      search: 'Rechercher plats, coutumes, fêtes…',
+      login: 'Se connecter',
+      library: 'Ma bibliothèque',
+      home: 'Accueil',
+      language: 'Langue',
+      theme: 'Apparence',
+      openMenu: 'Ouvrir le menu',
+      closeMenu: 'Fermer le menu',
+    },
+    theme: {
+      label: 'Apparence',
+      light: 'Clair',
+      dark: 'Sombre',
+      system: 'Système',
+      switchAria: 'Apparence : {{name}}',
+    },
+    lang: {
+      label: 'Langue',
+      currentAria: 'Langue : {{code}} — sélectionnée',
+      optionAria: 'Choisir la langue {{name}}',
+    },
+    footer: {
+      explore: 'Explorer',
+      project: 'Projet',
+      contact: 'Contact',
+      email: 'E-mail',
+      phone: 'Téléphone',
+      facebook: 'Facebook',
+      zalo: 'Zalo',
+      instagram: 'Instagram',
+      forms: 'Formulaire Google',
+      join: 'Rejoindre le projet',
+      faq: 'FAQ',
+      rights: '© 2026 Sắc Việt',
+      draft: 'Contenu provisoire, en attente de relecture ULIS',
+      placeholder: '(à venir)',
+    },
+    notFound: {
+      title: 'Page introuvable',
+      body: 'La page recherchée n’existe pas ou a été déplacée.',
+      home: 'Retour à l’accueil',
+    },
+    landing: {
+      heroReveal: 'Le contenu principal est en construction (ticket 06+).',
+    },
+    content: {
+      mainTitle: 'Contenu principal',
+      comingSoon: 'À venir',
+      loading: 'Chargement du contenu',
+      error: 'Impossible de charger le contenu, réessayez plus tard.',
+      retry: 'Réessayer',
+      audioPlay: 'Écouter la prononciation : {{name}}',
+      audioStop: 'Arrêter la prononciation : {{name}}',
+      openItem: 'Ouvrir l’élément {{name}}',
+    },
+    meta: {
+      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      description:
+        'Découvrez le vocabulaire et les présentations de la cuisine et de la culture vietnamiennes en 6 langues. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
+    },
+    pages: {
+      search: 'Recherche',
+      library: 'Ma bibliothèque',
+    },
+  },
+} as const;

@@ -1,0 +1,295 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) · pre-emit critique: P5 H4 E5 S4 R5 V5 · waivers: - */
+/* critique: P5 H4 E5 S4 R5 V5 · weakest: S · đã lấy flipcard Phở + search làm signature thay vì hero generic (design §17) */
+
+/* =========================================================================
+   Sắc Việt — Design tokens (3 lớp: primitive → semantic → component)
+   Nguồn: docs/ui-design-v2.md §3 (Sen Sắc). Mọi màu OKLCH làm nguồn + hex
+   fallback (khai báo hex trước, oklch sau — trình duyệt cũ nhận hex).
+   1 hệ đơn vị px duy nhất (không rem cho spacing/type).
+   ========================================================================= */
+
+/* ---------- Lớp 1: PRIMITIVE — light ---------- */
+:root {
+  /* giấy ấm */
+  --color-paper-0: #FBF6EE;
+  --color-paper-0: oklch(0.965 0.012 72);
+  --color-paper-1: #F8F1E7;
+  --color-paper-1: oklch(0.955 0.014 72);
+  --color-paper-2: #EFE5D8;
+  --color-paper-2: oklch(0.925 0.016 70);
+  --color-paper-3: #E6D9CA;
+  --color-paper-3: oklch(0.905 0.018 68);
+
+  /* mực */
+  --color-ink-900: #2B211C;
+  --color-ink-900: oklch(0.235 0.014 62);
+  --color-ink-700: #5E5048;
+  --color-ink-700: oklch(0.42 0.018 60);
+  --color-ink-500: #6C5E55;
+  --color-ink-500: oklch(0.49 0.02 58);
+  --color-ink-300: #A39487;
+  --color-ink-300: oklch(0.68 0.02 60);
+  --color-ink-200: #BDB0A3;
+  --color-ink-200: oklch(0.75 0.018 62);
+
+  /* đường kẻ */
+  --color-rule: #E3D6C8;
+  --color-rule: oklch(0.87 0.016 66 / 0.9);
+  --color-rule-strong: #CDBFB0;
+  --color-rule-strong: oklch(0.78 0.02 62);
+
+  /* accent — đỏ cán sen */
+  --color-accent: #E6335C;
+  --color-accent: oklch(0.6 0.235 7);
+  --color-accent-strong: #BE1F45;
+  --color-accent-strong: oklch(0.49 0.2 7);
+  --color-accent-press: #A6173A;
+  --color-accent-press: oklch(0.44 0.19 7);
+  --color-accent-700: #BF1F47;
+  --color-accent-700: oklch(0.53 0.23 9);
+  --color-accent-tint: #FBE3E9;
+  --color-accent-tint: oklch(0.945 0.03 8);
+  --color-accent-ink: #FFFDFA;
+  --color-accent-ink: oklch(0.985 0.008 75);
+
+  /* lá sen (thành công / đã kiểm duyệt) */
+  --color-leaf: #256B45;
+  --color-leaf: oklch(0.52 0.13 152);
+  --color-leaf-ink: #F4FBF6;
+  --color-leaf-ink: oklch(0.985 0.008 120);
+  --color-leaf-tint: #E2F0E5;
+  --color-leaf-tint: oklch(0.955 0.035 152);
+
+  /* sao / gold */
+  --color-gold: #D9912C;
+  --color-gold: oklch(0.72 0.14 72);
+  --color-gold-tint: #F8EBD1;
+  --color-gold-tint: oklch(0.955 0.04 85);
+
+  /* danger (lỗi form) */
+  --color-danger: #B03A32;
+  --color-danger: oklch(0.55 0.19 25);
+  --color-danger-tint: #F9E3DF;
+  --color-danger-tint: oklch(0.95 0.03 25);
+
+  /* focus ring */
+  --color-focus: #E3567B;
+  --color-focus: oklch(0.66 0.21 8);
+  --color-focus-strong: #C64774;
+  --color-focus-strong: oklch(0.55 0.16 8);
+}
+
+/* ---------- Lớp 1: PRIMITIVE — dark (derived, không invert) ---------- */
+[data-theme='dark'] {
+  --color-paper-0: #1B1512;
+  --color-paper-0: oklch(0.145 0.012 55);
+  --color-paper-1: #241C18;
+  --color-paper-1: oklch(0.185 0.014 55);
+  --color-paper-2: #2D231E;
+  --color-paper-2: oklch(0.23 0.016 55);
+  --color-paper-3: #362B25;
+  --color-paper-3: oklch(0.27 0.018 55);
+
+  --color-ink-900: #F3EAE1;
+  --color-ink-900: oklch(0.93 0.012 70);
+  --color-ink-700: #C3B6AA;
+  --color-ink-700: oklch(0.8 0.018 65);
+  --color-ink-500: #9E9186;
+  --color-ink-500: oklch(0.68 0.02 62);
+  --color-ink-300: #7B6F66;
+  --color-ink-300: oklch(0.56 0.02 62);
+  --color-ink-200: #635950;
+  --color-ink-200: oklch(0.48 0.02 60);
+
+  --color-rule: #3B2F29;
+  --color-rule: oklch(0.3 0.016 55);
+  --color-rule-strong: #4E4138;
+  --color-rule-strong: oklch(0.4 0.018 58);
+
+  --color-accent: #FF5275;
+  --color-accent: oklch(0.66 0.22 8);
+  --color-accent-strong: #FF6B8A;
+  --color-accent-strong: oklch(0.72 0.21 8);
+  --color-accent-press: #D9294D;
+  --color-accent-press: oklch(0.58 0.2 8);
+  --color-accent-700: #E03357;
+  --color-accent-700: oklch(0.585 0.21 9);
+  --color-accent-tint: #38161E;
+  --color-accent-tint: oklch(0.26 0.05 8);
+  --color-accent-ink: #26090F;
+  --color-accent-ink: oklch(0.18 0.02 55);
+
+  --color-leaf: #5BA983;
+  --color-leaf: oklch(0.64 0.13 152);
+  --color-leaf-ink: #0C1F15;
+  --color-leaf-ink: oklch(0.16 0.02 150);
+  --color-leaf-tint: #16291E;
+  --color-leaf-tint: oklch(0.26 0.05 152);
+
+  --color-gold: #E0A53F;
+  --color-gold: oklch(0.74 0.13 75);
+  --color-gold-tint: #33260F;
+  --color-gold-tint: oklch(0.27 0.05 75);
+
+  --color-danger: #CE5F52;
+  --color-danger: oklch(0.62 0.17 25);
+  --color-danger-tint: #341B17;
+  --color-danger-tint: oklch(0.26 0.05 25);
+
+  --color-focus: #FF8BA1;
+  --color-focus: oklch(0.72 0.2 8);
+}
+
+/* ---------- Typography (primitive) ---------- */
+:root {
+  --font-display: 'Fraunces', 'Be Vietnam Pro', Georgia, ui-serif, serif;
+  --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  --font-ipa: 'Charis SIL', 'Doulos SIL', 'Noto Sans', serif;
+
+  --weight-body: 400;
+  --weight-strong: 500;
+  --weight-head: 700;
+  font-synthesis: none;
+}
+
+/* Thang chữ (1.25 · body 16px) */
+:root {
+  --text-display: clamp(38px, 6.5vw, 84px); /* Hero H1 */
+  --text-display-s: clamp(30px, 4.5vw, 60px); /* Statement */
+  --text-section: clamp(30px, 4vw, 52px); /* Section H2 */
+  --text-title: 26px; /* Item title H3 */
+  --text-lead: 20px; /* Lead */
+  --text-md: 16px; /* Body */
+  --text-sm: 14px; /* Label/meta/caption/th */
+  --text-xs: 13px; /* Micro (chips) */
+}
+
+/* ---------- Spacing · radius · shadow (primitive) ---------- */
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-full: 999px;
+
+  --shadow-1: 0 1px 2px oklch(0.24 0.011 70 / 0.06);
+  --shadow-2: 0 1px 2px oklch(0.24 0.011 70 / 0.06), 0 16px 40px oklch(0.24 0.011 70 / 0.12);
+  --shadow-pop: 0 4px 12px oklch(0.2 0.012 70 / 0.18), 0 24px 64px oklch(0.2 0.012 70 / 0.22);
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+/* ---------- Motion (primitive) ---------- */
+:root {
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.33, 0, 0.25, 1);
+}
+
+/* ---------- Breakpoints · container (primitive) ---------- */
+:root {
+  --bp-sm: 640px;
+  --bp-md: 800px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --container: 1360px;
+  --gutter: clamp(20px, 4vw, 60px);
+  --grid-cols: 12;
+  --gap-columns: 32px;
+  --header-h: 68px;
+}
+
+/* =========================================================================
+   Lớp 2: SEMANTIC — component dùng tầng này. Định nghĩa lại cho dark nếu mức
+   primitive đã đủ (mọi primitive đổi theo data-theme nên semantic tự theo).
+   ========================================================================= */
+:root {
+  --surface-page: var(--color-paper-0);
+  --surface-raised: var(--color-paper-1);
+  --surface-well: var(--color-paper-2);
+  --surface-well-strong: var(--color-paper-3);
+  --surface-overlay: var(--color-paper-1);
+
+  --text-primary: var(--color-ink-900);
+  --text-secondary: var(--color-ink-700);
+  --text-muted: var(--color-ink-500);
+  --text-decor: var(--color-ink-300); /* CHỈ trang trí, không chữ thông tin */
+
+  --border-rule: var(--color-rule);
+  --border-rule-strong: var(--color-rule-strong);
+
+  --accent-signal: var(--color-accent); /* chữ LỚN / icon / số nổi bật (≥3:1) */
+  --accent-strong: var(--color-accent-strong); /* chữ nhỏ / fill nút / state active (≥4.5:1) */
+  --accent-press: var(--color-accent-press);
+  --accent-ink: var(--color-accent-ink);
+  --accent-wash: var(--color-accent-tint);
+
+  --focus-visible: var(--color-focus);
+  --focus-visible-strong: var(--color-focus-strong);
+
+  --link-visited: var(--color-ink-700);
+  --nav-active: var(--color-accent-strong);
+}
+
+/* =========================================================================
+   Lớp 3: COMPONENT — token riêng component (định nghĩa ở §6 design; tầng này
+   là mặc định triển khai, ticket 06+ sẽ bổ sung per-component).
+   ========================================================================= */
+:root {
+  /* Header / Nav (search-led bar §6.4) */
+  --header-h-lg: 68px;
+  --header-bg: color-mix(in oklab, var(--surface-page) 88%, transparent);
+  --header-blur: blur(10px);
+  --header-border-scrolled: var(--border-rule);
+  --nav-link-color: var(--text-primary);
+  --nav-link-hover: var(--accent-strong);
+  --nav-link-active: var(--accent-strong);
+
+  /* Search pill */
+  --search-pill-bg: var(--surface-raised);
+  --search-pill-border: var(--border-rule-strong);
+  --search-pill-focus: var(--focus-visible);
+
+  /* Button (marketing 48px / app 36px) */
+  --btn-h-lg: 48px;
+  --btn-h-md: 36px;
+  --btn-primary-bg: var(--accent-strong);
+  --btn-primary-bg-hover: var(--accent-press);
+  --btn-primary-ink: var(--accent-ink);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-bg-hover: var(--surface-raised);
+  --btn-secondary-border: var(--border-rule-strong);
+  --btn-secondary-ink: var(--text-primary);
+
+  /* Dropdown / menu */
+  --menu-bg: var(--surface-overlay);
+  --menu-border: var(--border-rule);
+  --menu-shadow: var(--shadow-pop);
+
+  /* Footer */
+  --footer-bg: var(--surface-raised);
+  --footer-rule: var(--border-rule);
+}

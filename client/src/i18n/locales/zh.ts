@@ -1,0 +1,77 @@
+export const zh = {
+  translation: {
+    app: {
+      name: 'Sắc Việt',
+      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+    },
+    nav: {
+      cuisine: '美食',
+      culture: '文化',
+      architecture: '建筑',
+      search: '搜索美食、习俗、节日…',
+      login: '登录',
+      library: '我的学习库',
+      home: '首页',
+      language: '语言',
+      theme: '外观',
+      openMenu: '打开菜单',
+      closeMenu: '关闭菜单',
+    },
+    theme: {
+      label: '外观',
+      light: '浅色',
+      dark: '深色',
+      system: '跟随系统',
+      switchAria: '外观：{{name}}',
+    },
+    lang: {
+      label: '语言',
+      currentAria: '语言：{{code}} — 已选择',
+      optionAria: '选择语言 {{name}}',
+    },
+    footer: {
+      explore: '探索',
+      project: '项目',
+      contact: '联系',
+      email: '邮箱',
+      phone: '电话',
+      facebook: 'Facebook',
+      zalo: 'Zalo',
+      instagram: 'Instagram',
+      forms: 'Google 表单反馈',
+      join: '加入项目',
+      faq: '常见问题',
+      rights: '© 2026 Sắc Việt',
+      draft: '内容为草稿，等待 ULIS 审核',
+      placeholder: '（筹备中）',
+    },
+    notFound: {
+      title: '找不到页面',
+      body: '您要查找的页面不存在或已更换位置。',
+      home: '返回首页',
+    },
+    landing: {
+      heroReveal: '主要内容正在建设中（ticket 06+）。',
+    },
+    content: {
+      mainTitle: '主要内容',
+      comingSoon: '即将上线',
+      loading: '正在加载内容',
+      error: '内容加载失败，请稍后重试。',
+      retry: '重试',
+      audioPlay: '播放发音：{{name}}',
+      audioStop: '停止播放：{{name}}',
+      openItem: '打开条目 {{name}}',
+    },
+    meta: {
+      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      description:
+        '用 6 种语言探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
+    },
+    pages: {
+      search: '搜索',
+      library: '我的学习库',
+    },
+  },
+} as const;

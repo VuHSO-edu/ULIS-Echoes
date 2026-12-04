@@ -1,0 +1,77 @@
+export const en = {
+  translation: {
+    app: {
+      name: 'Sắc Việt',
+      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+    },
+    nav: {
+      cuisine: 'Cuisine',
+      culture: 'Culture',
+      architecture: 'Architecture',
+      search: 'Search dishes, customs, festivals…',
+      login: 'Log in',
+      library: 'My library',
+      home: 'Home',
+      language: 'Language',
+      theme: 'Appearance',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+    },
+    theme: {
+      label: 'Appearance',
+      light: 'Light',
+      dark: 'Dark',
+      system: 'System',
+      switchAria: 'Appearance: {{name}}',
+    },
+    lang: {
+      label: 'Language',
+      currentAria: 'Language: {{code}} — selected',
+      optionAria: 'Choose language {{name}}',
+    },
+    footer: {
+      explore: 'Explore',
+      project: 'Project',
+      contact: 'Contact',
+      email: 'Email',
+      phone: 'Phone',
+      facebook: 'Facebook',
+      zalo: 'Zalo',
+      instagram: 'Instagram',
+      forms: 'Google Forms feedback',
+      join: 'Join the project',
+      faq: 'FAQ',
+      rights: '© 2026 Sắc Việt',
+      draft: 'Content is a draft awaiting ULIS review',
+      placeholder: '(coming soon)',
+    },
+    notFound: {
+      title: 'Page not found',
+      body: 'The page you are looking for does not exist or has moved.',
+      home: 'Back to home',
+    },
+    landing: {
+      heroReveal: 'Main content is being built (ticket 06+).',
+    },
+    content: {
+      mainTitle: 'Main content',
+      comingSoon: 'Coming soon',
+      loading: 'Loading content',
+      error: 'Could not load content, please try again later.',
+      retry: 'Retry',
+      audioPlay: 'Play pronunciation: {{name}}',
+      audioStop: 'Stop pronunciation: {{name}}',
+      openItem: 'Open item {{name}}',
+    },
+    meta: {
+      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      description:
+        'Discover Vietnamese food and culture vocabulary and presentations in 6 languages. Look up the right meaning, hear clear pronunciation, and tour with confidence.',
+    },
+    pages: {
+      search: 'Search',
+      library: 'My library',
+    },
+  },
+} as const;

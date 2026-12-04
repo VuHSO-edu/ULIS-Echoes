@@ -1,0 +1,77 @@
+export const vi = {
+  translation: {
+    app: {
+      name: 'Sắc Việt',
+      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+    },
+    nav: {
+      cuisine: 'Ẩm thực',
+      culture: 'Văn hóa',
+      architecture: 'Kiến trúc',
+      search: 'Tìm món ăn, phong tục, lễ hội…',
+      login: 'Đăng nhập',
+      library: 'Ôn tập',
+      home: 'Trang chủ',
+      language: 'Ngôn ngữ',
+      theme: 'Giao diện',
+      openMenu: 'Mở menu',
+      closeMenu: 'Đóng menu',
+    },
+    theme: {
+      label: 'Giao diện',
+      light: 'Sáng',
+      dark: 'Tối',
+      system: 'Theo hệ thống',
+      switchAria: 'Giao diện: {{name}}',
+    },
+    lang: {
+      label: 'Ngôn ngữ',
+      currentAria: 'Ngôn ngữ: {{code}} — đang chọn',
+      optionAria: 'Chọn ngôn ngữ {{name}}',
+    },
+    footer: {
+      explore: 'Khám phá',
+      project: 'Dự án',
+      contact: 'Liên hệ',
+      email: 'Email',
+      phone: 'Điện thoại',
+      facebook: 'Facebook',
+      zalo: 'Zalo',
+      instagram: 'Instagram',
+      forms: 'Google Forms góp ý',
+      join: 'Đồng hành cùng dự án',
+      faq: 'FAQ',
+      rights: '© 2026 Sắc Việt',
+      draft: 'Nội dung là bản nháp chờ kiểm duyệt ULIS',
+      placeholder: '(chờ cập nhật)',
+    },
+    notFound: {
+      title: 'Không tìm thấy trang',
+      body: 'Trang bạn tìm không tồn tại hoặc đã đổi chỗ.',
+      home: 'Về trang chủ',
+    },
+    landing: {
+      heroReveal: 'Nội dung chính đang được dựng (ticket 06+).',
+    },
+    content: {
+      mainTitle: 'Nội dung chính',
+      comingSoon: 'Sắp cập nhật',
+      loading: 'Đang tải nội dung',
+      error: 'Không tải được nội dung, bạn hãy thử lại sau.',
+      retry: 'Thử lại',
+      audioPlay: 'Nghe phát âm: {{name}}',
+      audioStop: 'Dừng phát âm: {{name}}',
+      openItem: 'Mở mục {{name}}',
+    },
+    meta: {
+      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      description:
+        'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế.',
+    },
+    pages: {
+      search: 'Tìm kiếm',
+      library: 'Ôn tập',
+    },
+  },
+} as const;

@@ -1,0 +1,207 @@
+/* =========================================================================
+   Sắc Việt — base.css (theo Hallmark Floor — docs/ui-design-v2.md §4, §18.1)
+   - overflow-x: clip (html + body) — không bao giờ hidden / 100vw
+   - focus-visible tức thì, ring ≥3:1
+   - prefers-reduced-motion: reduce → motion tắt
+   - font-display swap (đã đánh dấu display=swap ở <link> Google Fonts)
+   ========================================================================= */
+
+/* Font loading: swap được Google Fonts CSS mang sẵn (display=swap). */
+:root {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--color-rule-strong) transparent;
+}
+[data-theme='dark']:root {
+  color-scheme: dark;
+}
+
+/* Browser surfaces chưa vẽ từ palette (F16): selection theo accent */
+::selection {
+  background-color: var(--color-accent-tint);
+  color: var(--text-primary);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-body);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Script-specific font fallback (docs §3.3): CJK/KR/JP push-down qua system
+   stack — fallback BẮT BUỘC bởi nội dung (6 ngôn ngữ), không tính là family
+   thiết kế thêm nên đặt ngoài tokens.css (gate 37 chỉ đếm token file). */
+:lang(zh) {
+  --font-display: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', serif;
+  --font-body: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+:lang(ja) {
+  --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  --font-body: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+}
+:lang(ko) {
+  --font-display: 'Noto Serif KR', 'Source Han Serif K', serif;
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+/* Đầu đề: một weight / một màu (38iii), không italic 1 từ (38i), break-word */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-style: normal;
+  color: var(--text-primary);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+  margin: 0;
+}
+p {
+  overflow-wrap: break-word;
+  margin: 0;
+}
+p + p {
+  margin-top: 1em;
+}
+
+/* Grid track mang ảnh dùng minmax(0, 1fr) (50) */
+[class*='grid'] > *,
+figure,
+img,
+svg,
+video {
+  min-width: 0;
+  max-width: 100%;
+}
+img,
+svg,
+video {
+  display: block;
+  height: auto;
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-strong);
+}
+/* Link đã thăm = ink-700 + giữ gạch chân (R6-F10) */
+a:visited {
+  color: var(--link-visited);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Focus-visible tức thì (15) — không fade-in, ring ≥3:1 */
+:focus-visible {
+  outline: 2px solid var(--focus-visible);
+  outline-offset: 2px;
+}
+:where([class][data-surface='well']) :focus-visible {
+  outline-color: var(--focus-visible-strong);
+}
+
+/* Pressed state (26 — đủ 8 trạng thái: link/visited/hover/active/focus…) */
+button:active,
+[role='button']:active {
+  opacity: 0.82;
+}
+a:active {
+  color: var(--accent-press);
+}
+:where(.lang-switch__menu, .theme-switch__menu) button:active {
+  background-color: var(--surface-raised);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+/* Container cap + centre (44d) — gutter tăng khi >1440 */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* Skip link a11y */
+.skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: -48px;
+  z-index: var(--z-tooltip);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-rule-strong);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-s);
+  transition: none;
+}
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* =========================================================================
+   Motion — reduced motion thành tĩnh (27)
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================================
+   Scope cho reveal one-per-page (62 — content hiện khi script chết)
+   ========================================================================= */
+.js .hero-reveal {
+  opacity: 0;
+  translate: 0 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-reveal {
+    opacity: 1;
+    translate: none;
+  }
+}

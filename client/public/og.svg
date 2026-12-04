@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- OG placeholder — nền giấy ấm + mark lá sen + wordmark + H1 hero (chữ thật, type-at-scale) -->
+  <rect width="1200" height="630" fill="#FBF6EE" />
+  <g fill="none" stroke="#E6335C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 210c-2-16-18-26-28-24 4-14 22-18 28-24 6 6 24 10 28 24-10-2-26 8-28 24z" />
+    <path d="M100 210V38" />
+  </g>
+  <text x="110" y="300" font-family="Georgia, serif" font-size="88" font-weight="700" fill="#2B211C">Sắc Việt</text>
+  <text x="110" y="360" font-family="Georgia, serif" font-size="44" font-weight="400" fill="#6C5E55">Tinh hoa ẩm thực &amp; văn hóa Việt</text>
+  <text x="110" y="450" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#2B211C">Tinh hoa Việt bằng sáu thứ tiếng</text>
+  <text x="110" y="515" font-family="Georgia, serif" font-size="30" fill="#6C5E55">Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour.</text>
+</svg>

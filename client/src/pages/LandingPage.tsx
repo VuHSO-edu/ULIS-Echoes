@@ -1,0 +1,25 @@
+/**
+ * Landing — khung sẵn, từng section được đặt vào ở ticket 06+ (Main Content),
+ * 25 (Hero/How), 26 (Value/Stats), 27 (CTA)… Mỗi section là một khối có thứ tự.
+ */
+import { useTranslation } from 'react-i18next';
+import { MainContentSection } from '../components/content/MainContentSection';
+
+export function LandingPage() {
+  const { t } = useTranslation();
+  return (
+    <div data-testid="landing">
+      {/* Hero */}
+
+      {/* Cách dùng */}
+      {/* Nội dung chính */}
+      <MainContentSection />
+      {/* Flipcard demo + Script Library */}
+      {/* Value Props */}
+      {/* Community */}
+      {/* Ratings · Testimonial · FAQ */}
+      {/* CTA đối tác */}
+      <p>{t('landing.heroReveal')}</p>
+    </div>
+  );
+}

@@ -1,0 +1,77 @@
+export const ko = {
+  translation: {
+    app: {
+      name: 'Sắc Việt',
+      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+    },
+    nav: {
+      cuisine: '요리',
+      culture: '문화',
+      architecture: '건축',
+      search: '음식, 풍습, 축제 검색…',
+      login: '로그인',
+      library: '내 학습 공간',
+      home: '홈',
+      language: '언어',
+      theme: '화면',
+      openMenu: '메뉴 열기',
+      closeMenu: '메뉴 닫기',
+    },
+    theme: {
+      label: '화면',
+      light: '라이트',
+      dark: '다크',
+      system: '시스템',
+      switchAria: '화면: {{name}}',
+    },
+    lang: {
+      label: '언어',
+      currentAria: '언어: {{code}} — 선택됨',
+      optionAria: '언어 선택 {{name}}',
+    },
+    footer: {
+      explore: '둘러보기',
+      project: '프로젝트',
+      contact: '연락처',
+      email: '이메일',
+      phone: '전화',
+      facebook: 'Facebook',
+      zalo: 'Zalo',
+      instagram: 'Instagram',
+      forms: 'Google Forms 의견',
+      join: '프로젝트 참여',
+      faq: 'FAQ',
+      rights: '© 2026 Sắc Việt',
+      draft: '내용은 검토 대기 중인 초안입니다 (ULIS)',
+      placeholder: '(준비 중)',
+    },
+    notFound: {
+      title: '페이지를 찾을 수 없음',
+      body: '찾으시는 페이지가 없거나 이동되었습니다.',
+      home: '홈으로',
+    },
+    landing: {
+      heroReveal: '본 콘텐츠는 구축 중입니다 (ticket 06+).',
+    },
+    content: {
+      mainTitle: '주요 콘텐츠',
+      comingSoon: '준비 중',
+      loading: '콘텐츠 불러오는 중',
+      error: '콘텐츠를 불러오지 못했습니다. 나중에 다시 시도해 주세요.',
+      retry: '다시 시도',
+      audioPlay: '발음 듣기: {{name}}',
+      audioStop: '발음 멈추기: {{name}}',
+      openItem: '항목 열기 {{name}}',
+    },
+    meta: {
+      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      description:
+        '베트남 음식과 문화 어휘 및 해설을 6개 언어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
+    },
+    pages: {
+      search: '검색',
+      library: '내 학습 공간',
+    },
+  },
+} as const;
