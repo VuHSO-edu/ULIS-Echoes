@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { LotusLogo } from '../Logo';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { ThemeSwitcher } from '../ThemeSwitcher';
+import { UserMenu } from '../auth/UserMenu';
 import { Icon } from '../icons';
 
 /**
@@ -67,9 +68,7 @@ export function Header() {
         <div className="site-header__controls">
           <LanguageSwitcher />
           <ThemeSwitcher />
-          <button type="button" className="btn btn--secondary btn--sm">
-            {t('nav.login')}
-          </button>
+          <UserMenu />
         </div>
 
         <button
@@ -106,9 +105,7 @@ export function Header() {
             <div className="site-menu-overlay__controls">
               <LanguageSwitcher />
               <ThemeSwitcher />
-              <button type="button" className="btn btn--secondary btn--sm" onClick={() => setMenuOpen(false)}>
-                {t('nav.login')}
-              </button>
+              <UserMenu />
             </div>
           </div>
         </div>

@@ -218,3 +218,67 @@ test('auth: kiểm tra session qua verify-otp thật — phiên đăng nhập em
   assert.equal(res.body.data.user.id, login.body.data.user.id);
   db.close();
 });
+
+test('auth: GET /me — guest → user:null; authed → user (phục hồi session khi load lại, US63)', async () => {
+  const { app } = createTestApp(bootAuth);
+
+  const guest = await request(app).get('/api/auth/me');
+  assert.equal(guest.status, 200);
+  assert.equal(guest.body.ok, true);
+  assert.equal(guest.body.data.user, null);
+
+  const email = 'me.kich@sacviet.vn';
+  await request(app).post('/api/auth/request-otp').send({ email });
+  const code = getLastOtp(email);
+  const login = await request(app).post('/api/auth/verify-otp').send({ email, code });
+  const cookie = sessionCookie(login);
+
+  const authed = await request(app).get('/api/auth/me').set('Cookie', cookie);
+  assert.equal(authed.status, 200);
+  assert.equal(authed.body.data.user.id, login.body.data.user.id);
+  assert.equal(authed.body.data.user.displayName, 'me.kich', 'tên tự sinh từ @');
+});
+
+test('auth: PATCH /me — guest 401; authed đổi tên hiển thị (US63), lưu DB, tên trống/không hợp lệ → 400', async () => {
+  const { app, db } = createTestApp(bootAuth);
+
+  const guest = await request(app).patch('/api/auth/me').send({ displayName: 'X' });
+  assert.equal(guest.status, 401);
+  assert.equal(guest.body.error.code, 'UNAUTHORIZED');
+
+  const email = 'doi.ten@sacviet.vn';
+  await request(app).post('/api/auth/request-otp').send({ email });
+  const code = getLastOtp(email);
+  const login = await request(app).post('/api/auth/verify-otp').send({ email, code });
+  const cookie = sessionCookie(login);
+  const uid = login.body.data.user.id;
+
+  // Tên mới (trim chuỗi, bỏ khoảng trắng thừa)
+  const renamed = await request(app)
+    .patch('/api/auth/me')
+    .set('Cookie', cookie)
+    .send({ displayName: '  Nguyễn Văn Sắc  ' });
+  assert.equal(renamed.status, 200);
+  assert.equal(renamed.body.data.user.displayName, 'Nguyễn Văn Sắc');
+  assert.equal(renamed.body.data.user.id, uid);
+
+  // Đã lưu vào DB
+  const row = db.prepare('SELECT display_name FROM users WHERE id = ?').get(uid);
+  assert.equal(row.display_name, 'Nguyễn Văn Sắc');
+
+  // Không hợp lệ
+  const empty = await request(app)
+    .patch('/api/auth/me')
+    .set('Cookie', cookie)
+    .send({ displayName: '   ' });
+  assert.equal(empty.status, 400);
+  assert.equal(empty.body.error.code, 'BAD_REQUEST');
+
+  const long = await request(app)
+    .patch('/api/auth/me')
+    .set('Cookie', cookie)
+    .send({ displayName: 'x'.repeat(41) });
+  assert.equal(long.status, 400);
+
+  db.close();
+});

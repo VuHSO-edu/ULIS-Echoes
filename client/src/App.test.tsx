@@ -18,6 +18,14 @@ import { STORAGE_KEY as LANG_KEY } from './i18n';
 import { THEME_STORAGE_KEY } from './lib/themeService';
 import { fetchCatalog } from './lib/catalog';
 import { fetchItem } from './lib/item';
+import { fetchMe, logout } from './lib/authApi';
+
+// Auth (ticket 12): AuthProvider chạy fetchMe khi mount. Smoke test chỉ cần
+// chrome — không gọi backend; promise treo giữ status=loading (không popup).
+vi.mock('./lib/authApi', () => ({
+  fetchMe: vi.fn(),
+  logout: vi.fn(),
+}));
 
 // Landing (ticket 06) mount MainContentSection → mock catalog để smoke test
 // chrome không phụ thuộc network. Mock KHONG resolve: hành vi loading/data/
@@ -42,6 +50,10 @@ function neverResolveItem() {
   return new Promise<import('./lib/item').ItemData>(() => {});
 }
 
+function neverResolveMe() {
+  return new Promise<{ user: null }>(() => {});
+}
+
 function renderApp(entry = '/') {
   return render(
     <ThemeProvider>
@@ -58,6 +70,10 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
     vi.mocked(fetchCatalog).mockImplementation(neverResolve);
     vi.mocked(fetchItem).mockReset();
     vi.mocked(fetchItem).mockImplementation(neverResolveItem);
+    vi.mocked(fetchMe).mockReset();
+    vi.mocked(fetchMe).mockImplementation(neverResolveMe);
+    vi.mocked(logout).mockReset();
+    vi.mocked(logout).mockResolvedValue({ loggedOut: true });
   });
 
   it('trang chủ render: wordmark + slogan ngắn verbatim + footer', async () => {

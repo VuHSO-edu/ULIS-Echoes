@@ -18,11 +18,19 @@ import { ThemeProvider } from '../lib/theme';
 import { fetchItem, type ItemData } from '../lib/item';
 import { fetchCatalog } from '../lib/catalog';
 import { ApiError } from '../lib/api';
+import { AuthProvider } from '../lib/auth';
+import { ToastProvider } from '../lib/toast';
+import { fetchMe, logout } from '../lib/authApi';
 import { i18n } from '../i18n';
 
 vi.mock('../lib/item', () => ({ fetchItem: vi.fn() }));
 // App-level test mount Landing → MainContentSection → catalog. Mock để không gọi backend.
 vi.mock('../lib/catalog', () => ({ fetchCatalog: vi.fn() }));
+// Auth (ticket 12): fetchMe treo (status=loading) — khỏi gọi backend khi mount.
+vi.mock('../lib/authApi', () => ({
+  fetchMe: vi.fn(),
+  logout: vi.fn(),
+}));
 
 const fetchMock = vi.mocked(fetchItem);
 const catalogMock = vi.mocked(fetchCatalog);
@@ -98,12 +106,16 @@ const enItem: ItemData = {
 
 function renderItemPath(path = '/item/pho') {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <Routes>
-        <Route path="/item/:slug" element={<ItemPage />} />
-        <Route path="/" element={<div data-testid="home-stub" />} />
-      </Routes>
-    </MemoryRouter>,
+    <AuthProvider>
+      <ToastProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path="/item/:slug" element={<ItemPage />} />
+            <Route path="/" element={<div data-testid="home-stub" />} />
+          </Routes>
+        </MemoryRouter>
+      </ToastProvider>
+    </AuthProvider>,
   );
 }
 
@@ -115,6 +127,12 @@ describe('Ticket 08 — Item page /item/:slug', () => {
     );
     catalogMock.mockReset();
     catalogMock.mockImplementation(neverResolveCatalog);
+    vi.mocked(fetchMe).mockReset();
+    vi.mocked(fetchMe).mockImplementation(
+      () => new Promise<{ user: null }>(() => {}),
+    );
+    vi.mocked(logout).mockReset();
+    vi.mocked(logout).mockResolvedValue({ loggedOut: true });
   });
 
   it('hiện breadcrumb "Trang chủ / Ẩm thực / Phở" + 6 tabs + tên/phiên âm + bài + từ vựng (vi)', async () => {
@@ -251,11 +269,15 @@ describe('Ticket 08 — Item page /item/:slug', () => {
       );
     }
     render(
-      <MemoryRouter initialEntries={['/item/pho']}>
-        <Routes>
-          <Route path="/item/:slug" element={<SwapPage />} />
-        </Routes>
-      </MemoryRouter>,
+      <AuthProvider>
+        <ToastProvider>
+          <MemoryRouter initialEntries={['/item/pho']}>
+            <Routes>
+              <Route path="/item/:slug" element={<SwapPage />} />
+            </Routes>
+          </MemoryRouter>
+        </ToastProvider>
+      </AuthProvider>,
     );
     await screen.findByRole('heading', { level: 1, name: 'Phở' });
     expect(fetchMock).toHaveBeenCalledWith('pho', 'vi', expect.anything());

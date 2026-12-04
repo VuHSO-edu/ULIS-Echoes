@@ -30,6 +30,7 @@ import jwt from 'jsonwebtoken';
 import { ok } from '../lib/envelope.js';
 import { HttpError, badRequest, notFound } from '../lib/errors.js';
 import { sendOtpEmail } from './email.js';
+import { requireAuth } from '../middleware/requireAuth.js';
 
 /** Tên cookie session (httpOnly). */
 export const SESSION_COOKIE = 'sacviet_session';
@@ -257,6 +258,29 @@ export function bootAuth(app) {
     const token = signUser(app, user);
     setSessionCookie(res, token, config);
     return ok(res, { user: toUser(user) });
+  });
+
+  // Session hiện tại — client dùng khi load lại trang để phục hồi user menu
+  // (cookie httpOnly nên JS không đọc được; /me là nguồn sự thật).
+  app.get('/api/auth/me', (req, res) => {
+    if (!req.user) return ok(res, { user: null });
+    const row = db
+      .prepare('SELECT id, email, display_name, is_demo FROM users WHERE id = ?')
+      .get(req.user.id);
+    return ok(res, { user: row ? toUser(row) : null });
+  });
+
+  // Đổi tên hiển thị (US63 — "tự sinh từ @, đổi được trong menu").
+  app.patch('/api/auth/me', requireAuth, (req, res) => {
+    const name = String(req.body?.displayName ?? '').trim();
+    if (!name || name.length > 40 || /[\u0000-\u001F\u007F]/.test(name)) {
+      throw badRequest('Tên hiển thị không hợp lệ');
+    }
+    db.prepare('UPDATE users SET display_name = ? WHERE id = ?').run(name, req.user.id);
+    const row = db
+      .prepare('SELECT id, email, display_name, is_demo FROM users WHERE id = ?')
+      .get(req.user.id);
+    return ok(res, { user: toUser(row) });
   });
 
   // Chỉ hoạt động ở dev (spec — login demo user, không phụ thuộc SMTP · US40).

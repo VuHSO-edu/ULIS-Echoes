@@ -10,6 +10,8 @@ import './styles/content.css';
 import './styles/item.css';
 import './styles/flipcard.css';
 import './styles/flipcard-demo.css';
+import './styles/auth.css';
+import './styles/toast.css';
 
 // i18n bất đồng bộ (tài nguyên nội bộ) — khởi tạo xong mới render TỪ app chrome
 initI18n();

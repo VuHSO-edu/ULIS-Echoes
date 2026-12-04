@@ -33,11 +33,11 @@ export class ApiError extends Error {
 
 type Envelope<T> = { ok: true; data: T } | { ok: false; error: ApiErrorBody };
 
-async function unwrap<T>(promise: Promise<{ data: Envelope<T> }>): Promise<T> {
+async function unwrap<T>(promise: Promise<{ status: number; data: Envelope<T> }>): Promise<T> {
   const response = await promise;
   const body = response.data;
   if (body.ok) return body.data;
-  throw new ApiError(0, body.error);
+  throw new ApiError(response.status, body.error);
 }
 
 export const http = {
@@ -49,6 +49,9 @@ export const http = {
   },
   put<T>(url: string, data?: unknown, config?: Parameters<typeof api.put>[2]): Promise<T> {
     return unwrap<T>(api.put<Envelope<T>>(url, data, config));
+  },
+  patch<T>(url: string, data?: unknown, config?: Parameters<typeof api.patch>[2]): Promise<T> {
+    return unwrap<T>(api.patch<Envelope<T>>(url, data, config));
   },
   delete<T>(url: string, config?: Parameters<typeof api.delete>[1]): Promise<T> {
     return unwrap<T>(api.delete<Envelope<T>>(url, config));

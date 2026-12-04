@@ -9,6 +9,7 @@ coverage/
 # Local tool runtime state (never committed)
 .hallmark/
 .impeccable/
+.openidea/
 
 # Environment / secrets
 .env

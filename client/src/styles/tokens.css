@@ -289,6 +289,21 @@
   --menu-border: var(--border-rule);
   --menu-shadow: var(--shadow-pop);
 
+  /* Avatar (user menu §11.3) — tông nóng ấm, chữ paper-0 ≥4.5:1 */
+  --avatar-ink: #FBF6EE;
+  --avatar-0: #9A2B49;
+  --avatar-1: #77452B;
+  --avatar-2: #4B3F8B;
+  --avatar-3: #2F6A49;
+  --avatar-4: #86581F;
+  --avatar-5: #315E7F;
+  --avatar-6: #673A78;
+  --avatar-7: #3E675A;
+
+  /* Modal overlay (login popup §11.1) — hex trước, oklch sau (nét trình duyệt cũ) */
+  --overlay-scrim: #2A2119;
+  --overlay-scrim: oklch(0.22 0.02 56 / 0.55);
+
   /* Footer */
   --footer-bg: var(--surface-raised);
   --footer-rule: var(--border-rule);

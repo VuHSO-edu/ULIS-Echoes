@@ -1,0 +1,346 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) */
+/* critique: P5 H4 E5 S4 R5 V5 — auth: login popup OTP 2 bước (§11.1) · user menu (§11.3) · avatar. */
+
+/* =========================================================================
+   Sắc Việt — auth.css: popup login modal · 6 ô OTP · resend · user menu.
+   Mọi động tác chỉ transform/opacity; modal vào 420ms ra 160ms (§13 · §6.15).
+   ========================================================================= */
+
+/* ---------- Login popup (modal §6.15) ---------- */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background: var(--overlay-scrim);
+  overflow: hidden auto;
+}
+
+.login-dialog {
+  position: relative;
+  width: min(440px, 100%);
+  max-width: 100%;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  background-color: var(--surface-page);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-pop);
+  transform-origin: center;
+  animation: modal-in var(--dur-long) var(--ease-out);
+}
+.login-dialog:focus {
+  outline: none;
+}
+
+.login-dialog__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.login-dialog__close:hover {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.login-dialog__title {
+  font-size: var(--text-title);
+  margin: 0 0 var(--space-sm);
+  padding-inline-end: var(--space-2xl);
+}
+.login-dialog__hint {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+.login-dialog__hint--code {
+  margin-bottom: var(--space-md);
+}
+.login-dialog__expiry {
+  color: var(--text-muted);
+}
+.login-dialog__restoring {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+  padding-block: var(--space-md);
+}
+
+/* Field */
+.login-field {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-sm);
+}
+.login-field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  color: var(--text-secondary);
+}
+.login-field__input,
+.user-menu__name-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-md);
+  background-color: var(--search-pill-bg);
+  border: 1px solid var(--search-pill-border);
+  border-radius: var(--radius-m);
+  color: var(--text-primary);
+  font-size: var(--text-md);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.login-field__input:focus-visible,
+.user-menu__name-input:focus-visible {
+  outline: 2px solid var(--focus-visible);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.login-field__input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.login-dialog__error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+  border-radius: var(--radius-s);
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.login-dialog__primary {
+  width: 100%;
+}
+
+.login-dialog__demo {
+  display: block;
+  margin: var(--space-md) auto 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.login-dialog__demo:hover {
+  color: var(--accent-strong);
+}
+
+/* 6 ô OTP */
+.login-otp {
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+.login-otp__box {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-head);
+  background-color: var(--search-pill-bg);
+  border: 1px solid var(--search-pill-border);
+  border-radius: var(--radius-m);
+  color: var(--text-primary);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.login-otp__box:focus-visible {
+  outline: 2px solid var(--focus-visible);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.login-otp__box.is-invalid {
+  border-color: var(--color-danger);
+}
+
+/* Resend — 1 dòng gộp (R4-F8), inline link (R6-F6) */
+.login-resend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+.login-resend__link {
+  font-size: inherit;
+  color: var(--accent-strong);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.login-resend__link:hover {
+  color: var(--accent-press);
+}
+
+.login-dialog__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.login-dialog__back:hover {
+  color: var(--text-primary);
+}
+
+/* =========================================================================
+   User menu (§11.3) — avatar initial + dropdown (giống lang-switch menu)
+   ========================================================================= */
+.user-menu {
+  position: relative;
+}
+.user-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: 40px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.user-menu__trigger:hover {
+  background-color: var(--surface-raised);
+}
+.user-menu__caret {
+  color: var(--text-muted);
+}
+
+.user-menu__avatar {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--color-ink-900) 22%, transparent);
+  color: var(--avatar-ink);
+  background-color: var(--avatar-0);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-head);
+  line-height: 1;
+}
+.avatar--c0 { background-color: var(--avatar-0); }
+.avatar--c1 { background-color: var(--avatar-1); }
+.avatar--c2 { background-color: var(--avatar-2); }
+.avatar--c3 { background-color: var(--avatar-3); }
+.avatar--c4 { background-color: var(--avatar-4); }
+.avatar--c5 { background-color: var(--avatar-5); }
+.avatar--c6 { background-color: var(--avatar-6); }
+.avatar--c7 { background-color: var(--avatar-7); }
+
+.user-menu__menu {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  z-index: var(--z-dropdown);
+  min-width: 220px;
+  background-color: var(--menu-bg);
+  border-radius: var(--radius-m);
+  box-shadow: var(--menu-shadow);
+  padding: var(--space-2xs);
+  list-style: none;
+  margin: 0;
+  animation: menu-in var(--dur-short) var(--ease-out);
+}
+.user-menu__item {
+  margin: 0;
+  padding: 0;
+}
+.user-menu__item + .user-menu__item {
+  border-top: 1px solid var(--border-rule);
+}
+.user-menu__name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.user-menu__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  overflow-wrap: anywhere;
+}
+.user-menu__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.user-menu__edit:hover {
+  background-color: var(--surface-raised);
+  color: var(--accent-strong);
+}
+.user-menu__edit-row {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  margin-top: var(--space-xs);
+}
+.user-menu__name-input {
+  height: 36px;
+  font-size: var(--text-sm);
+  padding: 0 var(--space-sm);
+  min-width: 0;
+}
+.user-menu__static,
+.user-menu__link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-s);
+  font-size: var(--text-sm);
+  text-align: start;
+  color: var(--text-primary);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.user-menu__static:hover,
+.user-menu__link:hover {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+}
+.user-menu__link--danger {
+  color: var(--color-danger);
+}
+.user-menu__link--danger:hover {
+  color: var(--color-danger);
+}
+
+/* =========================================================================
+   Motion (§13) — modal fade + 8px rise, menu fade + scale .98→1
+   ========================================================================= */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}

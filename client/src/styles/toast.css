@@ -1,0 +1,46 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) */
+/* critique: P5 H4 E5 S4 R5 V5 — toast stack (§6.14 · §12.3): kết quả vô hình/lỗi. */
+
+/* =========================================================================
+   Toast — stack góc dưới (z-toast, role=status/alert + aria-live).
+   Vào 220ms · ở 4s · ra 160ms; chỉ transform/opacity (13). pointer-events none
+   (không cản nội dung); từng toast không chặn click trừ khi hover cần.
+   ========================================================================= */
+.toast-stack {
+  position: fixed;
+  bottom: var(--space-md);
+  left: 0;
+  right: 0;
+  z-index: var(--z-toast);
+  display: grid;
+  justify-items: end;
+  gap: var(--space-xs);
+  padding-inline: var(--space-md);
+  pointer-events: none;
+}
+.toast {
+  background-color: var(--surface-raised);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  animation: toast-in var(--dur-short) var(--ease-out);
+}
+.toast--success {
+  background-color: var(--color-leaf-tint);
+}
+.toast--error {
+  background-color: var(--color-danger-tint);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

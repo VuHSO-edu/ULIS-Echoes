@@ -6,6 +6,9 @@ import {
   type RouteObject,
 } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
+import { LoginPopup } from './components/auth/LoginPopup';
+import { AuthProvider } from './lib/auth';
+import { ToastProvider } from './lib/toast';
 import { LandingPage } from './pages/LandingPage';
 import { SearchPage } from './pages/SearchPage';
 import { MyLibraryPage } from './pages/MyLibraryPage';
@@ -51,7 +54,15 @@ export function App({ initialEntries }: AppProps = {}) {
     [initialEntries]
   );
 
-  return <RouterProvider router={router} future={{ v7_startTransition: true }} />;
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <RouterProvider router={router} future={{ v7_startTransition: true }} />
+        {/* Popup login + toast render toàn cục (header/gating đều mở được). */}
+        <LoginPopup />
+      </ToastProvider>
+    </AuthProvider>
+  );
 }
 
 export default App;

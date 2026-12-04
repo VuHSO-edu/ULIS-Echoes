@@ -4,11 +4,11 @@
 
 **Blocked by:** 11, 04
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Popup 2 bước: email → OTP; paste 6 số + giữ [Xác nhận] (US23, 68)
-- [ ] Resend inline "Gửi lại sau 60s"; đóng/reload mở lại ở bước 2, không nhập lại (US68)
-- [ ] Mọi nút gating guest → mở popup và giữ hành động (tim/note/download/bookmark/upvote/comment/suggestion) (US22)
-- [ ] Đăng nhập xong → hành động dở được thực hiện tiếp tự động (US70)
-- [ ] Tên hiển thị tự sinh từ `@` + đổi được (US63)
-- [ ] Dialog: Esc/click ngoài/✕ đóng; focus trap; chỉ 1 nút primary trong popup
+- [x] Popup 2 bước: email → OTP; paste 6 số + giữ [Xác nhận] (US23, 68)
+- [x] Resend inline "Gửi lại sau 60s"; đóng/reload mở lại ở bước 2, không nhập lại (US68)
+- [x] Mọi nút gating guest → mở popup và giữ hành động (tim/note/download/bookmark/upvote/comment/suggestion) (US22)
+- [x] Đăng nhập xong → hành động dở được thực hiện tiếp tự động (US70)
+- [x] Tên hiển thị tự sinh từ `@` + đổi được (US63)
+- [x] Dialog: Esc/click ngoài/✕ đóng; focus trap; chỉ 1 nút primary trong popup
