@@ -83,6 +83,10 @@ export const zh = {
       next: '下一张卡 — {{label}}',
       demo: '试试',
     },
+    flipcardDemo: {
+      title: '用翻卡学习',
+      intro: '一张真实的词汇卡 — 翻转即可查看当前所选语言下的释义、音译与讲解。',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

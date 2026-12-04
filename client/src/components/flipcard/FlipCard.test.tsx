@@ -127,6 +127,16 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
     // Nút con không tab được khi mặt đang ẩn (aria-hidden + tabIndex -1)
     expect(within(back).getByRole('button', { name: 'Ghi chú' })).toHaveAttribute('tabindex', '0');
   });
+
+  it('showActions=false (demo public, ticket 10) → mặt sau không có 💗/📝', async () => {
+    const user = userEvent.setup();
+    render(<FlipCard {...baseProps} showActions={false} />);
+    const card = screen.getByTestId('flipcard');
+    await user.click(card);
+    expect(card).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button', { name: 'Lưu vào Ôn tập' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ghi chú' })).not.toBeInTheDocument();
+  });
 });
 
 describe('Ticket 09 — FlipCardRail (hàng flipcard §6.8 · US18–19)', () => {

@@ -4,6 +4,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { MainContentSection } from '../components/content/MainContentSection';
+import { FlipCardDemoSection } from '../components/content/FlipCardDemoSection';
 
 export function LandingPage() {
   const { t } = useTranslation();
@@ -14,7 +15,9 @@ export function LandingPage() {
       {/* Cách dùng */}
       {/* Nội dung chính */}
       <MainContentSection />
-      {/* Flipcard demo + Script Library */}
+      {/* Flipcard demo (ticket 10) */}
+      <FlipCardDemoSection />
+      {/* Script Library */}
       {/* Value Props */}
       {/* Community */}
       {/* Ratings · Testimonial · FAQ */}

@@ -83,6 +83,10 @@ export const ja = {
       next: '次のカード — {{label}}',
       demo: '試してみる',
     },
+    flipcardDemo: {
+      title: 'フリップカードで学ぶ',
+      intro: '実際の語彙カード1枚 — めくると選択中の言語での意味・発音・解説が表示されます。',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

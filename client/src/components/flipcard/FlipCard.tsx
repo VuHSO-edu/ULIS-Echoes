@@ -24,6 +24,8 @@ export interface FlipCardProps {
   onHeart?: () => void;
   /** Hook 📝 — guest mở popup login (ticket 12 nối popup) */
   onNote?: () => void;
+  /** Bỏ bộ 💗/📝 gating — dùng cho demo public (ticket 10: lật không cần login) */
+  showActions?: boolean;
   className?: string;
 }
 
@@ -49,6 +51,7 @@ export function FlipCard({
   saved = false,
   onHeart,
   onNote,
+  showActions = true,
   className,
 }: FlipCardProps) {
   const { t } = useTranslation();
@@ -119,37 +122,38 @@ export function FlipCard({
           <p className="flipcard__translation">{translation}</p>
           <span className="flipcard__phonetic">{phonetic}</span>
           <p className="flipcard__gloss">{explanation}</p>
-
-          <div className="flipcard__actions">
-            <button
-              type="button"
-              className={`flipcard__action flipcard__heart${saved ? ' is-saved' : ''}`}
-              aria-label={heartLabel}
-              aria-pressed={saved}
-              title={saved ? heartLabel : undefined}
-              tabIndex={flipped ? 0 : -1}
-              onClick={(e) => {
-                stop(e);
-                onHeart?.();
-              }}
-              data-testid="flipcard-heart"
-            >
-              <Icon name="heart" size={18} />
-            </button>
-            <button
-              type="button"
-              className="flipcard__action"
-              aria-label={t('flipcard.note')}
-              tabIndex={flipped ? 0 : -1}
-              onClick={(e) => {
-                stop(e);
-                onNote?.();
-              }}
-              data-testid="flipcard-note"
-            >
-              <Icon name="note" size={18} />
-            </button>
-          </div>
+          {showActions && (
+            <div className="flipcard__actions">
+              <button
+                type="button"
+                className={`flipcard__action flipcard__heart${saved ? ' is-saved' : ''}`}
+                aria-label={heartLabel}
+                aria-pressed={saved}
+                title={saved ? heartLabel : undefined}
+                tabIndex={flipped ? 0 : -1}
+                onClick={(e) => {
+                  stop(e);
+                  onHeart?.();
+                }}
+                data-testid="flipcard-heart"
+              >
+                <Icon name="heart" size={18} />
+              </button>
+              <button
+                type="button"
+                className="flipcard__action"
+                aria-label={t('flipcard.note')}
+                tabIndex={flipped ? 0 : -1}
+                onClick={(e) => {
+                  stop(e);
+                  onNote?.();
+                }}
+                data-testid="flipcard-note"
+              >
+                <Icon name="note" size={18} />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -83,6 +83,10 @@ export const en = {
       next: 'Next card — {{label}}',
       demo: 'Try it',
     },
+    flipcardDemo: {
+      title: 'Learn with flip cards',
+      intro: 'One real vocabulary card — flip it to see the meaning, phonetic script and explanation in your selected language.',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

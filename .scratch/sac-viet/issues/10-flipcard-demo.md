@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Flipcard demo lật được trên landing, không cần login (US45)
-- [ ] Nghĩa mặt sau đổi theo ngôn ngữ đang chọn
-- [ ] Nhãn "Dùng thử" hiển thị rõ
-- [ ] Dữ liệu từ mục Phở thật (không bịa)
+- [x] Flipcard demo lật được trên landing, không cần login (US45)
+- [x] Nghĩa mặt sau đổi theo ngôn ngữ đang chọn
+- [x] Nhãn "Dùng thử" hiển thị rõ
+- [x] Dữ liệu từ mục Phở thật (không bịa)

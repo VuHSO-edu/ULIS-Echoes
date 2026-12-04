@@ -83,6 +83,10 @@ export const vi = {
       next: 'Thẻ kế tiếp — {{label}}',
       demo: 'Dùng thử',
     },
+    flipcardDemo: {
+      title: 'Học từ với thẻ lật',
+      intro: 'Một thẻ từ vựng thật — lật để xem nghĩa, phiên âm và giải thích theo ngôn ngữ bạn đang chọn.',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

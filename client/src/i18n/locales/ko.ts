@@ -83,6 +83,10 @@ export const ko = {
       next: '다음 카드 — {{label}}',
       demo: '사용해 보기',
     },
+    flipcardDemo: {
+      title: '플립 카드로 배우기',
+      intro: '실제 어휘 카드 하나 — 뒤집으면 현재 언어로 된 뜻, 발음, 설명을 볼 수 있습니다.',
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:

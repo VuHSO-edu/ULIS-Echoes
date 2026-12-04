@@ -83,6 +83,10 @@ export const fr = {
       next: 'Carte suivante — {{label}}',
       demo: 'Essayer',
     },
+    flipcardDemo: {
+      title: 'Apprendre avec les cartes',
+      intro: "Une vraie carte de vocabulaire — retournez-la pour voir le sens, la phonétique et l'explication dans votre langue.",
+    },
     meta: {
       title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
       description:
