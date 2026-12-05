@@ -145,5 +145,46 @@ export const en = {
       search: 'Search',
       library: 'My library',
     },
+    library: {
+      tabs: {
+        favorites: 'Favorites',
+        notes: 'Notes',
+        bookmarks: 'Saved scripts',
+      },
+      empty: {
+        favorites: {
+          title: 'No saved words yet.',
+          body: 'Tap the heart on a vocabulary card and the word will land here to review.',
+          cta: 'Explore vocabulary',
+        },
+        notes: {
+          title: 'No notes yet.',
+          body: 'Notes are saved right on each vocabulary word so you can review them when needed.',
+          cta: 'Explore vocabulary',
+        },
+        bookmarks: {
+          title: 'No saved scripts yet.',
+          body: 'Bookmark a walking-tour script and review it any time.',
+          cta: 'Explore content',
+        },
+      },
+      actions: {
+        unfavorite: 'Remove from favorites',
+        editNote: 'Edit note',
+        deleteNote: 'Delete note',
+        removeBookmark: 'Remove bookmark',
+        save: 'Save',
+        cancel: 'Cancel',
+      },
+      note: {
+        label: 'Note content',
+        count: '{{count}}/{{max}} characters',
+        empty: 'Note cannot be empty',
+        tooLong: 'Note must be at most {{max}} characters',
+        saveFailed: 'Could not save the note, please try again.',
+      },
+      error: 'Could not load your library, please try again later.',
+      retry: 'Retry',
+    },
   },
 } as const;

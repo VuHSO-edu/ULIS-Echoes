@@ -145,5 +145,46 @@ export const ja = {
       search: '検索',
       library: 'マイ学習',
     },
+    library: {
+      tabs: {
+        favorites: 'お気に入り',
+        notes: 'メモ',
+        bookmarks: '保存した台本',
+      },
+      empty: {
+        favorites: {
+          title: 'まだ単語を保存していません。',
+          body: '語彙カードでハートを付けると、単語がここに集まり復習できます。',
+          cta: '語彙を探す',
+        },
+        notes: {
+          title: 'まだメモがありません。',
+          body: 'メモは各語彙に直接保存され、必要なときに復習できます。',
+          cta: '語彙を探す',
+        },
+        bookmarks: {
+          title: 'まだ台本を保存していません。',
+          body: 'ガイド台本をブックマークして、いつでも見返せます。',
+          cta: 'コンテンツを探す',
+        },
+      },
+      actions: {
+        unfavorite: 'お気に入りから外す',
+        editNote: 'メモを編集',
+        deleteNote: 'メモを削除',
+        removeBookmark: 'ブックマークを外す',
+        save: '保存',
+        cancel: 'キャンセル',
+      },
+      note: {
+        label: 'メモ内容',
+        count: '{{count}}/{{max}} 文字',
+        empty: 'メモを空にすることはできません',
+        tooLong: 'メモは{{max}}文字以内で入力してください',
+        saveFailed: 'メモを保存できませんでした。もう一度お試しください。',
+      },
+      error: '学習データを読み込めませんでした。後でもう一度お試しください。',
+      retry: '再試行',
+    },
   },
 } as const;

@@ -145,5 +145,46 @@ export const vi = {
       search: 'Tìm kiếm',
       library: 'Ôn tập',
     },
+    library: {
+      tabs: {
+        favorites: 'Danh sách yêu thích',
+        notes: 'Ghi chú',
+        bookmarks: 'Kịch bản đã lưu',
+      },
+      empty: {
+        favorites: {
+          title: 'Chưa lưu từ nào.',
+          body: 'Tim trên thẻ từ vựng sẽ đưa từ về đây để ôn lại.',
+          cta: 'Khám phá từ vựng',
+        },
+        notes: {
+          title: 'Chưa có ghi chú nào.',
+          body: 'Ghi chú được lưu ngay trên từng từ vựng để bạn ôn lại khi cần.',
+          cta: 'Khám phá từ vựng',
+        },
+        bookmarks: {
+          title: 'Chưa lưu kịch bản nào.',
+          body: 'Đánh dấu kịch bản khi cần dẫn tour để ôn lại mọi lúc.',
+          cta: 'Khám phá nội dung',
+        },
+      },
+      actions: {
+        unfavorite: 'Bỏ yêu thích',
+        editNote: 'Sửa ghi chú',
+        deleteNote: 'Xóa ghi chú',
+        removeBookmark: 'Bỏ đánh dấu',
+        save: 'Lưu',
+        cancel: 'Hủy',
+      },
+      note: {
+        label: 'Nội dung ghi chú',
+        count: '{{count}}/{{max}} ký tự',
+        empty: 'Ghi chú không được để trống',
+        tooLong: 'Ghi chú tối đa {{max}} ký tự',
+        saveFailed: 'Không lưu được ghi chú, hãy thử lại.',
+      },
+      error: 'Không tải được thư viện, hãy thử lại sau.',
+      retry: 'Thử lại',
+    },
   },
 } as const;

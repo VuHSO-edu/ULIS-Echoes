@@ -145,5 +145,46 @@ export const zh = {
       search: '搜索',
       library: '我的学习库',
     },
+    library: {
+      tabs: {
+        favorites: '收藏列表',
+        notes: '笔记',
+        bookmarks: '已保存剧本',
+      },
+      empty: {
+        favorites: {
+          title: '还没有收藏任何词。',
+          body: '在词汇卡上点赞，词就会出现在这里，方便复习。',
+          cta: '探索词汇',
+        },
+        notes: {
+          title: '还没有笔记。',
+          body: '笔记会直接保存在每个词汇上，需要时可随时复习。',
+          cta: '探索词汇',
+        },
+        bookmarks: {
+          title: '还没有保存剧本。',
+          body: '收藏带团讲解剧本，随时回来复习。',
+          cta: '探索内容',
+        },
+      },
+      actions: {
+        unfavorite: '取消收藏',
+        editNote: '编辑笔记',
+        deleteNote: '删除笔记',
+        removeBookmark: '取消收藏',
+        save: '保存',
+        cancel: '取消',
+      },
+      note: {
+        label: '笔记内容',
+        count: '{{count}}/{{max}} 字符',
+        empty: '笔记不能为空',
+        tooLong: '笔记最多 {{max}} 字符',
+        saveFailed: '无法保存笔记，请重试。',
+      },
+      error: '无法加载学习库，请稍后重试。',
+      retry: '重试',
+    },
   },
 } as const;

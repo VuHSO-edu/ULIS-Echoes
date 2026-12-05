@@ -145,5 +145,46 @@ export const fr = {
       search: 'Recherche',
       library: 'Ma bibliothèque',
     },
+    library: {
+      tabs: {
+        favorites: 'Favoris',
+        notes: 'Notes',
+        bookmarks: 'Scripts enregistrés',
+      },
+      empty: {
+        favorites: {
+          title: 'Aucun mot enregistré.',
+          body: 'Cochez le cœur sur une carte de vocabulaire et le mot arrivera ici pour réviser.',
+          cta: 'Explorer le vocabulaire',
+        },
+        notes: {
+          title: 'Aucune note.',
+          body: 'Les notes sont enregistrées directement sur chaque mot pour les retrouver à tout moment.',
+          cta: 'Explorer le vocabulaire',
+        },
+        bookmarks: {
+          title: 'Aucun script enregistré.',
+          body: 'Marquez un script de visite guidée pour le réviser à tout moment.',
+          cta: 'Explorer le contenu',
+        },
+      },
+      actions: {
+        unfavorite: 'Retirer des favoris',
+        editNote: 'Modifier la note',
+        deleteNote: 'Supprimer la note',
+        removeBookmark: 'Retirer le signet',
+        save: 'Enregistrer',
+        cancel: 'Annuler',
+      },
+      note: {
+        label: 'Contenu de la note',
+        count: '{{count}}/{{max}} caractères',
+        empty: 'La note ne peut pas être vide',
+        tooLong: 'La note doit faire au plus {{max}} caractères',
+        saveFailed: 'Impossible d’enregistrer la note, veuillez réessayer.',
+      },
+      error: 'Impossible de charger votre bibliothèque, veuillez réessayer plus tard.',
+      retry: 'Réessayer',
+    },
   },
 } as const;

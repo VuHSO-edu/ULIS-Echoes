@@ -145,5 +145,46 @@ export const ko = {
       search: '검색',
       library: '내 학습 공간',
     },
+    library: {
+      tabs: {
+        favorites: '즐겨찾기 목록',
+        notes: '메모',
+        bookmarks: '저장한 대본',
+      },
+      empty: {
+        favorites: {
+          title: '아직 저장한 단어가 없어요.',
+          body: '어휘 카드에서 하트를 누르면 단어가 여기 모여 복습할 수 있어요.',
+          cta: '어휘 둘러보기',
+        },
+        notes: {
+          title: '아직 메모가 없어요.',
+          body: '메모는 각 어휘에 바로 저장되어 필요할 때 복습할 수 있어요.',
+          cta: '어휘 둘러보기',
+        },
+        bookmarks: {
+          title: '아직 저장한 대본이 없어요.',
+          body: '투어 가이드 대본을 저장해 두고 언제든 다시 봐요.',
+          cta: '콘텐츠 둘러보기',
+        },
+      },
+      actions: {
+        unfavorite: '즐겨찾기 해제',
+        editNote: '메모 수정',
+        deleteNote: '메모 삭제',
+        removeBookmark: '북마크 해제',
+        save: '저장',
+        cancel: '취소',
+      },
+      note: {
+        label: '메모 내용',
+        count: '{{count}}/{{max}}자',
+        empty: '메모는 비워 둘 수 없습니다',
+        tooLong: '메모는 최대 {{max}}자까지 입력할 수 있습니다',
+        saveFailed: '메모를 저장하지 못했어요. 다시 시도해 주세요.',
+      },
+      error: '학습 공간을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.',
+      retry: '다시 시도',
+    },
   },
 } as const;

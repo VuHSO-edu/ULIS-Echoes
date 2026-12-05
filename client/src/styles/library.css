@@ -1,0 +1,255 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) */
+/* critique: P5 H4 E5 S4 R5 V5 — My library: 3 tabs underline · rows hairline · action icon · note editor · empty state. */
+
+/* =========================================================================
+   Sắc Việt — library.css: trang /my-library (ticket 14 · design §10)
+   Tabs underline 2px (pattern 1, không pill — giống item-tabs) · rows list
+   hairline (mỗi row 1 hàng, không card) · action icon tròn 36px · break-word.
+   Chỉ transform + opacity cho động tác (10a).
+   ========================================================================= */
+
+.library-page__head {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-lg);
+}
+.library-page__head h1 {
+  font-size: var(--text-section);
+}
+.library-page__who {
+  color: var(--text-muted);
+}
+.library-page__blocked {
+  color: var(--text-muted);
+}
+.library-page__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+}
+
+/* ---------- Tabs (pattern 1 — underline 2px, không pill, §6.10) ---------- */
+.library-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  padding-block: var(--space-xs) var(--space-md);
+  border-bottom: 1px solid var(--border-rule);
+  margin-bottom: var(--space-sm);
+}
+.library-tabs__tab {
+  padding-block: var(--space-2xs);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.library-tabs__tab:hover {
+  color: var(--text-primary);
+}
+.library-tabs__tab:active {
+  color: var(--accent-press);
+}
+.library-tabs__tab.is-active {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent-strong);
+}
+
+/* ---------- Rows list (hairline — §10) ---------- */
+.library-panel {
+  padding-block: var(--space-sm);
+}
+.library-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.library-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--border-rule);
+}
+.library-row:last-child {
+  border-bottom: 0;
+}
+.library-row__main {
+  display: grid;
+  gap: var(--space-2xs);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.library-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-title);
+  line-height: 1.25;
+}
+.library-row__lang {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-body);
+  color: var(--text-secondary);
+}
+.library-row__phon {
+  font-family: var(--font-ipa);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.library-row__phon--script {
+  font-family: var(--font-body);
+}
+.library-row__meta {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+.library-row__meta--link {
+  color: var(--text-muted);
+}
+.library-note__text {
+  max-width: 72ch;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Chip tình huống kịch bản (bookmark row) */
+.library-chip {
+  justify-self: start;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--accent-wash);
+  color: var(--accent-strong);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+}
+
+/* ---------- Row actions (icon tròn 36px, strand-less) ---------- */
+.library-row__actions {
+  display: flex;
+  gap: var(--space-2xs);
+  flex: 0 0 auto;
+}
+.library-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.library-action:hover {
+  background-color: var(--surface-raised);
+  color: var(--accent-strong);
+}
+.library-action:active {
+  color: var(--accent-press);
+}
+.library-action.is-saved {
+  color: var(--accent-strong);
+}
+.library-action--danger:hover {
+  color: var(--color-danger);
+}
+
+/* ---------- Note editor inline (§10 — sửa/xóa ngay tại row) ---------- */
+.library-note-edit {
+  display: grid;
+  gap: var(--space-xs);
+  width: 100%;
+}
+.library-note-edit__area {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  padding: var(--space-sm);
+  border: 1px solid var(--border-rule-strong);
+  border-radius: var(--radius-m);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.library-note-edit__area:focus {
+  outline: 2px solid var(--focus-visible);
+  outline-offset: 2px;
+}
+.library-note-edit__count {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.library-note-edit__count[data-over='true'] {
+  color: var(--color-danger);
+  font-weight: var(--weight-strong);
+}
+.library-note-edit__err {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+.library-note-edit__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+/* ---------- Empty state (§10 — mỗi tab một câu, §6.13 cú pháp) ---------- */
+.library-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+  padding-block: var(--space-xl);
+}
+.library-empty__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-head);
+}
+.library-empty__body {
+  max-width: 45ch;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+/* ---------- Loading skeleton (§12.1 — theo shape list) ---------- */
+.library-skeleton {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--border-rule);
+}
+.library-skeleton__short {
+  width: 60%;
+}
+
+/* =========================================================================
+   Responsive (§16): ≤640 hành động thụt bớt; note editor nút full-width nếu
+   đủ chật.
+   ========================================================================= */
+@media (max-width: 640px) {
+  .library-tabs {
+    gap: var(--space-md);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .library-tabs__tab {
+    font-size: var(--text-sm);
+  }
+}
