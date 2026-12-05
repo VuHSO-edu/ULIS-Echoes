@@ -80,6 +80,58 @@ export interface SearchData {
 }
 
 /** Fetch tìm kiếm theo từ khóa + locale. `signal` huỷ request cũ khi đổi q/locale. */
-export function fetchSearch(q: string, locale = 'vi', signal?: AbortSignal): Promise<SearchData> {
-  return http.get<SearchData>('/content/search', { params: { q, locale }, signal });
+export interface SearchFetchOptions {
+  /** Giới hạn số kết quả mỗi nhóm (mềm: clamp 1..50, mặc định 20) */
+  limit?: number;
+  signal?: AbortSignal;
+}
+
+export function fetchSearch(q: string, locale = 'vi', opts?: SearchFetchOptions): Promise<SearchData> {
+  const params: Record<string, string> = { q, locale };
+  if (opts?.limit != null) params.limit = String(opts.limit);
+  return http.get<SearchData>('/content/search', { params, signal: opts?.signal });
+}
+
+/* =========================================================================
+   Autocomplete (ticket 21 · §6.3) — gợi ý chạy trên chính payload search API.
+   ========================================================================= */
+
+/** Giới hạn gợi ý của SearchBar (tối đa 6 — US38–39). */
+export const SEARCH_HINT_LIMIT = 6;
+
+export interface SearchHint {
+  id: string;
+  /** Nhóm của hit — quyết định điều hướng khi chọn */
+  kind: 'item' | 'vocabulary' | 'script';
+  /** Route dẫn đích khi chọn (item/vocabulary → /item/:slug; script → /#script-library) */
+  target: string;
+  /** Nhãn hiển thị trong dropdown */
+  label: string;
+  /** Ngôn ngữ khớp của hit (server 19) */
+  matchedLocale: string;
+  exact: boolean;
+}
+
+/**
+ * Rải payload search thành ≤ `limit` gợi ý phẳng: MỤC trước (dẫn thẳng item),
+ * rồi TỪ VỰNG (mở item chứa), rồi KỊCH BẢN. Thứ tự trong từng nhóm do server
+ * sắp — exact-first + ưu tiên locale đang chọn (US62/67).
+ */
+export function buildSearchHints(data: SearchData, limit = SEARCH_HINT_LIMIT): SearchHint[] {
+  const hints: SearchHint[] = [];
+  const push = (hint: SearchHint) => {
+    if (hints.length >= limit) return false;
+    hints.push(hint);
+    return true;
+  };
+  for (const item of data.results.items) {
+    if (!push({ id: `item-${item.slug}`, kind: 'item', target: `/item/${item.slug}`, label: item.name, matchedLocale: item.matched_locale, exact: item.exact })) return hints;
+  }
+  for (const v of data.results.vocabulary) {
+    if (!push({ id: `vocab-${v.id}`, kind: 'vocabulary', target: `/item/${v.item_slug}`, label: v.term, matchedLocale: v.matched_locale, exact: v.exact })) return hints;
+  }
+  for (const s of data.results.scripts) {
+    if (!push({ id: `script-${s.id}`, kind: 'script', target: '/#script-library', label: s.title, matchedLocale: s.matched_locale, exact: s.exact })) return hints;
+  }
+  return hints;
 }

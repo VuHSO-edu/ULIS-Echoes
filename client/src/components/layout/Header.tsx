@@ -1,28 +1,22 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LotusLogo } from '../Logo';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { ThemeSwitcher } from '../ThemeSwitcher';
 import { UserMenu } from '../auth/UserMenu';
 import { Icon } from '../icons';
+import { SearchBar } from '../search/SearchBar';
 
 /**
  * Header — search-led bar (design §6.4). Sticky 68px (--header-h).
  * Wordmark "Sắc Việt" + slogan ngắn BẮT BUỘC "Tinh hoa ẩm thực & văn hóa Việt"
- * (R6-F1, US65). Search pill trỏ /search · nav 3 danh mục · lang · theme · login.
- * ≤800px: burger + overlay (nav/search/lang/theme).
+ * (R6-F1, US65). SearchBar autocomplete trỏ /search hoặc /item/:slug (ticket 21)
+ * · nav 3 danh mục · lang · theme · login. ≤800px: burger + overlay (nav/search/lang/theme).
  */
 export function Header() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [query, setQuery] = useState('');
-
-  const submitSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-  };
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -40,18 +34,7 @@ export function Header() {
           <span className="brand__slogan">{t('app.sloganShort')}</span>
         </Link>
 
-        <form className="search-pill" role="search" onSubmit={submitSearch}>
-          <Icon name="search" size={18} className="search-pill__icon" />
-          <input
-            type="search"
-            className="search-pill__input"
-            name="q"
-            placeholder={t('nav.search')}
-            aria-label={t('nav.search')}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </form>
+        <SearchBar />
 
         <nav className="site-nav" aria-label={t('nav.home')}>
           <Link to="/#cuisine" className="site-nav__link" onClick={closeMenu}>
@@ -91,17 +74,7 @@ export function Header() {
               <Link to="/#culture" onClick={() => setMenuOpen(false)}>{t('nav.culture')}</Link>
               <Link to="/#architecture" onClick={() => setMenuOpen(false)}>{t('nav.architecture')}</Link>
             </nav>
-            <form className="search-pill" role="search" onSubmit={(e) => { submitSearch(e); setMenuOpen(false); }}>
-              <Icon name="search" size={18} className="search-pill__icon" />
-              <input
-                type="search"
-                className="search-pill__input"
-                name="q"
-                placeholder={t('nav.search')}
-                aria-label={t('nav.search')}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </form>
+            <SearchBar onNavigate={closeMenu} />
             <div className="site-menu-overlay__controls">
               <LanguageSwitcher />
               <ThemeSwitcher />

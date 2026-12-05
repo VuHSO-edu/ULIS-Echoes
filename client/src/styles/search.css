@@ -193,3 +193,152 @@
   padding: 1px var(--space-xs);
   white-space: nowrap;
 }
+
+/* =========================================================================
+   SearchBar + autocomplete (ticket 21 · §6.3 · US3/38–39/67)
+   Pill 44px như search-pill cũ (sizing header §6.4); popup gợi ý dropdown
+   (--z-dropdown) trên surface-raised, ≤6 hint + dòng «Có thể bạn muốn tìm…»;
+   empty/loading/error đều có trạng thái rõ. Chỉ transform + opacity (10a).
+   ========================================================================= */
+.searchbar {
+  position: relative;
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.searchbar__pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 44px;
+  padding: 0 var(--space-sm);
+  background-color: var(--search-pill-bg);
+  border: 1px solid var(--search-pill-border);
+  border-radius: var(--radius-full);
+}
+
+.searchbar__pill:focus-within {
+  outline: 2px solid var(--search-pill-focus);
+  outline-offset: 2px;
+}
+
+.searchbar__icon {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.searchbar__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.searchbar__input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Icon camera (slot — ticket 22 mở popup tìm bằng ảnh) */
+.searchbar__camera {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-full);
+}
+
+.searchbar__camera:hover,
+.searchbar__camera:focus-visible {
+  color: var(--accent-strong);
+  background-color: var(--surface-well);
+}
+
+/* Popup gợi ý */
+.searchbar__pop {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  background-color: var(--surface-raised);
+  border-radius: var(--radius-l);
+  box-shadow: var(--menu-shadow);
+  padding: var(--space-2xs);
+  display: grid;
+  gap: 1px;
+  max-height: min(340px, 44vh);
+  overflow-y: auto;
+}
+
+.searchbar__option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-s);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+
+.searchbar__option:hover,
+.searchbar__option.is-active {
+  background-color: var(--surface-well);
+  color: var(--accent-strong);
+}
+
+.searchbar__option-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.searchbar__option mark {
+  background-color: var(--accent-wash);
+  color: inherit;
+  padding: 0 var(--space-3xs);
+  border-radius: var(--radius-s);
+}
+
+.searchbar__option-tag {
+  flex: 0 0 auto;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.searchbar__status {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Trong overlay menu mobile — chiếm trọn bề ngang */
+.site-menu-overlay .searchbar {
+  width: 100%;
+  flex: none;
+}
+
+/* Header desktop: thu hẹp dần khi viewport nhỏ */
+@media (max-width: 1024px) {
+  .searchbar {
+    flex-basis: 280px;
+  }
+}
+
+/* ≤800px: SearchBar desktop ẩn (search chuyển vào overlay burger) */
+@media (max-width: 800px) {
+  .site-header__inner > .searchbar {
+    display: none;
+  }
+}

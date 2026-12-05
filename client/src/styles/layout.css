@@ -100,38 +100,8 @@
   text-overflow: ellipsis;
 }
 
-/* Search pill */
-.search-pill {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  height: 44px;
-  width: min(320px, 32vw);
-  padding: 0 var(--space-sm);
-  background-color: var(--search-pill-bg);
-  border: 1px solid var(--search-pill-border);
-  border-radius: var(--radius-full);
-}
-.search-pill__icon {
-  color: var(--text-muted);
-  flex: 0 0 auto;
-}
-.search-pill__input {
-  flex: 1 1 auto;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  outline: none;
-  font-size: var(--text-sm);
-  color: var(--text-primary);
-}
-.search-pill__input::placeholder {
-  color: var(--text-muted);
-}
-.search-pill:focus-within {
-  outline: 2px solid var(--search-pill-focus);
-  outline-offset: 2px;
-}
+/* Search pill (tokens --search-pill-* dùng chung cho SearchBar ticket 21 & input auth) */
+/* (SearchBar styles live in search.css — §6.3) */
 
 /* Nav 3 danh mục (§6.4) */
 .site-nav {
@@ -285,9 +255,6 @@
 .site-menu-overlay__nav a:hover {
   color: var(--accent-strong);
 }
-.site-menu-overlay .search-pill {
-  width: 100%;
-}
 .site-menu-overlay__controls {
   display: flex;
   align-items: center;
@@ -385,9 +352,6 @@
   .site-nav {
     display: none;
   }
-  .search-pill {
-    width: min(280px, 30vw);
-  }
 }
 
 @media (max-width: 800px) {
@@ -396,9 +360,6 @@
   }
   .brand__slogan {
     display: block;
-  }
-  .search-pill {
-    display: none;
   }
   .site-header__controls {
     display: none;

@@ -37,7 +37,7 @@ export function useSearch(q: string, locale: string): UseSearchResult {
     setLoading(data === null);
     setError(null);
 
-    fetchSearch(trimmed, locale, signal)
+    fetchSearch(trimmed, locale, { signal })
       .then((next) => {
         if (signal.aborted) return;
         setData(next);
