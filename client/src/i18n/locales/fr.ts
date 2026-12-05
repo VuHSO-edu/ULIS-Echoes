@@ -62,6 +62,8 @@ export const fr = {
       retry: 'Réessayer',
       audioPlay: 'Écouter la prononciation : {{name}}',
       audioStop: 'Arrêter la prononciation : {{name}}',
+      audioSample: "Prononciation d'exemple (test)",
+      audioNotReady: "L'audio n'est pas encore prêt",
       openItem: 'Ouvrir l’élément {{name}}',
     },
     item: {

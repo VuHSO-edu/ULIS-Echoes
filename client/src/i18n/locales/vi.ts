@@ -62,6 +62,8 @@ export const vi = {
       retry: 'Thử lại',
       audioPlay: 'Nghe phát âm: {{name}}',
       audioStop: 'Dừng phát âm: {{name}}',
+      audioSample: 'Bản phát âm mẫu (thử nghiệm)',
+      audioNotReady: 'Âm thanh chưa sẵn sàng',
       openItem: 'Mở mục {{name}}',
     },
     item: {

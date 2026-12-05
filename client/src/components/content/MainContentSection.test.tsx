@@ -14,6 +14,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { MainContentSection } from './MainContentSection';
 import { fetchCatalog, type CatalogData, type CatalogItem } from '../../lib/catalog';
 import { i18n } from '../../i18n';
+import { ToastProvider } from '../../lib/toast';
 
 vi.mock('../../lib/catalog', () => ({
   fetchCatalog: vi.fn(),
@@ -91,9 +92,11 @@ const enCatalog: CatalogData = {
 
 function renderSection() {
   return render(
-    <MemoryRouter initialEntries={['/']}>
-      <MainContentSection />
-    </MemoryRouter>,
+    <ToastProvider>
+      <MemoryRouter initialEntries={['/']}>
+        <MainContentSection />
+      </MemoryRouter>
+    </ToastProvider>,
   );
 }
 
@@ -139,7 +142,7 @@ describe('Ticket 06 — Main Content (landing)', () => {
     expect(cards).toHaveLength(3);
     const firstAudio = within(cards[0]).getByRole('button', { name: 'Nghe phát âm: Phở' });
     expect(firstAudio).toBeInTheDocument();
-    // jsdom không có speechSynthesis → click no-op, không crash
+    // jsdom không có speechSynthesis → click → trạng thái lỗi + toast, không crash (ticket 15)
     await userEvent.click(firstAudio);
   });
 

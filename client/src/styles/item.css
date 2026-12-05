@@ -98,7 +98,14 @@
   color: var(--text-muted);
 }
 .item-title__audio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   align-self: center;
+}
+.item-title__audio-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 }
 
 /* ---------- Ảnh slot + bài viết (§8 · US56) ---------- */

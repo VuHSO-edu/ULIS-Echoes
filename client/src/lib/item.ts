@@ -33,6 +33,8 @@ export interface ItemData {
   /** Locale thực tế server dùng (mềm: sai → fallback 'vi') */
   locale: string;
   name: string;
+  /** Tên tiếng Việt gốc — nút loa tên mục đọc tiếng Việt (ticket 15 · US17) */
+  name_vi: string;
   phonetic: string;
   category: string;
   /** Nhãn danh mục theo locale — cho breadcrumb */

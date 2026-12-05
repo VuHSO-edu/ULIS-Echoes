@@ -52,6 +52,12 @@ export function getItem(db, { slug, locale } = {}) {
     .prepare('SELECT name, phonetic, article FROM item_locales WHERE item_id = ? AND locale = ?')
     .get(item.id, resolved);
 
+  // Tên tiếng Việt gốc — nút loa tên mục phát âm mẫu TIẾNG VIỆT dù đang xem ở ngôn
+  // ngữ khác (ticket 15 · US17 — cùng pattern term_vi; fallback tên locale nếu thiếu).
+  const locVi = db
+    .prepare('SELECT name FROM item_locales WHERE item_id = ? AND locale = ?')
+    .get(item.id, 'vi');
+
   // Bài viết 4 đoạn: DB lưu chuỗi, các đoạn ngăn '\n\n' → tách thành mảng (US56).
   const sections = (loc.article || '')
     .split(SECTION_SEPARATOR)
@@ -94,6 +100,7 @@ export function getItem(db, { slug, locale } = {}) {
     slug: item.slug,
     locale: resolved,
     name: loc.name,
+    name_vi: locVi?.name ?? loc.name,
     phonetic: loc.phonetic,
     category: item.category,
     category_label,

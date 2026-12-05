@@ -62,6 +62,8 @@ export const en = {
       retry: 'Retry',
       audioPlay: 'Play pronunciation: {{name}}',
       audioStop: 'Stop pronunciation: {{name}}',
+      audioSample: 'Sample pronunciation (experimental)',
+      audioNotReady: 'Audio not ready yet',
       openItem: 'Open item {{name}}',
     },
     item: {

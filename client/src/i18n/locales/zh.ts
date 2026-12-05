@@ -62,6 +62,8 @@ export const zh = {
       retry: '重试',
       audioPlay: '播放发音：{{name}}',
       audioStop: '停止播放：{{name}}',
+      audioSample: '示范发音（试验）',
+      audioNotReady: '音频尚未就绪',
       openItem: '打开条目 {{name}}',
     },
     item: {

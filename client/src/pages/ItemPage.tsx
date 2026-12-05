@@ -57,7 +57,11 @@ export function ItemPage() {
               {data.name}
             </h1>
             <span className="item-title__phonetic">{data.phonetic}</span>
-            <AudioButton label={data.name} className="item-title__audio" />
+            <span className="item-title__audio">
+              {/* name_vi — nút loa tên mục luôn phát âm mẫu tiếng Việt (ticket 15 · US17) */}
+              <AudioButton label={data.name_vi} />
+              <span className="item-title__audio-label">{t('content.audioSample')}</span>
+            </span>
           </header>
 
           <ItemArticle item={data} />

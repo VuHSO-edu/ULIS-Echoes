@@ -14,6 +14,7 @@ import userEvent from '@testing-library/user-event';
 import { fetchItem, type ItemData } from '../../lib/item';
 import { ApiError } from '../../lib/api';
 import { i18n } from '../../i18n';
+import { ToastProvider } from '../../lib/toast';
 import { FlipCardDemoSection } from './FlipCardDemoSection';
 
 vi.mock('../../lib/item', () => ({ fetchItem: vi.fn() }));
@@ -25,6 +26,7 @@ const phoVi: ItemData = {
   slug: 'pho',
   locale: 'vi',
   name: 'Phở',
+  name_vi: 'Phở',
   phonetic: '/fɤː˧˩/',
   category: 'cuisine',
   category_label: 'Ẩm thực',
@@ -64,7 +66,11 @@ function neverResolve() {
 }
 
 function renderDemo() {
-  return render(<FlipCardDemoSection />);
+  return render(
+    <ToastProvider>
+      <FlipCardDemoSection />
+    </ToastProvider>,
+  );
 }
 
 describe('Ticket 10 — Flipcard demo (Signature §1.3)', () => {

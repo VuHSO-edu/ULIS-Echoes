@@ -6,12 +6,15 @@
  *  3. Mặt sau hiển thị bản dịch + phiên âm + giải thích theo locale + 💗/📝.
  *  4. Nút 💗/📝 đúng state gating guest (hook chờ ticket 12 nối popup).
  *  5. Rail: lướt/swipe + nút ◀▶ chỉ khi >1 card.
+ *  Loa (ticket 15) dùng useToast → render qua ToastProvider (như App thật).
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactElement } from 'react';
 import { FlipCard } from './FlipCard';
 import { FlipCardRail } from './FlipCardRail';
+import { ToastProvider } from '../../lib/toast';
 
 const baseProps = {
   tag: 'Tên gọi & biến thể',
@@ -21,9 +24,13 @@ const baseProps = {
   explanation: 'Món mì nước dùng đặc trưng của Việt Nam.',
 };
 
+function renderWithToast(ui: ReactElement) {
+  return render(<ToastProvider>{ui}</ToastProvider>);
+}
+
 describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
   it('mặt trước: ảnh slot + tag + tên tiếng Việt + loa + hint chữ + icon xoay (US19)', () => {
-    const { container } = render(<FlipCard {...baseProps} />);
+    const { container } = renderWithToast(<FlipCard {...baseProps} />);
     const card = screen.getByTestId('flipcard');
 
     // Card = role=button + aria-pressed (bàn phím Tab + Space/Enter)
@@ -50,7 +57,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
 
   it('click/tap lật: is-flipped + aria-pressed true, mặt sau đọc được, mặt trước ẩn', async () => {
     const user = userEvent.setup();
-    const { container } = render(<FlipCard {...baseProps} />);
+    const { container } = renderWithToast(<FlipCard {...baseProps} />);
     const card = screen.getByTestId('flipcard');
 
     await user.click(card);
@@ -66,7 +73,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
 
   it('bàn phím: Tab vào card + Space/Enter lật', async () => {
     const user = userEvent.setup();
-    render(<FlipCard {...baseProps} />);
+    renderWithToast(<FlipCard {...baseProps} />);
     const card = screen.getByTestId('flipcard');
 
     await user.tab();
@@ -81,7 +88,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
 
   it('mặt sau: bản dịch + phiên âm + giải thích theo locale + nút 💗/📝', async () => {
     const user = userEvent.setup();
-    const { container } = render(<FlipCard {...baseProps} />);
+    const { container } = renderWithToast(<FlipCard {...baseProps} />);
     await user.click(screen.getByTestId('flipcard'));
 
     const back = container.querySelector<HTMLElement>('.flipcard__face--back')!;
@@ -97,7 +104,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
     const user = userEvent.setup();
     const onHeart = vi.fn();
     const onNote = vi.fn();
-    render(<FlipCard {...baseProps} onHeart={onHeart} onNote={onNote} />);
+    renderWithToast(<FlipCard {...baseProps} onHeart={onHeart} onNote={onNote} />);
     const card = screen.getByTestId('flipcard');
 
     // Loa (mặt trước) — bấm không lật card
@@ -115,7 +122,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
 
   it('gating: guest → "Lưu vào Ôn tập"; đã lưu → tim đặc accent + "Đã lưu vào Ôn tập"', async () => {
     const user = userEvent.setup();
-    const { container } = render(<FlipCard {...baseProps} saved />);
+    const { container } = renderWithToast(<FlipCard {...baseProps} saved />);
     await user.click(screen.getByTestId('flipcard'));
 
     const back = container.querySelector<HTMLElement>('.flipcard__face--back')!;
@@ -130,7 +137,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
 
   it('showActions=false (demo public, ticket 10) → mặt sau không có 💗/📝', async () => {
     const user = userEvent.setup();
-    render(<FlipCard {...baseProps} showActions={false} />);
+    renderWithToast(<FlipCard {...baseProps} showActions={false} />);
     const card = screen.getByTestId('flipcard');
     await user.click(card);
     expect(card).toHaveAttribute('aria-pressed', 'true');
@@ -141,7 +148,7 @@ describe('Ticket 09 — FlipCard (thẻ lật 3D §6.8 · US18–19)', () => {
 
 describe('Ticket 09 — FlipCardRail (hàng flipcard §6.8 · US18–19)', () => {
   it('1 card → không hiện nút ◀▶', () => {
-    render(
+    renderWithToast(
       <FlipCardRail label="Tên gọi & biến thể">
         <li className="flipcard-rail__item">
           <FlipCard {...baseProps} />
@@ -153,7 +160,7 @@ describe('Ticket 09 — FlipCardRail (hàng flipcard §6.8 · US18–19)', () =>
   });
 
   it('nhiều card (swipe) → có nút ◀▶; track là <ul> giữ semantic list (US57)', () => {
-    const { container } = render(
+    const { container } = renderWithToast(
       <FlipCardRail label="Tên gọi & biến thể">
         {[0, 1].map((i) => (
           <li className="flipcard-rail__item" key={i}>

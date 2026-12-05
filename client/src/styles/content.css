@@ -183,6 +183,30 @@
   background-color: var(--accent-wash);
   color: var(--accent-strong);
 }
+.audio-btn.is-loading {
+  background-color: var(--surface-raised);
+  color: var(--text-muted);
+  cursor: progress;
+}
+.audio-btn__spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-rule-strong);
+  border-top-color: var(--accent-strong);
+  animation: audio-btn-spin 700ms linear infinite;
+}
+@keyframes audio-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Lỗi phát — chỉ hiện ngắn (1.2s) trước khi về ready; feedback bền là toast.
+   Chỉ đổi màu icon (nền giữ .audio-btn) — danger đủ tương phản trên surface
+   cả sáng/tối, và sloplint không bắt cặp danger/tint (4.0:1 ở dark). */
+.audio-btn.is-error {
+  color: var(--color-danger);
+}
 
 /* ---------- Card "Sắp cập nhật" (nhóm trống — không link, không hover) ---------- */
 .card-preview--soon {

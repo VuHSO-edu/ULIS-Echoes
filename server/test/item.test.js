@@ -19,6 +19,7 @@ test('item: chi tiết mục theo slug (mặc định vi) — đủ metadata + b
   assert.equal(d.slug, 'pho');
   assert.equal(d.locale, 'vi');
   assert.equal(d.name, 'Phở');
+  assert.equal(d.name_vi, 'Phở', 'nút loa cần tên tiếng Việt gốc (ticket 15)');
   assert.equal(d.phonetic, '/fɤː˧˩/');
   assert.equal(d.category, 'cuisine');
   assert.equal(d.category_label, 'Ẩm thực');
@@ -110,6 +111,7 @@ test('item: theo locale — tên, phiên âm, từ vựng và nhãn danh mục �
   const d = zh.body.data;
   assert.equal(d.locale, 'zh');
   assert.equal(d.name, '河粉');
+  assert.equal(d.name_vi, 'Phở', 'tên hiển thị dịch nhưng name_vi luôn là tiếng Việt gốc');
   assert.equal(d.phonetic, 'hé fěn');
   assert.equal(d.category_label, '饮食');
   assert.equal(d.vocabulary[0].words[0].term, '河粉');

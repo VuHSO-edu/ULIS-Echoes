@@ -43,6 +43,7 @@ const viItem: ItemData = {
   slug: 'pho',
   locale: 'vi',
   name: 'Phở',
+  name_vi: 'Phở',
   phonetic: '/fɤː˧˩/',
   category: 'cuisine',
   category_label: 'Ẩm thực',
@@ -155,6 +156,8 @@ describe('Ticket 08 — Item page /item/:slug', () => {
     // loa mục + loa từng flipcard cùng tên → getAllByRole)
     expect(screen.getAllByText('/fɤː˧˩/').length).toBeGreaterThan(0);
     expect(screen.getAllByRole('button', { name: 'Nghe phát âm: Phở' }).length).toBeGreaterThan(0);
+    // Nhãn "Bản phát âm mẫu (thử nghiệm)" gần nút loa tên mục (ticket 15 · R4-F13)
+    expect(screen.getByText('Bản phát âm mẫu (thử nghiệm)')).toBeInTheDocument();
 
     // Ảnh slot placeholder type-at-scale (§5.3) hiện tên mục
     const media = container.querySelector<HTMLElement>('.item-media[data-slot="placeholder"]');
@@ -179,6 +182,9 @@ describe('Ticket 08 — Item page /item/:slug', () => {
     expect(screen.getAllByText('/fəː/').length).toBeGreaterThan(0);
     expect(screen.getByText("Phở is Vietnam's most famous traditional dish.")).toBeInTheDocument();
     expect(screen.getByText('Beef phở')).toBeInTheDocument();
+    // Nút loa TÊN MỤC vẫn đọc tiếng Việt (name_vi) + nhãn experimental theo en
+    expect(screen.getByText('Sample pronunciation (experimental)')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Play pronunciation: Phở' }).length).toBeGreaterThan(0);
 
     const tabsEn = within(screen.getByTestId('item-tabs')).getAllByRole('tab');
     expect(tabsEn[1]).toHaveAttribute('aria-selected', 'true');

@@ -62,6 +62,8 @@ export const ko = {
       retry: '다시 시도',
       audioPlay: '발음 듣기: {{name}}',
       audioStop: '발음 멈추기: {{name}}',
+      audioSample: '예시 발음 (시험)',
+      audioNotReady: '오디오가 아직 준비되지 않았습니다',
       openItem: '항목 열기 {{name}}',
     },
     item: {

@@ -62,6 +62,8 @@ export const ja = {
       retry: '再試行',
       audioPlay: '発音を再生: {{name}}',
       audioStop: '発音を停止: {{name}}',
+      audioSample: 'サンプル発音（試用）',
+      audioNotReady: '音声はまだ準備できていません',
       openItem: '項目を開く {{name}}',
     },
     item: {
