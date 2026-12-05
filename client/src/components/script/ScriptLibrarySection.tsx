@@ -102,6 +102,7 @@ export function ScriptLibrarySection() {
 
   return (
     <section
+      id="script-library"
       className="script-library"
       aria-labelledby="script-library-title"
       data-testid="script-library"

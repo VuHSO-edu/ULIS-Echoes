@@ -1,0 +1,195 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) */
+/* critique: P5 H4 E5 S4 R5 V5 — Search page: 3 nhóm Mục/Từ vựng/Kịch bản · highlight accent-tint · chip [VI] · gợi ý «phở». */
+
+/* =========================================================================
+   Sắc Việt — search.css: trang /search (ticket 20 · design §9 · US38/62/67)
+   Nhóm 3 loại (Mục · Từ vựng · Kịch bản) · từ khớp highlight nền accent-tint
+   (giữ màu chữ — read giữ) · chip ngôn ngữ khớp [VI] · dòng gợi ý «phở» ·
+   empty/error mềm (US69). Chỉ transform + opacity (10a), token-only.
+   ========================================================================= */
+
+.search-page {
+  max-width: 760px;
+}
+
+.search-page__title {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-md);
+}
+
+/* Dòng gợi ý đúng dấu khi không khớp chính xác (F32) */
+.search-page__suggestion {
+  margin-bottom: var(--space-md);
+  color: var(--text-secondary);
+}
+
+.search-page__suggestion a {
+  color: var(--link-visited);
+}
+
+/* Trạng thái rỗng — mềm (US69) */
+.search-page__empty {
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px dashed var(--border-rule-strong);
+  border-radius: var(--radius-l);
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  text-align: center;
+}
+
+.search-page__empty-title {
+  font-size: var(--text-lead);
+}
+
+.search-page__empty-hint {
+  color: var(--text-secondary);
+}
+
+.search-page__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  padding: 0;
+  list-style: none;
+}
+
+.search-page__keywords .btn {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+}
+
+/* Lỗi lần đầu (chưa có kết quả) — retry cục bộ */
+.search-page__error {
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Loading: khung 3 nhóm (skeleton, không spinner trang — §9) */
+.search-page__skeleton {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.search-skeleton__bar {
+  width: 30%;
+  height: 18px;
+  border-radius: var(--radius-s);
+  background-color: var(--surface-well);
+  margin-bottom: var(--space-sm);
+}
+
+.search-skeleton__row {
+  height: 22px;
+  border-radius: var(--radius-s);
+  background-color: var(--surface-well);
+  margin-bottom: var(--space-xs);
+}
+
+/* ---------- Nhóm kết quả ---------- */
+.search-page__groups {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.search-group__title {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-rule);
+  padding-bottom: var(--space-2xs);
+  margin-bottom: var(--space-sm);
+}
+
+.search-group__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Dòng kết quả — grid: nội dung (link) + chip ngôn ngữ bên phải */
+.search-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--border-rule);
+}
+
+.search-row__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-xs);
+}
+
+.search-row__main:hover {
+  color: var(--accent-strong);
+}
+
+.search-row__name {
+  font-weight: var(--weight-strong);
+}
+
+.search-row__meta {
+  color: var(--text-secondary);
+}
+
+.search-row__matched {
+  color: var(--text-secondary);
+}
+
+.search-row__phonetic {
+  color: var(--text-muted);
+  font-family: var(--font-ipa);
+}
+
+.search-row__in {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.search-row__sep {
+  color: var(--text-muted);
+}
+
+/* Đoạn nhắc từ khóa khi khớp bài viết / nội dung script (§9 …) */
+.search-row__excerpt {
+  flex-basis: 100%;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.search-row__excerpt-inline {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Highlight từ khớp — nền accent-tint, GIỮ màu chữ (read giữ, US62) */
+.search-page mark {
+  background-color: var(--accent-wash);
+  color: inherit;
+  padding: 0 var(--space-3xs);
+  border-radius: var(--radius-s);
+}
+
+/* Chip ngôn ngữ khớp [VI] — badge nhỏ, non-interactive (F9-lang) */
+.lang-chip {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-rule-strong);
+  border-radius: var(--radius-m);
+  padding: 1px var(--space-xs);
+  white-space: nowrap;
+}

@@ -94,7 +94,8 @@ function localeOrderFor(requested) {
 function buildItems(db, queryFold, queryExact, requested) {
   const rows = db
     .prepare(
-      `SELECT i.id AS id, i.slug AS slug, i.category AS category, i.sort_order AS sort_order,
+      `SELECT i.id AS id, i.slug AS slug, i.category AS category, i.subgroup_label_vi AS subgroup_label_vi,
+              i.sort_order AS sort_order,
               il.locale AS locale, il.name AS name, il.phonetic AS phonetic, il.article AS article
          FROM items i
          JOIN item_locales il ON il.item_id = i.id`,
@@ -136,6 +137,7 @@ function buildItems(db, queryFold, queryExact, requested) {
       name: requestedRow.name, // hiển thị theo ngôn ngữ đang chọn (§9)
       name_vi: viRow.name, // tên tiếng Việt gốc (song ngữ)
       phonetic: requestedRow.phonetic,
+      subgroup_label: match.row.subgroup_label_vi, // "Món truyền thống" — dòng kết quả §9
       category_label: cat ? cat.label[requested] : match.row.category,
       matched_locale: match.locale, // chip ngôn ngữ khớp (US62)
       exact: match.exact, // dạng khớp — metadata cho client

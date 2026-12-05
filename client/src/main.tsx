@@ -14,6 +14,7 @@ import './styles/auth.css';
 import './styles/toast.css';
 import './styles/library.css';
 import './styles/script.css';
+import './styles/search.css';
 
 // i18n bất đồng bộ (tài nguyên nội bộ) — khởi tạo XONG mới render chrome (M8):
 // initImmediate:false + chờ promise → không có frame đầu hiện key `t(...)` chưa dịch.
