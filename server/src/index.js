@@ -5,6 +5,7 @@ import { bootAuth } from './auth/auth.js';
 import { bootCatalog } from './content/catalog.js';
 import { bootItem } from './content/item.js';
 import { bootScripts } from './content/scripts.js';
+import { bootSearch } from './content/search.js';
 import { bootLibrary } from './library/library.js';
 
 // Dev/prod dùng DB file (ticket 3 sẽ seed); test dùng ':memory:' qua createStore riêng.
@@ -18,6 +19,7 @@ const app = createApp({
     bootCatalog(a);
     bootItem(a);
     bootScripts(a);
+    bootSearch(a);
     bootLibrary(a);
   },
 });
