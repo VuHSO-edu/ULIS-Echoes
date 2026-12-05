@@ -7,16 +7,19 @@ import { ThemeSwitcher } from '../ThemeSwitcher';
 import { UserMenu } from '../auth/UserMenu';
 import { Icon } from '../icons';
 import { SearchBar } from '../search/SearchBar';
+import { CameraPopup } from '../search/CameraPopup';
 
 /**
  * Header — search-led bar (design §6.4). Sticky 68px (--header-h).
  * Wordmark "Sắc Việt" + slogan ngắn BẮT BUỘC "Tinh hoa ẩm thực & văn hóa Việt"
  * (R6-F1, US65). SearchBar autocomplete trỏ /search hoặc /item/:slug (ticket 21)
- * · nav 3 danh mục · lang · theme · login. ≤800px: burger + overlay (nav/search/lang/theme).
+ * + icon camera mở popup tìm bằng ảnh (ticket 22) · nav 3 danh mục · lang ·
+ * theme · login. ≤800px: burger + overlay (nav/search/lang/theme).
  */
 export function Header() {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -34,7 +37,7 @@ export function Header() {
           <span className="brand__slogan">{t('app.sloganShort')}</span>
         </Link>
 
-        <SearchBar />
+        <SearchBar onCameraClick={() => setCameraOpen(true)} />
 
         <nav className="site-nav" aria-label={t('nav.home')}>
           <Link to="/#cuisine" className="site-nav__link" onClick={closeMenu}>
@@ -74,7 +77,13 @@ export function Header() {
               <Link to="/#culture" onClick={() => setMenuOpen(false)}>{t('nav.culture')}</Link>
               <Link to="/#architecture" onClick={() => setMenuOpen(false)}>{t('nav.architecture')}</Link>
             </nav>
-            <SearchBar onNavigate={closeMenu} />
+            <SearchBar
+              onNavigate={closeMenu}
+              onCameraClick={() => {
+                setMenuOpen(false);
+                setCameraOpen(true);
+              }}
+            />
             <div className="site-menu-overlay__controls">
               <LanguageSwitcher />
               <ThemeSwitcher />
@@ -83,6 +92,12 @@ export function Header() {
           </div>
         </div>
       )}
+
+      <CameraPopup
+        open={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onNavigate={closeMenu}
+      />
     </header>
   );
 }

@@ -342,3 +342,189 @@
     display: none;
   }
 }
+
+/* =========================================================================
+   Camera popup — tìm bằng ảnh (ticket 22 · §6.3/§6.15 · US4–6)
+   Modal theo mẫu login (§6.15): overlay scrim + panel shadow-pop, radius-l,
+   --z-modal, focus trap + aria-modal; 3 tile placeholder từ tên thật mục seed
+   (image_url=null — không bịa ảnh); demo "ảnh ngoài dữ liệu" → «Chưa có kết
+   quả» + gợi ý tìm chữ. Chỉ transform/opacity (10a), modal-in dùng chung auth.
+   ========================================================================= */
+.camera-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background: var(--overlay-scrim);
+  overflow: hidden auto;
+}
+
+.camera-dialog {
+  position: relative;
+  width: min(520px, 100%);
+  max-width: 100%;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  background-color: var(--surface-page);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-pop);
+  transform-origin: center;
+  animation: modal-in var(--dur-long) var(--ease-out);
+}
+.camera-dialog:focus {
+  outline: none;
+}
+
+.camera-dialog__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.camera-dialog__close:hover {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.camera-dialog__title {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-lead);
+  line-height: 1.2;
+}
+
+.camera-dialog__hint {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Lưới 3 mẫu — placeholder tên thật mục (type-at-scale cục bộ §5.3) */
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.camera-tile {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--radius-s);
+}
+.camera-tile:focus-visible {
+  outline: 2px solid var(--focus-visible);
+  outline-offset: 2px;
+}
+
+.camera-tile__ph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-s);
+  background-color: var(--surface-well);
+  padding: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-md);
+  line-height: 1.15;
+  text-align: center;
+  overflow: hidden;
+}
+
+.camera-tile__name {
+  font-weight: var(--weight-strong);
+  font-size: var(--text-sm);
+}
+.camera-tile__phonetic {
+  font-family: var(--font-ipa);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.camera-tile__tag {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Demo "ảnh không có trong dữ liệu" (US6) — action phụ, label rõ demo */
+.camera-demo {
+  margin-top: var(--space-md);
+  padding: var(--space-2xs) 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  cursor: pointer;
+  border-radius: var(--radius-s);
+}
+.camera-demo:hover,
+.camera-demo:focus-visible {
+  color: var(--accent-strong);
+}
+
+/* Trạng thái "Chưa có kết quả" + gợi ý tìm chữ (US6) */
+.camera-noresult {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+.camera-noresult__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-lead);
+}
+.camera-noresult__hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+.camera-noresult__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.camera-noresult__kw {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--border-rule-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.camera-noresult__kw:hover,
+.camera-noresult__kw:focus-visible {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+.camera-noresult__back {
+  justify-self: start;
+}
+
+@media (max-width: 520px) {
+  .camera-grid {
+    grid-template-columns: 1fr;
+  }
+  .camera-tile__ph {
+    aspect-ratio: 16 / 7;
+  }
+}
