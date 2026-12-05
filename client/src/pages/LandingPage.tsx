@@ -5,6 +5,7 @@
 import { useTranslation } from 'react-i18next';
 import { MainContentSection } from '../components/content/MainContentSection';
 import { FlipCardDemoSection } from '../components/content/FlipCardDemoSection';
+import { ScriptLibrarySection } from '../components/script/ScriptLibrarySection';
 
 export function LandingPage() {
   const { t } = useTranslation();
@@ -17,7 +18,8 @@ export function LandingPage() {
       <MainContentSection />
       {/* Flipcard demo (ticket 10) */}
       <FlipCardDemoSection />
-      {/* Script Library */}
+      {/* Script Library (ticket 18) */}
+      <ScriptLibrarySection />
       {/* Value Props */}
       {/* Community */}
       {/* Ratings · Testimonial · FAQ */}

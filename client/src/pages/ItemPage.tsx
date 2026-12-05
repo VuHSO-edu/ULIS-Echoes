@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { i18n } from '../i18n';
 import { useItem } from '../hooks/useItem';
@@ -66,6 +66,15 @@ export function ItemPage() {
 
           <ItemArticle item={data} />
           <ItemVocabulary vocabulary={data.vocabulary} locale={data.locale} />
+
+          {/* Teaser Script Library (ticket 18) — link về section trên landing */}
+          <aside className="item-page__teaser" data-testid="item-script-teaser">
+            <h2 className="item-page__teaser-title">{t('script.itemTeaserTitle')}</h2>
+            <p className="item-page__teaser-body">{t('script.itemTeaserBody')}</p>
+            <Link to="/#script-library" className="btn btn--secondary">
+              {t('script.itemTeaserCta')}
+            </Link>
+          </aside>
         </div>
       )}
     </div>
