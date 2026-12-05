@@ -51,9 +51,9 @@ function displayNameFromEmail(email) {
   return email.split('@')[0];
 }
 
-/** Mã OTP 6 chữ số ngẫu nhiên. */
+/** Mã OTP 6 chữ số ngẫu nhiên — CSPRNG (randomInt) vì toàn bộ bảo mật login phụ thuộc tính khó đoán. */
 function issueOtpCode() {
-  return String(Math.floor(100000 + Math.random() * 900000));
+  return String(crypto.randomInt(100000, 1000000));
 }
 
 /** Hash OTP: "salt:sha256(code:salt)" — tránh offline-crack khi DB lộ (6 số entropy thấp). */
@@ -173,6 +173,22 @@ export function bootAuth(app) {
     const now = Date.now();
     const existing = currentOtp(db, email);
 
+    // Lockout (chống brute-force + email-bomb): hàng OTP đang khóa (đã nhập sai đủ
+    // `maxAttempts` lần) → chặn cấp mã mới tới khi hết khóa. verify-otp GIỮ hàng
+    // thay vì xóa nên không thể vòng lại path "tạo mới ngay" không có cooldown.
+    if (existing && existing.attempts >= config.otp.maxAttempts) {
+      if (now < existing.expires_at) {
+        throw new HttpError(429, 'RESEND_TOO_SOON', 'Quá nhiều lần nhập sai, thử lại sau một lát', {
+          detail: {
+            email,
+            resendAfter: Math.max(1, existing.expires_at - now),
+            otpExpiresIn: existing.expires_at - now,
+          },
+        });
+      }
+      // Lockout đã hết hạn → rơi xuống tạo mới (storeOtp thay hàng cũ).
+    }
+
     // Đã có OTP còn hiệu lực (chưa hết hạn + chưa quá số lần thử).
     if (existing && existing.expires_at > now && existing.attempts < config.otp.maxAttempts) {
       if (now < existing.resend_at) {
@@ -246,9 +262,23 @@ export function bootAuth(app) {
       throw new HttpError(410, 'OTP_EXPIRED', 'Mã hết hạn, gửi lại');
     }
     if (!codeMatches(row, code)) {
+      // Đã khóa (đủ maxAttempts) → không gia hạn, chỉ chặn thêm lần thử này.
+      if (row.attempts >= config.otp.maxAttempts) {
+        throw new HttpError(400, 'OTP_INVALID', 'Mã không đúng, hãy thử lại');
+      }
       const attempts = row.attempts + 1;
-      if (attempts >= config.otp.maxAttempts) deleteOtp(db, email);
-      else db.prepare('UPDATE otp_codes SET attempts = ? WHERE id = ?').run(attempts, row.id);
+      if (attempts >= config.otp.maxAttempts) {
+        // Khóa tạm thời (chống brute-force + email-bomb): GIỮ hàng làm marker
+        // lockout với hết hạn = now + lockoutMs — KHÔNG xóa như cũ, để request-otp
+        // vẫn thấy hàng bị khóa và chặn cấp mã mới tới khi hết khóa.
+        db.prepare('UPDATE otp_codes SET attempts = ?, expires_at = ? WHERE id = ?').run(
+          attempts,
+          now + config.otp.lockoutMs,
+          row.id,
+        );
+      } else {
+        db.prepare('UPDATE otp_codes SET attempts = ? WHERE id = ?').run(attempts, row.id);
+      }
       throw new HttpError(400, 'OTP_INVALID', 'Mã không đúng, hãy thử lại');
     }
 

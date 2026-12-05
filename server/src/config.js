@@ -23,8 +23,8 @@ export const config = {
   otp: {
     ttlMs: 10 * 60 * 1000, // 10 phút
     resendAfterMs: 60 * 1000, // gửi lại sau 60s
-    maxAttempts: 5,
-    length: 6,
+    maxAttempts: 5, // chặn brute-force
+    lockoutMs: 5 * 60 * 1000, // sau khi đủ 5 lần sai: khóa cấp mã mới 5 phút
   },
 
   smtp: {

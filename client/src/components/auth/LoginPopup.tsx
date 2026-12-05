@@ -61,8 +61,6 @@ export function LoginPopup() {
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const boxesRef = useRef<(HTMLInputElement | null)[]>([]);
-  const stepRef = useRef<1 | 2>(1);
-  stepRef.current = step;
   const emailRef = useRef(email);
   emailRef.current = email;
 
@@ -88,6 +86,11 @@ export function LoginPopup() {
       .then((state) => {
         if (state.pending) {
           setEmail(stored);
+          // Reset state bước 2 mỗi lần mở lại — không để lại mã nhập sai / lỗi
+          // "Mã không đúng…" của lần trước hiển thị lại (M2 trong review).
+          setDigits(Array(OTP_LENGTH).fill(''));
+          setOtpError('');
+          setEmailError('');
           setResendAt(Date.now() + (state.resendAfter ?? 60_000));
           setStep(2);
         } else {

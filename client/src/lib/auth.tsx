@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { fetchMe, logout as apiLogout, type User } from './authApi';
 
@@ -49,6 +49,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loginContext, setLoginContext] = useState<LoginContextKey | null>(null);
   const [pendingRun, setPendingRun] = useState<(() => void) | null>(null);
 
+  // Gating khi đang phục hồi /me (status=loading): chưa biết đã login chưa → GIỮ
+  // ý định, đợi ready rồi mới quyết (member → chạy ngay; guest → mở popup).
+  // Tránh mở popup login nhầm cho member vừa bấm 💗/📝 trong lúc /me đang chạy (US70).
+  const pendingGuardRef = useRef<{ run: () => void; context?: LoginContextKey } | null>(null);
+
+  const drainPendingGuard = useCallback(() => {
+    const pending = pendingGuardRef.current;
+    if (!pending) return;
+    pendingGuardRef.current = null;
+    if (user) {
+      pending.run();
+      return;
+    }
+    // Guest: giữ hành động + mở popup login với ngữ cảnh (US22/§11.2–US70).
+    setPendingRun(() => pending.run);
+    setLoginContext(pending.context ?? null);
+    setLoginOpen(true);
+  }, [user]);
+
   // Phục hồi session từ cookie (httpOnly → qua /me) khi tải lại trang.
   useEffect(() => {
     let active = true;
@@ -66,6 +85,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
     };
   }, []);
+
+  // Phục hồi /me xong → dù member hay guest, thực thi ý định gating đang chờ.
+  useEffect(() => {
+    if (status === 'ready') drainPendingGuard();
+  }, [status, drainPendingGuard]);
 
   const setUser = useCallback((next: User) => setUserState(next), []);
 
@@ -106,12 +130,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         run();
         return;
       }
-      // Guest: giữ hành động + mở popup login với ngữ cảnh (US22/§11.2).
-      setPendingRun(() => run);
-      setLoginContext(context ?? null);
-      setLoginOpen(true);
+      // Chưa xác nhận login (loading) → giữ ý định chờ ready; guest (ready) → mở
+      // popup ngay. Cả hai đều đi qua pendingGuardRef nên drainPendingGuard chạy
+      // đúng 1 lần (không để sót intent như MyLibraryPage hay bị mở nhầm popup).
+      pendingGuardRef.current = { run, context };
+      if (status === 'ready') drainPendingGuard();
     },
-    [user],
+    [user, status, drainPendingGuard],
   );
 
   const logout = useCallback(async () => {

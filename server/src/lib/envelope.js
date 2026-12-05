@@ -14,6 +14,15 @@ export function ok(res, data, status = 200) {
  * - Lỗi lạ → 500 INTERNAL, KHÔNG lộ message nội bộ ra client.
  */
 export function fail(res, err) {
+  // Body JSON hỏng — express.json()/body-parser ném SyntaxError (type
+  // 'entity.parse.failed', status 400) mà KHÔNG phải HttpError → map về 400
+  // thay vì để rơi vào 500 INTERNAL (M3 trong review).
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      ok: false,
+      error: { code: 'BAD_REQUEST', message: 'Yêu cầu không hợp lệ' },
+    });
+  }
   const isHttp = err instanceof HttpError;
   const status = isHttp && Number.isInteger(err.status) ? err.status : 500;
   const code = isHttp && err.code ? err.code : 'INTERNAL';

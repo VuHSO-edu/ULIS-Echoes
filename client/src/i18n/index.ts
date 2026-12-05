@@ -40,17 +40,22 @@ export function getStoredLocale(): Locale {
   }
 }
 
-export function initI18n() {
-  if (i18n.isInitialized) return i18n;
+export function initI18n(): Promise<unknown> {
+  if (i18n.isInitialized) return Promise.resolve(i18n);
   const resources = { vi, en, zh, ko, ja, fr };
-  return i18n.use(initReactI18next).init({
-    resources,
-    lng: getStoredLocale(),
-    fallbackLng: 'vi',
-    interpolation: { escapeValue: false },
-    returnNull: false,
-    react: { useSuspense: false },
-  });
+  return i18n
+    .use(initReactI18next)
+    .init({
+      resources,
+      lng: getStoredLocale(),
+      fallbackLng: 'vi',
+      interpolation: { escapeValue: false },
+      returnNull: false,
+      react: { useSuspense: false },
+      // KHÔNG defer init qua setTimeout — đảm bảo init() xong đồng bộ thì chuỗi
+      // `initI18n().then(render)` mới render (không frame đầu hiện key `t(...)`).
+      initImmediate: false,
+    });
 }
 
 export { i18n };

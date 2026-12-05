@@ -153,6 +153,63 @@ test('auth: pending khi không có OTP → pending:false (client quay lại bư�
   assert.equal(res.body.data.pending, false);
 });
 
+test('auth: brute-force lockout — 5 lần sai → xin mã mới bị chặn 429 (không bypass được)', async () => {
+  const { app } = createTestApp(bootAuth, { otp: { ttlMs: 60000, resendAfterMs: 30000 } });
+  const email = 'lockout@sacviet.vn';
+  await request(app).post('/api/auth/request-otp').send({ email });
+
+  // 5 lần nhập sai → lần thứ 5 KHÓA hàng (attempts = maxAttempts).
+  for (let i = 0; i < 5; i += 1) {
+    const wrong = await request(app).post('/api/auth/verify-otp').send({ email, code: '000000' });
+    assert.equal(wrong.status, 400);
+    assert.equal(wrong.body.error.code, 'OTP_INVALID');
+  }
+
+  // Đang khóa → request-otp NGAY LẬP TỨC phải bị chặn (429). Trước fix H2, hàng
+  // OTP bị XÓA ở lần sai thứ 5 → request-otp rơi vào "tạo mới tức thì" không
+  // cooldown, kẻ tấn công lặp vô hạn request→đoán→…. Giờ hàng khóa vẫn còn.
+  const blocked = await request(app).post('/api/auth/request-otp').send({ email });
+  assert.equal(blocked.status, 429);
+  assert.equal(blocked.body.error.code, 'RESEND_TOO_SOON');
+  assert.ok(blocked.body.error.detail.resendAfter > 0, 'cooldown lockout còn dư');
+
+  // Khóa → client KHÔNG mở lại bước 2 trong lúc này (pending:false).
+  const pending = await request(app).get('/api/auth/pending').query({ email });
+  assert.equal(pending.body.data.pending, false);
+});
+
+test('auth: lockout hết hạn → xin được mã mới (không khóa vĩnh viễn)', async () => {
+  const { app } = createTestApp(bootAuth, {
+    otp: { ttlMs: 60000, resendAfterMs: 30000, lockoutMs: 30 },
+  });
+  const email = 'lockout-mo@sacviet.vn';
+  await request(app).post('/api/auth/request-otp').send({ email });
+  for (let i = 0; i < 5; i += 1) {
+    const wrong = await request(app).post('/api/auth/verify-otp').send({ email, code: '000000' });
+    assert.equal(wrong.body.error.code, 'OTP_INVALID');
+  }
+
+  // Vẫn đang khóa → chặn.
+  const blocked = await request(app).post('/api/auth/request-otp').send({ email });
+  assert.equal(blocked.status, 429);
+
+  await sleep(40); // qua lockoutMs
+  const re = await request(app).post('/api/auth/request-otp').send({ email });
+  assert.equal(re.status, 200);
+  assert.equal(re.body.data.pending, true);
+});
+
+test('auth: body JSON hỏng → 400 BAD_REQUEST chứ không 500 INTERNAL (M3)', async () => {
+  const { app } = createTestApp(bootAuth);
+  const res = await request(app)
+    .post('/api/auth/request-otp')
+    .set('Content-Type', 'application/json')
+    .send('{"email": "oops'); // JSON hỏng (thiếu dấu đóng)
+  assert.equal(res.status, 400);
+  assert.equal(res.body.ok, false);
+  assert.equal(res.body.error.code, 'BAD_REQUEST');
+});
+
 test('auth: gating 401 khi guest (US22) + login-demo (dev) → authed; logout xóa session', async () => {
   const { app, db } = createTestApp((a) => {
     bootAuth(a);

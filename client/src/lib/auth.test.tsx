@@ -8,7 +8,7 @@
  *  5. logout gọi API + đặt guest; fetchMe phục hồi user khi load lại (US63).
  */
 import { describe, expect, it, beforeEach, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from './auth';
 import type { User } from './authApi';
@@ -110,6 +110,56 @@ describe('Ticket 12 — Auth core: session + gating retention (US70)', () => {
 
     await user.click(screen.getByTestId('guard-save'));
     expect(screen.getByTestId('auth-login-open')).toHaveTextContent('true');
+    expect(screen.getByTestId('auth-context')).toHaveTextContent('save');
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('M1: guard trong lúc /me đang load → KHÔNG mở popup nhầm; member → chạy hành động khi ready', async () => {
+    let resolveMe!: (v: { user: User | null }) => void;
+    authApi.fetchMe.mockImplementation(
+      () =>
+        new Promise<{ user: User | null }>((res) => {
+          resolveMe = res;
+        }),
+    );
+    const run = vi.fn();
+    const user = userEvent.setup();
+    renderCore(run);
+    expect(screen.getByTestId('auth-status')).toHaveTextContent('loading');
+
+    // Bấm 💗 khi chưa biết login chưa → giữ ý định, KHÔNG mở popup (fix M1:
+    // trước đây mở popup ngay vì user=null trong lúc /me đang chạy).
+    await user.click(screen.getByTestId('guard-save'));
+    expect(screen.getByTestId('auth-login-open')).toHaveTextContent('false');
+    expect(run).not.toHaveBeenCalled();
+
+    // Hóa ra đã login → chạy hành động NGAY sau khi ready, không mở popup.
+    await act(async () => {
+      resolveMe({ user: meUser });
+    });
+    await vi.waitFor(() => expect(run).toHaveBeenCalledTimes(1));
+    expect(screen.getByTestId('auth-login-open')).toHaveTextContent('false');
+  });
+
+  it('M1: guard trong lúc /me đang load → guest: ready xong mới MỞ popup (không mất ý định)', async () => {
+    let resolveMe!: (v: { user: User | null }) => void;
+    authApi.fetchMe.mockImplementation(
+      () =>
+        new Promise<{ user: User | null }>((res) => {
+          resolveMe = res;
+        }),
+    );
+    const run = vi.fn();
+    const user = userEvent.setup();
+    renderCore(run);
+
+    await user.click(screen.getByTestId('guard-save'));
+    expect(screen.getByTestId('auth-login-open')).toHaveTextContent('false');
+
+    await act(async () => {
+      resolveMe({ user: null });
+    });
+    await vi.waitFor(() => expect(screen.getByTestId('auth-login-open')).toHaveTextContent('true'));
     expect(screen.getByTestId('auth-context')).toHaveTextContent('save');
     expect(run).not.toHaveBeenCalled();
   });

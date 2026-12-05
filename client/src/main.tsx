@@ -13,13 +13,14 @@ import './styles/flipcard-demo.css';
 import './styles/auth.css';
 import './styles/toast.css';
 
-// i18n bất đồng bộ (tài nguyên nội bộ) — khởi tạo xong mới render TỪ app chrome
-initI18n();
-
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-  <React.StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
-  </React.StrictMode>
-);
+// i18n bất đồng bộ (tài nguyên nội bộ) — khởi tạo XONG mới render chrome (M8):
+// initImmediate:false + chờ promise → không có frame đầu hiện key `t(...)` chưa dịch.
+initI18n().then(() => {
+  ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+    <React.StrictMode>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </React.StrictMode>
+  );
+});
