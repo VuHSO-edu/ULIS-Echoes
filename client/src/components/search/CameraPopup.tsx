@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { i18n } from '../../i18n';
@@ -68,7 +69,7 @@ export function CameraPopup({ open, onClose, onNavigate }: CameraPopupProps) {
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       className="camera-overlay"
       data-testid="camera-popup"
@@ -169,7 +170,7 @@ export function CameraPopup({ open, onClose, onNavigate }: CameraPopupProps) {
                   onClick={() => openItem(sample)}
                 >
                   <span className="camera-tile__ph" aria-hidden="true">
-                    {sample.name[locale]}
+                    <img className="camera-tile__img" src={sample.imageUrl} alt="" />
                   </span>
                   <span className="camera-tile__name">{sample.name[locale]}</span>
                   {sample.phonetic[locale] && (
@@ -193,6 +194,7 @@ export function CameraPopup({ open, onClose, onNavigate }: CameraPopupProps) {
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

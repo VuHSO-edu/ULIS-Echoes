@@ -76,7 +76,7 @@ describe('Ticket 27 — CTA "Đồng hành cùng dự án"', () => {
 
     // 3 fact bên cạnh (head+facts 5 cột).
     expect(screen.getByText('Miễn phí truy cập')).toBeInTheDocument();
-    expect(screen.getByText('Nội dung kiểm duyệt ULIS')).toBeInTheDocument();
+    expect(screen.getByText('Nội dung do cộng đồng rà soát')).toBeInTheDocument();
     expect(screen.getByText('6 ngôn ngữ, chọn tình huống thật')).toBeInTheDocument();
 
     // Nút "Gửi" = outline/secondary (F5-nút — primary duy nhất đã ở hero).

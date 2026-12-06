@@ -1,9 +1,9 @@
-export const vi = {
+﻿export const vi = {
   translation: {
     app: {
-      name: 'Sắc Việt',
+      name: 'ULIS Echoes',
       sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
     },
     nav: {
       cuisine: 'Ẩm thực',
@@ -42,8 +42,8 @@ export const vi = {
       forms: 'Google Forms góp ý',
       join: 'Đồng hành cùng dự án',
       faq: 'FAQ',
-      rights: '© 2026 Sắc Việt',
-      draft: 'Nội dung là bản nháp chờ kiểm duyệt ULIS',
+      rights: '© 2026 ULIS Echoes',
+      draft: 'Nội dung là bản nháp chờ cộng đồng rà soát',
       credit: 'Ảnh thư viện: chờ thay ảnh thật để ghi credit',
       placeholder: '(chờ cập nhật)',
     },
@@ -54,8 +54,8 @@ export const vi = {
     },
     landing: {
       hero: {
-        // Chữ tin cậy — verbatim US46 (R4-F2); giữ tiếng Việt mọi locale.
-        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
+        trustChip: 'Nội dung do cộng đồng sinh viên ngôn ngữ biên soạn',
         // H1 doc-authored đã client xác nhận (F2-H1) — copy: verbatim; chưa có
         // bản dịch nên giữ tiếng Việt mọi locale (như slogan).
         title: 'Tinh hoa Việt bằng sáu thứ tiếng',
@@ -87,7 +87,7 @@ export const vi = {
         },
       },
       value: {
-        title: 'Vì sao chọn Sắc Việt',
+        title: 'Vì sao chọn ULIS Echoes',
         card1: {
           titlePre: 'Tiết kiệm',
           num: '60–80%',
@@ -106,7 +106,7 @@ export const vi = {
         },
         card4: {
           title: 'An tâm về độ chuẩn học thuật',
-          body: 'Nội dung do sinh viên ngôn ngữ biên soạn, chờ kiểm duyệt bởi giảng viên ULIS.',
+          body: 'Nội dung do sinh viên ngôn ngữ biên soạn, được cộng đồng bình chọn và rà soát.',
         },
       },
       ratings: {
@@ -125,9 +125,9 @@ export const vi = {
         draftNote: 'Nội dung minh họa (bản nháp) — chờ lời thật và kiểm duyệt trước khi công khai.',
         t1: {
           name: 'Minh Anh',
-          role: 'Sinh viên Ngôn ngữ Anh, ULIS',
+          role: 'Sinh viên Ngôn ngữ Anh',
           quote:
-            'Trước đây tôi dịch tên món ăn toàn tra Google Dịch nên sai lung tung. Có Sắc Việt, tôi tra được cả phiên âm chuẩn lẫn cả câu giới thiệu món để dùng luôn khi nói. Lần đầu tôi thấy một nơi gom đủ mọi thứ mình cần khi giới thiệu văn hóa Việt bằng tiếng Anh.',
+            'Trước đây tôi dịch tên món ăn toàn tra Google Dịch nên sai lung tung. Có ULIS Echoes, tôi tra được cả phiên âm chuẩn lẫn cả câu giới thiệu món để dùng luôn khi nói. Lần đầu tôi thấy một nơi gom đủ mọi thứ mình cần khi giới thiệu văn hóa Việt bằng tiếng Anh.',
         },
         t2: {
           name: 'Tuấn Kiệt',
@@ -148,11 +148,11 @@ export const vi = {
         open: 'Mở câu hỏi {{n}}',
         close: 'Đóng câu hỏi {{n}}',
         q1: {
-          q: 'Bản dịch trên Sắc Việt có chuẩn không?',
-          a: 'Nội dung trên Sắc Việt do sinh viên chuyên ngành ngôn ngữ biên soạn, được cộng đồng bình chọn và kiểm duyệt bởi giảng viên các khoa tại ULIS. Với mọi đề xuất mới, bạn luôn thấy rõ trạng thái "Đang chờ rà soát" ở bài chưa được duyệt — để biết chính xác mức độ tin cậy của từng nội dung.',
+          q: 'Bản dịch trên ULIS Echoes có chuẩn không?',
+          a: 'Nội dung trên ULIS Echoes do sinh viên chuyên ngành ngôn ngữ biên soạn, được cộng đồng bình chọn và rà soát. Với mọi đề xuất mới, bạn luôn thấy rõ trạng thái "Đang chờ rà soát" ở bài chưa được duyệt — để biết chính xác mức độ tin cậy của từng nội dung.',
         },
         q2: {
-          q: 'Sử dụng Sắc Việt có mất phí không?',
+          q: 'Sử dụng ULIS Echoes có mất phí không?',
           a: 'Không. Truy cập, tìm kiếm, đọc nội dung và học thẻ từ vựng đều hoàn toàn miễn phí. Đăng nhập bằng email cũng miễn phí — chỉ cần thế để mở các tính năng lưu trữ cá nhân như yêu thích, ghi chú và bookmark.',
         },
         q3: {
@@ -160,7 +160,7 @@ export const vi = {
           a: 'Sáu ngôn ngữ: tiếng Việt, tiếng Anh, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Pháp, kèm phiên âm theo hệ chữ phù hợp (IPA, Pinyin, Romaji, romanization). Cả giao diện lẫn nội dung đều được chuyển ngữ đồng bộ.',
         },
         q4: {
-          q: 'Sắc Việt phù hợp với ai?',
+          q: 'ULIS Echoes phù hợp với ai?',
           a: 'Sinh viên ngôn ngữ, hướng dẫn viên du lịch, người học giao tiếp và cả khách quốc tế muốn hiểu đúng văn hóa – ẩm thực Việt trước khi đi tour, dẫn tour hoặc giới thiệu món ăn. Nếu bạn từng "dịch sai tên món ăn" hay lúng túng khi giới thiệu di tích, đây chính là nơi dành cho bạn.',
         },
         q5: {
@@ -177,7 +177,7 @@ export const vi = {
         intro: 'Một hành động: đăng ký tham gia phát triển nội dung.',
         factsAria: 'Lợi ích khi tham gia',
         factFree: 'Miễn phí truy cập',
-        factReview: 'Nội dung kiểm duyệt ULIS',
+        factReview: 'Nội dung do cộng đồng rà soát',
         factLanguages: '6 ngôn ngữ, chọn tình huống thật',
         nameLabel: 'Họ và tên',
         namePlaceholder: 'Ví dụ: Minh Anh',
@@ -302,7 +302,7 @@ export const vi = {
       },
       emptyTitle: 'Chưa tìm thấy “{{query}}”',
       emptyHint: 'Hãy thử một từ khóa khác hoặc một trong các gợi ý bên dưới.',
-      emptyPrompt: 'Nhập từ khóa để tra cứu món ăn, phong tục, lễ hội, từ vựng và kịch bản trên Sắc Việt.',
+      emptyPrompt: 'Nhập từ khóa để tra cứu món ăn, phong tục, lễ hội, từ vựng và kịch bản trên ULIS Echoes.',
       error: 'Không tải được kết quả tìm kiếm, bạn hãy thử lại sau.',
       retry: 'Thử lại',
     },
@@ -379,7 +379,7 @@ export const vi = {
       unsavedToLibrary: 'Đã bỏ lưu khỏi Ôn tập',
     },
     meta: {
-      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
         'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế.',
     },

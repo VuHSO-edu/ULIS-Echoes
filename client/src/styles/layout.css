@@ -113,13 +113,6 @@
   font-size: var(--text-md);
   white-space: nowrap;
 }
-.brand__slogan {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* Search pill (tokens --search-pill-* dùng chung cho SearchBar ticket 21 & input auth) */
 /* (SearchBar styles live in search.css — §6.3) */
@@ -389,9 +382,6 @@
   .site-header__inner {
     gap: var(--space-sm);
   }
-  .brand__slogan {
-    display: block;
-  }
   .site-header__controls {
     display: none;
   }
@@ -401,12 +391,6 @@
   }
   .site-footer__cols {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .brand__slogan {
-    display: none;
   }
 }
 

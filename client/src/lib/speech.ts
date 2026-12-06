@@ -23,21 +23,38 @@ export function speechSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
+/** Chọn giọng đọc phù hợp nhất theo mã ngôn ngữ (ưu tiên vi-VN). */
+function pickVoice(synth: SpeechSynthesis, lang: string): SpeechSynthesisVoice | null {
+  const voices = synth.getVoices();
+  if (!voices.length) return null;
+  const prefix = lang.toLowerCase().split('-')[0];
+  const matches = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
+  if (!matches.length) return null;
+  return (
+    matches.find((v) => v.lang.toLowerCase() === 'vi-vn' && /google|microsoft|hoaimy|namminh/i.test(v.name)) ||
+    matches.find((v) => v.lang.toLowerCase() === 'vi-vn') ||
+    matches[0]
+  );
+}
+
 /**
- * Đọc to `text` bằng giọng `lang` (mặc định 'vi' — phát âm mẫu tiếng Việt).
+ * Đọc to `text` bằng giọng `lang` (mặc định 'vi-VN' — phát âm mẫu tiếng Việt).
  * @returns false khi trình duyệt không hỗ trợ (caller xử lý trạng thái lỗi).
  */
 export function speakLabel(
   text: string,
   callbacks: SpeechCallbacks = {},
-  lang = 'vi',
+  lang = 'vi-VN',
 ): boolean {
   if (!speechSupported()) return false;
   const synth = window.speechSynthesis;
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang;
+  const voice = pickVoice(synth, lang);
+  if (voice) utter.voice = voice;
+  utter.lang = voice?.lang || lang;
   // Tốc độ hơi chậm — dễ nghe cho người học phát âm.
-  utter.rate = 0.95;
+  utter.rate = 0.9;
+  utter.pitch = 1;
   if (callbacks.onStart) utter.onstart = callbacks.onStart;
   if (callbacks.onEnd) utter.onend = callbacks.onEnd;
   if (callbacks.onError) utter.onerror = callbacks.onError;

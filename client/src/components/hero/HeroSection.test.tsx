@@ -1,6 +1,6 @@
 /**
  * Ticket 25 — Hero (design §7.2 · US41/42/46/47/54 · F5/F11/F28) + Steps:
- *  1. Trust chip verbatim US46 "Được kiểm duyệt bởi giảng viên ULIS" — role=status,
+ *  1. Trust chip trung thực (không claim giảng viên) — role=status,
  *     KHÔNG kèm số (con số chỉ ở Value Props/Ratings §7.6 — F11).
  *  2. H1 doc-authored + intro Bản A verbatim (vi); CTA "Khám phá ngay" là primary
  *     DUY NHẤT trang, "Đồng hành cùng dự án" secondary — không lặp số ở hero.
@@ -55,10 +55,11 @@ describe('Ticket 25 — Hero', () => {
     );
   }
 
-  it('trust chip verbatim US46 (role=status) — không kèm số', () => {
+  it('trust chip trung thực (role=status) — không claim giảng viên, không kèm số', () => {
     renderHero();
     const chip = screen.getByRole('status');
-    expect(chip).toHaveTextContent('Được kiểm duyệt bởi giảng viên ULIS');
+    expect(chip).toHaveTextContent('Nội dung do cộng đồng sinh viên ngôn ngữ biên soạn');
+    expect(chip).not.toHaveTextContent('ULIS');
     expect(chip.textContent).not.toMatch(/60|80|82|78|4\.9|5\.0/);
   });
 

@@ -437,13 +437,18 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-s);
   background-color: var(--surface-well);
-  padding: var(--space-xs);
   font-family: var(--font-display);
   font-weight: var(--weight-head);
   font-size: var(--text-md);
   line-height: 1.15;
   text-align: center;
   overflow: hidden;
+}
+.camera-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .camera-tile__name {

@@ -1,9 +1,9 @@
-export const en = {
+﻿export const en = {
   translation: {
     app: {
-      name: 'Sắc Việt',
+      name: 'ULIS Echoes',
       sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
     },
     nav: {
       cuisine: 'Cuisine',
@@ -42,8 +42,8 @@ export const en = {
       forms: 'Google Forms feedback',
       join: 'Join the project',
       faq: 'FAQ',
-      rights: '© 2026 Sắc Việt',
-      draft: 'Content is a draft awaiting ULIS review',
+      rights: '© 2026 ULIS Echoes',
+      draft: 'Content is a draft awaiting community review',
       credit: 'Library photos: credit will be added when real images replace the placeholders',
       placeholder: '(coming soon)',
     },
@@ -54,9 +54,8 @@ export const en = {
     },
     landing: {
       hero: {
-        // Trust string — verbatim US46 (R4-F2): keeps the Vietnamese wording in
-        // every locale (no "ULIS verified" variant). Not translated on purpose.
-        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // Trust chip — honest, neutral phrasing (no lecturer-verification claim).
+        trustChip: 'Written by a community of language students',
         // H1 doc-authored, client-confirmed (F2-H1) — copy: verbatim; no
         // approved translations yet, so the Vietnamese headline stays for all.
         title: 'Tinh hoa Việt bằng sáu thứ tiếng',
@@ -89,7 +88,7 @@ export const en = {
         },
       },
       value: {
-        title: 'Why Sắc Việt',
+        title: 'Why ULIS Echoes',
         card1: {
           titlePre: 'Save',
           num: '60–80%',
@@ -108,7 +107,7 @@ export const en = {
         },
         card4: {
           title: 'Peace of mind on academic accuracy',
-          body: 'Content written by language students, pending review by ULIS lecturers.',
+          body: 'Content written by language students, voted on and reviewed by the community.',
         },
       },
       ratings: {
@@ -128,9 +127,9 @@ export const en = {
           'Illustrative draft content — final quotes require real users and approval before publishing.',
         t1: {
           name: 'Minh Anh',
-          role: 'English Language Student, ULIS',
+          role: 'English Language Student',
           quote:
-            'I used to put dish names through machine translation and got them wrong all the time. With Sắc Việt I can look up the standard phonetics and a full intro line I can actually say. It is the first place that gathers everything I need to present Vietnamese culture in English.',
+            'I used to put dish names through machine translation and got them wrong all the time. With ULIS Echoes I can look up the standard phonetics and a full intro line I can actually say. It is the first place that gathers everything I need to present Vietnamese culture in English.',
         },
         t2: {
           name: 'Tuấn Kiệt',
@@ -151,11 +150,11 @@ export const en = {
         open: 'Open question {{n}}',
         close: 'Close question {{n}}',
         q1: {
-          q: 'How accurate are the translations on Sắc Việt?',
-          a: 'Content is written by language students, voted by the community and reviewed by lecturers across ULIS faculties. Every new suggestion clearly shows a "Pending review" status until approved, so you always know the reliability of each item.',
+          q: 'How accurate are the translations on ULIS Echoes?',
+          a: 'Content is written by language students, voted on and reviewed by the community. Every new suggestion clearly shows a "Pending review" status until approved, so you always know the reliability of each item.',
         },
         q2: {
-          q: 'Does Sắc Việt cost anything?',
+          q: 'Does ULIS Echoes cost anything?',
           a: 'No. Browsing, searching, reading content and studying flipcards are all completely free. Signing in with an email is free too — it only unlocks personal storage features such as favorites, notes and bookmarks.',
         },
         q3: {
@@ -163,7 +162,7 @@ export const en = {
           a: 'Six languages: Vietnamese, English, Chinese, Korean, Japanese and French, with phonetics in the fitting script (IPA, Pinyin, Romaji, romanization). Both the interface and the content switch together.',
         },
         q4: {
-          q: 'Who is Sắc Việt for?',
+          q: 'Who is ULIS Echoes for?',
           a: 'Language students, tour guides, learners of everyday communication, and international visitors who want the Vietnamese food and culture right before touring, guiding or introducing dishes. If you have ever mis-translated a dish name or felt stuck introducing a landmark, this is for you.',
         },
         q5: {
@@ -180,7 +179,7 @@ export const en = {
         intro: 'One action: sign up to help build the content.',
         factsAria: 'Why join',
         factFree: 'Free access',
-        factReview: 'Content reviewed by ULIS lecturers',
+        factReview: 'Content reviewed by the community',
         factLanguages: '6 languages, real-life situations',
         nameLabel: 'Full name',
         namePlaceholder: 'e.g. Minh Anh',
@@ -305,7 +304,7 @@ export const en = {
       },
       emptyTitle: 'No matches for “{{query}}”',
       emptyHint: 'Try another keyword, or one of the suggestions below.',
-      emptyPrompt: 'Type a keyword to search dishes, customs, festivals, vocabulary and scripts on Sắc Việt.',
+      emptyPrompt: 'Type a keyword to search dishes, customs, festivals, vocabulary and scripts on ULIS Echoes.',
       error: 'Could not load search results, please try again later.',
       retry: 'Retry',
     },
@@ -382,7 +381,7 @@ export const en = {
       unsavedToLibrary: 'Removed from My library',
     },
     meta: {
-      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
         'Discover Vietnamese food and culture vocabulary and presentations in 6 languages. Look up the right meaning, hear clear pronunciation, and tour with confidence.',
     },

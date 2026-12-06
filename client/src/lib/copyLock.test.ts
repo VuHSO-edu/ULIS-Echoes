@@ -23,7 +23,7 @@ const CANON = {
   heroTitle: 'Tinh hoa Việt bằng sáu thứ tiếng', // F2-H1 doc-authored
   exploreCta: 'Khám phá ngay', // F5-primary duy nhất
   partnerCta: 'Đồng hành cùng dự án',
-  trustChip: 'Được kiểm duyệt bởi giảng viên ULIS', // US46 verbatim
+  trustChip: 'Nội dung do cộng đồng sinh viên ngôn ngữ biên soạn', // trung thực, không claim giảng viên
   introBảnA:
     'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.',
 } as const;
@@ -56,11 +56,11 @@ describe('Ticket 30 — Copy khóa lock (verbatim · 1-nguồn)', () => {
     expect(introCount).toBe(1);
   });
 
-  it('CTA + trust chip US46 nguyên văn (Đồng hành · Khám phá ngay · ULIS)', () => {
+  it('CTA + trust chip trung thực (Đồng hành · Khám phá ngay · cộng đồng)', () => {
     // exploreCta / partnerCta là chuỗi riêng, so khớp cả dòng.
     expect(vi).toMatch(/exploreCta: 'Khám phá ngay'/);
     expect(vi).toMatch(/partnerCta: 'Đồng hành cùng dự án'/);
-    // Trust chip — verbatim US46, giữ tiếng Việt mọi locale (R4-F2).
+    // Trust chip — trung thực, trung tính (không claim kiểm duyệt giảng viên), giữ theo locale.
     expect(vi).toContain(`'${CANON.trustChip}'`);
 
     // CTA chỉ xuất hiện trong vi.ts (1-nguồn): không hardcode trong component.
@@ -74,7 +74,7 @@ describe('Ticket 30 — Copy khóa lock (verbatim · 1-nguồn)', () => {
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/\/\/[^\n]*/g, '');
     expect(noComment).not.toContain('Khám phá ngay');
-    expect(noComment).not.toContain('Được kiểm duyệt');
+    expect(noComment).not.toContain('cộng đồng sinh viên ngôn ngữ');
   });
 
   it('index.html: title + og:title dùng slogan ngắn nguyên văn (bootstrap SEO)', () => {
@@ -84,10 +84,12 @@ describe('Ticket 30 — Copy khóa lock (verbatim · 1-nguồn)', () => {
     expect(ogTitle).toBe(`Sắc Việt: ${CANON.sloganShort}`);
   });
 
-  it('slogan ngắn hiển thị qua key (Header) — không hardcode', () => {
+  it('slogan ngắn đã BỎ khỏi Header (theo yêu cầu client) — không hardcode', () => {
+    // Header giờ chỉ hiện wordmark; không được tiêu thụ sloganShort hay để chuỗi
+    // tiếng Việt lọt vào JSX (1-nguồn — R6-F1 deviation do client chỉ đạo).
     const header = read('src/components/layout/Header.tsx');
-    expect(header).toContain("t('app.sloganShort')");
     const noComment = header.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+    expect(noComment).not.toContain('sloganShort');
     expect(noComment).not.toContain('Tinh hoa ẩm thực');
   });
 

@@ -1,6 +1,6 @@
 /**
  * Ticket 24 — Community UI tests (landing §7.7 + item page). Checklist:
- *  1. Huy hiệu chuỗi chuẩn (R4-F2): reviewed → "Đã được Giảng viên ULIS kiểm
+ *  1. Huy hiệu chuỗi chuẩn (R4-F2): reviewed → "Đã được kiểm duyệt
  *     duyệt" · pending → "Đang chờ rà soát" — role=status, khớp seed thật
  *     (Nước béo · Xông đất · Bia tiến sĩ · Mâm ngũ quả), không biến thể EN.
  *  2. Upvote gating: guest → popup login giữ ý định (context 'vote'); member →
@@ -54,7 +54,7 @@ const AUTHORS = {
   ngocLinh: { id: 2, displayName: 'Ngọc Linh' },
   thanhTu: { id: 3, displayName: 'Thanh Tú' },
   camille: { id: 5, displayName: 'Camille (du khách)' },
-  gvUlis: { id: 4, displayName: 'Giảng viên ULIS' },
+  reviewer: { id: 4, displayName: 'Người rà soát' },
 };
 
 function makeSuggestion(partial: Partial<Suggestion> & { id: number; term: string }): Suggestion {
@@ -124,7 +124,7 @@ const seedComments: CommunityComment[] = [
   },
   {
     id: 2,
-    author: AUTHORS.gvUlis,
+    author: AUTHORS.reviewer,
     message: 'Tôi đã kiểm tra với cụm từ này trong hướng dẫn du lịch tiếng Anh; chấp nhận được.',
     createdAt: '2026-01-01T00:00:00.000Z',
   },
@@ -207,7 +207,7 @@ describe('Ticket 24 — Community section', () => {
     // Mới nhất trước (mặc định server đã sort; seed trong test giữ thứ tự).
     // Huy hiệu — chuỗi cố định, không đổi theo locale:
     const reviewed = within(cards[0]).getByTestId('community-badge');
-    expect(reviewed).toHaveTextContent('Đã được Giảng viên ULIS kiểm duyệt');
+    expect(reviewed).toHaveTextContent('Đã được kiểm duyệt');
     expect(reviewed).toHaveAttribute('role', 'status');
 
     // Bài pending "Mâm ngũ quả" — "Đang chờ rà soát".
@@ -223,6 +223,8 @@ describe('Ticket 24 — Community section', () => {
 
     // Không có biến thể tiếng Anh của huy hiệu.
     expect(screen.queryByText(/ULIS verified/i)).not.toBeInTheDocument();
+    // Không còn claim "kiểm duyệt giảng viên" trong badge UI.
+    expect(screen.queryByText(/kiểm duyệt bởi giảng viên/i)).not.toBeInTheDocument();
   });
 
   it('tiêu đề + nút "+ Đề xuất bản dịch mới" outline hiện đúng', async () => {

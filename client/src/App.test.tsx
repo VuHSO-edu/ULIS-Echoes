@@ -7,7 +7,7 @@
  *  4. title/meta/OG/favicon hiện diện ở index.html.
  */
 import { describe, expect, it, beforeEach, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -95,14 +95,14 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
     vi.mocked(fetchCommunity).mockImplementation(neverResolveCommunity);
   });
 
-  it('trang chủ render: wordmark + slogan ngắn verbatim + footer', async () => {
+  it('trang chủ render: wordmark (không slogan cạnh logo) + footer', async () => {
     renderApp('/');
 
-    // Wordmark + slogan ngắn BẮT BUỘC (US65) — chuỗi verbatim, không đổi.
-    // Bọc trong header để tránh trùng chữ ở footer (wordmark lặp ở mast footer).
+    // Wordmark hiện qua header; slogan ngắn đã BỎ cạnh logo theo yêu cầu client
+    // (deviation R6-F1/US65). Assert vắng mặt để khóa hành vi hiện tại.
     const header = within(screen.getByTestId('header'));
     expect(header.getByText('Sắc Việt')).toBeInTheDocument();
-    expect(header.getByText('Tinh hoa ẩm thực & văn hóa Việt')).toBeInTheDocument();
+    expect(header.queryByText('Tinh hoa ẩm thực & văn hóa Việt')).not.toBeInTheDocument();
 
     // Header + Footer đều hiện qua Layout
     expect(screen.getByTestId('header')).toBeInTheDocument();
@@ -151,10 +151,6 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
     expect(screen.getAllByText('Cuisine').length).toBeGreaterThan(0);
     expect(localStorage.getItem(LANG_KEY)).toBe('en');
     expect(document.documentElement.lang).toBe('en');
-    // Slogan ngắn là chuỗi verbatim, không dịch
-    expect(
-      screen.getByText('Tinh hoa ẩm thực & văn hóa Việt')
-    ).toBeInTheDocument();
   });
 
   it('theme tri-state: chuyển Tối/Sáng + lưu lựa chọn', async () => {
@@ -177,6 +173,54 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
 
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+  });
+
+  it('nav tab (Ẩm thực) cuộn mượt tới section #cuisine — không bấm chết (hash-scroll)', async () => {
+    // Catalog resolve để landing mount .cat-block#cuisine (Layout hash-scroll).
+    vi.mocked(fetchCatalog).mockResolvedValue({
+      locale: 'vi',
+      categories: [
+        {
+          key: 'cuisine',
+          label: 'Ẩm thực',
+          subgroups: [
+            {
+              key: 'traditional_dish',
+              label: 'Món truyền thống',
+              empty: false,
+              items: [
+                {
+                  slug: 'pho',
+                  name: 'Phở',
+                  tags: 'chủ đề mẫu',
+                  image_url: null,
+                  subgroup_label: 'Món truyền thống',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    } as never);
+    // jsdom không implement scrollIntoView — stub để ghi nhận + tránh nổ.
+    const spy = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = spy;
+    try {
+      renderApp('/');
+      const cuisineLink = within(screen.getByTestId('header')).getByRole('link', {
+        name: 'Ẩm thực',
+      });
+      expect(cuisineLink).toHaveAttribute('href', '/#cuisine');
+      await userEvent.click(cuisineLink);
+      await waitFor(() => expect(spy).toHaveBeenCalled());
+      expect(spy).toHaveBeenCalledWith(
+        expect.objectContaining({ behavior: 'smooth', block: 'start' }),
+      );
+      expect(document.getElementById('cuisine')).toBeTruthy();
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
   });
 
   it('index.html có title/meta/OG/favicon (bootstrap không flash)', () => {

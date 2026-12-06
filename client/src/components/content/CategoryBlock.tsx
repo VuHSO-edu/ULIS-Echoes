@@ -37,9 +37,8 @@ export function CategoryBlock({ category, locale }: CategoryBlockProps) {
   // roving tabindex: khi chưa chọn, tab đầu vẫn vào được bằng phím Tab
   const rovingIndex = selectedIndex === -1 ? 0 : selectedIndex;
 
-  const hasEmptyGroup = category.subgroups.some((s) => s.empty);
-  // 1 thẻ status gộp: vài nhóm trống cùng danh mục → 1 thẻ "Sắp cập nhật"
-  const showStatus = (activeKey === null && hasEmptyGroup) || groups.some((s) => s.empty);
+  // Chỉ hiện thẻ "Sắp cập nhật" khi người dùng bấm vào tab nhóm trống (không hiện ở chế độ mặc định)
+  const showStatus = activeKey !== null && groups.some((s) => s.empty);
 
   const focusTab = (index: number) => tabRefs.current[index]?.focus();
 

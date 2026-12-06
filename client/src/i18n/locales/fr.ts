@@ -1,9 +1,9 @@
-export const fr = {
+﻿export const fr = {
   translation: {
     app: {
-      name: 'Sắc Việt',
+      name: 'ULIS Echoes',
       sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
     },
     nav: {
       cuisine: 'Cuisine',
@@ -42,8 +42,8 @@ export const fr = {
       forms: 'Formulaire Google',
       join: 'Rejoindre le projet',
       faq: 'FAQ',
-      rights: '© 2026 Sắc Việt',
-      draft: 'Contenu provisoire, en attente de relecture ULIS',
+      rights: '© 2026 ULIS Echoes',
+      draft: 'Contenu provisoire, en attente de relecture par la communauté',
       credit: 'Photos : mention à ajouter quand les images réelles remplaceront les visuels',
       placeholder: '(à venir)',
     },
@@ -54,8 +54,8 @@ export const fr = {
     },
     landing: {
       hero: {
-        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
-        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
+        trustChip: 'Écrit par une communauté d’étudiants en langues',
         // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
         title: 'Tinh hoa Việt bằng sáu thứ tiếng',
         // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
@@ -77,7 +77,7 @@ export const fr = {
         step3: { title: 'Parler en six langues', body: 'Scénarios et audio pour guider avec confiance.' },
       },
       value: {
-        title: 'Pourquoi Sắc Việt',
+        title: 'Pourquoi ULIS Echoes',
         card1: {
           titlePre: 'Économisez',
           num: '60–80 %',
@@ -96,7 +96,7 @@ export const fr = {
         },
         card4: {
           title: 'Tranquille sur la rigueur académique',
-          body: 'Des contenus rédigés par des étudiants en langues, en attente de relecture par les enseignants de l’ULIS.',
+          body: 'Des contenus rédigés par des étudiants en langues, votés et relus par la communauté.',
         },
       },
       ratings: {
@@ -116,9 +116,9 @@ export const fr = {
           'Contenu de brouillon illustratif — remplacé par de vrais avis, autorisés, avant publication.',
         t1: {
           name: 'Minh Anh',
-          role: 'Étudiante en langue anglaise, ULIS',
+          role: 'Étudiante en langue anglaise',
           quote:
-            'Avant, je traduisais les noms de plats avec la machine et je me trompais tout le temps. Avec Sắc Việt, je trouve la phonétique standard et une phrase d’introduction complète que je peux dire telle quelle. C’est la première fois que je vois tout ce dont j’ai besoin pour présenter la culture vietnamienne en anglais réuni au même endroit.',
+            'Avant, je traduisais les noms de plats avec la machine et je me trompais tout le temps. Avec ULIS Echoes, je trouve la phonétique standard et une phrase d’introduction complète que je peux dire telle quelle. C’est la première fois que je vois tout ce dont j’ai besoin pour présenter la culture vietnamienne en anglais réuni au même endroit.',
         },
         t2: {
           name: 'Tuấn Kiệt',
@@ -139,11 +139,11 @@ export const fr = {
         open: 'Ouvrir la question {{n}}',
         close: 'Fermer la question {{n}}',
         q1: {
-          q: 'Les traductions sur Sắc Việt sont-elles fiables ?',
-          a: 'Les contenus sont rédigés par des étudiants en langues, votés par la communauté et relus par les enseignants des facultés de l’ULIS. Chaque nouvelle proposition affiche clairement un statut « En cours de relecture » tant qu’elle n’est pas validée, pour connaître précisément la fiabilité de chaque contenu.',
+          q: 'Les traductions sur ULIS Echoes sont-elles fiables ?',
+          a: 'Les contenus sont rédigés par des étudiants en langues, votés et relus par la communauté. Chaque nouvelle proposition affiche clairement un statut « En cours de relecture » tant qu’elle n’est pas validée, pour connaître précisément la fiabilité de chaque contenu.',
         },
         q2: {
-          q: 'L’utilisation de Sắc Việt est-elle payante ?',
+          q: 'L’utilisation de ULIS Echoes est-elle payante ?',
           a: 'Non. La navigation, la recherche, la lecture des contenus et les cartes de vocabulaire sont entièrement gratuites. La connexion par e-mail est gratuite aussi — elle sert simplement à accéder aux fonctions de stockage personnel comme les favoris, notes et signets.',
         },
         q3: {
@@ -151,7 +151,7 @@ export const fr = {
           a: 'Six langues : vietnamien, anglais, chinois, coréen, japonais et français, avec une phonétique adaptée à chaque système (IPA, pinyin, romaji, romanisation). L’interface et les contenus basculent ensemble.',
         },
         q4: {
-          q: 'À qui s’adresse Sắc Việt ?',
+          q: 'À qui s’adresse ULIS Echoes ?',
           a: 'Aux étudiants en langues, guides touristiques, apprenants de la conversation et visiteurs internationaux qui veulent comprendre la culture et la gastronomie vietnamiennes avant de voyager, guider ou présenter un plat. Si vous avez déjà mal traduit un nom de plat ou hésité devant un site, c’est exactement votre outil.',
         },
         q5: {
@@ -168,7 +168,7 @@ export const fr = {
         intro: 'Une seule action : s’inscrire pour participer au développement des contenus.',
         factsAria: 'Pourquoi participer',
         factFree: 'Accès gratuit',
-        factReview: 'Contenus relus par les enseignants ULIS',
+        factReview: 'Contenus relus par la communauté',
         factLanguages: '6 langues, situations réelles',
         nameLabel: 'Nom complet',
         namePlaceholder: 'ex. Minh Anh',
@@ -293,7 +293,7 @@ export const fr = {
       },
       emptyTitle: 'Aucun résultat pour « {{query}} »',
       emptyHint: 'Essayez un autre mot-clé ou l’une des suggestions ci-dessous.',
-      emptyPrompt: 'Saisissez un mot-clé pour chercher plats, coutumes, fêtes, vocabulaire et scripts sur Sắc Việt.',
+      emptyPrompt: 'Saisissez un mot-clé pour chercher plats, coutumes, fêtes, vocabulaire et scripts sur ULIS Echoes.',
       error: 'Impossible de charger les résultats, réessayez plus tard.',
       retry: 'Réessayer',
     },
@@ -370,7 +370,7 @@ export const fr = {
       unsavedToLibrary: 'Retiré de Ma bibliothèque',
     },
     meta: {
-      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
         'Découvrez le vocabulaire et les présentations de la cuisine et de la culture vietnamiennes en 6 langues. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
     },

@@ -10,7 +10,7 @@ export { ApiError };
  * trước + phân trang 10/lần · upvote 1 lượt/user + toggle.
  *
  * Chuỗi tin cậy (R4-F2): huy hiệu 2 trạng thái là CHUỖI CỐ ĐỊNH tiếng Việt ở
- * MỌI locale (không biến thể EN "ULIS verified") — tách thành hằng để UI đồng
+ * MỌI locale (không biến thể EN) — tách thành hằng để UI đồng
  * bộ một nguồn. Giới hạn độ dài spec §15 (đồng bộ server): comment ≤500 ·
  * thuật ngữ ≤80 · bản dịch ≤200 · ngữ cảnh ≤500 (UI counter hiểu data-over).
  */
@@ -24,7 +24,7 @@ export const COMMENT_MAX = 500;
 export const COMMENT_PAGE = 10;
 
 /** Huy hiệu trạng thái — chuỗi cố định, mọi locale (R4-F2, không biến thể EN). */
-export const BADGE_REVIEWED = 'Đã được Giảng viên ULIS kiểm duyệt';
+export const BADGE_REVIEWED = 'Đã được kiểm duyệt';
 export const BADGE_PENDING = 'Đang chờ rà soát';
 
 export interface SuggestionAuthor {

@@ -27,7 +27,7 @@ test('item: chi tiết mục theo slug (mặc định vi) — đủ metadata + b
   assert.equal(d.subgroup_label, 'Món truyền thống');
   assert.ok(typeof d.tags === 'string' && d.tags.length > 0, 'tags không rỗng');
   assert.ok('image_url' in d, 'phải có trường image_url (placeholder nullable)');
-  assert.equal(d.image_url, null);
+  assert.equal(d.image_url, '/images/pho.jpg');
   assert.equal(d.sections.length, 4, 'bài viết đúng 4 đoạn');
   assert.equal(d.vocabulary.length, 4, 'từ vựng đúng 4 bậc');
   db.close();

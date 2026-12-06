@@ -11,10 +11,11 @@ import { CameraPopup } from '../search/CameraPopup';
 
 /**
  * Header — search-led bar (design §6.4). Sticky 68px (--header-h).
- * Wordmark "Sắc Việt" + slogan ngắn BẮT BUỘC "Tinh hoa ẩm thực & văn hóa Việt"
- * (R6-F1, US65). SearchBar autocomplete trỏ /search hoặc /item/:slug (ticket 21)
- * + icon camera mở popup tìm bằng ảnh (ticket 22) · nav 3 danh mục · lang ·
- * theme · login. ≤800px: burger + overlay (nav/search/lang/theme).
+ * Wordmark "Sắc Việt" (aria-label giữ slogan đầy đủ chỉ cho screen reader).
+ * Theo yêu cầu client: BỎ slogan ngắn "Tinh hoa ẩm thực & văn hóa Việt" cạnh
+ * wordmark (deviation R6-F1/US65 do client chỉ đạo). SearchBar autocomplete
+ * trỏ /search hoặc /item/:slug (ticket 21) + icon camera mở popup tìm bằng ảnh
+ * (ticket 22) · nav 3 danh mục · lang · theme · login. ≤800px: burger + overlay.
  */
 export function Header() {
   const { t } = useTranslation();
@@ -34,7 +35,6 @@ export function Header() {
         >
           <LotusLogo size={28} className="brand__mark" />
           <span className="brand__word">{t('app.name')}</span>
-          <span className="brand__slogan">{t('app.sloganShort')}</span>
         </Link>
 
         <SearchBar onCameraClick={() => setCameraOpen(true)} />

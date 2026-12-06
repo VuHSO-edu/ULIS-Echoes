@@ -10,6 +10,7 @@ import type { Locale } from '../i18n';
  */
 export interface CameraSample {
   slug: string;
+  imageUrl: string;
   /** items.category — cuisine · culture · architecture */
   category: 'cuisine' | 'culture' | 'architecture';
   /** items.subgroup_key — khớp taxonomy */
@@ -29,6 +30,7 @@ const c = (vi: string, en: string, zh: string, ko: string, ja: string, fr: strin
 export const CAMERA_SAMPLES: CameraSample[] = [
   {
     slug: 'pho',
+    imageUrl: '/images/pho.jpg',
     category: 'cuisine',
     subgroup: 'traditional_dish',
     name: c('Phở', 'Phở', '河粉', '포', 'フォー', 'Phở'),
@@ -38,6 +40,7 @@ export const CAMERA_SAMPLES: CameraSample[] = [
   },
   {
     slug: 'tet',
+    imageUrl: '/images/tet.jpg',
     category: 'culture',
     subgroup: 'traditional_festival',
     name: c('Tết Nguyên Đán', 'Lunar New Year', '春节', '구정', '旧正月（テト）', 'Nouvel An lunaire'),
@@ -47,6 +50,7 @@ export const CAMERA_SAMPLES: CameraSample[] = [
   },
   {
     slug: 'van-mieu',
+    imageUrl: '/images/van-mieu.jpg',
     category: 'architecture',
     subgroup: 'historical_site',
     name: c(

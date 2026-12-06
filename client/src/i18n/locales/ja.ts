@@ -1,9 +1,9 @@
-export const ja = {
+﻿export const ja = {
   translation: {
     app: {
-      name: 'Sắc Việt',
+      name: 'ULIS Echoes',
       sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
     },
     nav: {
       cuisine: '料理',
@@ -42,8 +42,8 @@ export const ja = {
       forms: 'Google フォーム意見',
       join: 'プロジェクトに参加',
       faq: 'よくある質問',
-      rights: '© 2026 Sắc Việt',
-      draft: '内容はレビュー待ちの草稿です（ULIS）',
+      rights: '© 2026 ULIS Echoes',
+      draft: '内容はレビュー待ちの草稿です（コミュニティ）',
       credit: '写真提供: 実際の画像に差し替えた際にクレジットを追記します',
       placeholder: '（準備中）',
     },
@@ -54,8 +54,8 @@ export const ja = {
     },
     landing: {
       hero: {
-        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
-        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
+        trustChip: '言語系の学生コミュニティによる執筆',
         // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
         title: 'Tinh hoa Việt bằng sáu thứ tiếng',
         // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
@@ -77,7 +77,7 @@ export const ja = {
         step3: { title: '6言語で話す', body: 'シナリオと音声で自信を持って案内。' },
       },
       value: {
-        title: 'Sắc Việtを選ぶ理由',
+        title: 'ULIS Echoesを選ぶ理由',
         card1: {
           titlePre: '検索時間',
           num: '60–80%',
@@ -96,7 +96,7 @@ export const ja = {
         },
         card4: {
           title: '学術的な正確さで安心',
-          body: '言語系学生が執筆し、ULIS教員の査読を経る内容です。',
+          body: '言語系学生が執筆し、コミュニティの投票と査読を経る内容です。',
         },
       },
       ratings: {
@@ -116,9 +116,9 @@ export const ja = {
           '例示用のドラフト内容です — 公開前には実際の声と許可に差し替えます。',
         t1: {
           name: 'Minh Anh',
-          role: 'ULIS 英語専攻の学生',
+          role: '英語専攻の学生',
           quote:
-            '以前は料理名を機械翻訳に頼ってばかりで、よく間違えていました。Sắc Việtなら標準的な発音記号も、そのまま使える紹介文も一度に調べられます。ベトナム文化を英語で紹介するために必要なものが一か所に集まったのは初めてです。',
+            '以前は料理名を機械翻訳に頼ってばかりで、よく間違えていました。ULIS Echoesなら標準的な発音記号も、そのまま使える紹介文も一度に調べられます。ベトナム文化を英語で紹介するために必要なものが一か所に集まったのは初めてです。',
         },
         t2: {
           name: 'Tuấn Kiệt',
@@ -139,11 +139,11 @@ export const ja = {
         open: '質問{{n}}を開く',
         close: '質問{{n}}を閉じる',
         q1: {
-          q: 'Sắc Việtの翻訳は正確ですか？',
-          a: '内容は言語系の学生が執筆し、コミュニティの投票とULIS各学科の教員による査読を経ています。新しい提案は承認前には必ず「レビュー待ち」と表示され、項目ごとに信頼度を正確に判断できます。',
+          q: 'ULIS Echoesの翻訳は正確ですか？',
+          a: '内容は言語系の学生が執筆し、コミュニティの投票と査読を経ています。新しい提案は承認前には必ず「レビュー待ち」と表示され、項目ごとに信頼度を正確に判断できます。',
         },
         q2: {
-          q: 'Sắc Việtの利用は有料ですか？',
+          q: 'ULIS Echoesの利用は有料ですか？',
           a: 'いいえ。閲覧・検索・コンテンツの閲覧・単語カード学習はすべて無料です。メールでのログインも無料で、お気に入り・メモ・ブックマークなどの個人保存機能のためだけに必要なものです。',
         },
         q3: {
@@ -151,7 +151,7 @@ export const ja = {
           a: '6言語：ベトナム語・英語・中国語・韓国語・日本語・フランス語に、適切な表記の発音（IPA、ピンイン、ローマ字など）を添えています。画面も内容もまとめて切り替わります。',
         },
         q4: {
-          q: 'Sắc Việtはどんな人向けですか？',
+          q: 'ULIS Echoesはどんな人向けですか？',
           a: '言語専攻の学生、旅行ガイド、会話を学ぶ人、ツアーやガイド、料理紹介の前にベトナムの文化・食を正しく理解したい海外からの訪問者向けです。料理名を訳し間違えた、史跡紹介で言葉に詰まった経験があれば、まさにそれ用の場所です。',
         },
         q5: {
@@ -168,7 +168,7 @@ export const ja = {
         intro: 'たった1つのアクション: コンテンツづくりへの参加を登録。',
         factsAria: '参加のメリット',
         factFree: '無料で利用',
-        factReview: 'ULIS教員が監修する内容',
+        factReview: 'コミュニティが監修する内容',
         factLanguages: '6言語・実際の場面',
         nameLabel: '氏名',
         namePlaceholder: '例: Minh Anh',
@@ -292,7 +292,7 @@ export const ja = {
       },
       emptyTitle: '「{{query}}」に一致する結果がありません',
       emptyHint: '別のキーワードか、下の候補をお試しください。',
-      emptyPrompt: 'キーワードを入力して、Sắc Việt で料理・風習・祭り・語彙・解説スクリプトを検索できます。',
+      emptyPrompt: 'キーワードを入力して、ULIS Echoes で料理・風習・祭り・語彙・解説スクリプトを検索できます。',
       error: '検索結果を読み込めませんでした。あとでもう一度お試しください。',
       retry: '再試行',
     },
@@ -369,7 +369,7 @@ export const ja = {
       unsavedToLibrary: 'マイライブラリから削除しました',
     },
     meta: {
-      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
         'ベトナムの食と文化の語彙と解説を6言語で。正しい意味、標準の発音、自信を持ったガイドを。',
     },

@@ -126,8 +126,8 @@ describe('Ticket 06 — Main Content (landing)', () => {
     expect(within(section).getByRole('heading', { level: 3, name: 'Tết Nguyên Đán' })).toBeInTheDocument();
     expect(within(section).getByRole('heading', { level: 3, name: 'Văn Miếu Quốc Tử Giám' })).toBeInTheDocument();
 
-    // Nhóm trống: 1 thẻ "Sắp cập nhật" gộp mỗi danh mục (US10) — 3 thẻ, không phải theo số tab
-    expect(within(section).getAllByTestId('coming-soon')).toHaveLength(3);
+    // Mặc định (chưa bấm tab nào) không hiện thẻ "Sắp cập nhật"
+    expect(within(section).queryAllByTestId('coming-soon')).toHaveLength(0);
   });
 
   it('card preview dẫn tới /item/:slug và có nút loa placeholder', async () => {

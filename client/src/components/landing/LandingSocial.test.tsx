@@ -90,7 +90,7 @@ describe('Ticket 26 — Testimonial (§7.8b)', () => {
 
     const avatars = screen.getAllByText(/./, { selector: '.testimonial__avatar' });
     expect(avatars.map((a) => a.textContent)).toEqual(['M', 'T', 'Y']);
-    expect(screen.getByText('Sinh viên Ngôn ngữ Anh, ULIS')).toBeInTheDocument();
+    expect(screen.getByText('Sinh viên Ngôn ngữ Anh')).toBeInTheDocument();
   });
 
   it('chú thích NHÁP hiển thị rõ (46a) — không phô "lời người thật"', () => {

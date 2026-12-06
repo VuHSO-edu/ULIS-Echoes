@@ -74,6 +74,6 @@ describe('Ticket 28 — Footer (§6.6)', () => {
     renderFooter();
     expect(screen.getByText('© 2026 Sắc Việt')).toBeInTheDocument();
     expect(screen.getByText('Ảnh thư viện: chờ thay ảnh thật để ghi credit')).toBeInTheDocument();
-    expect(screen.getByText('Nội dung là bản nháp chờ kiểm duyệt ULIS')).toBeInTheDocument();
+    expect(screen.getByText('Nội dung là bản nháp chờ cộng đồng rà soát')).toBeInTheDocument();
   });
 });

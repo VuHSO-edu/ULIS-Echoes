@@ -106,10 +106,13 @@ export function HeroSection({ intervalMs = SLIDE_INTERVAL_MS }: HeroSectionProps
                   data-slot={s.slug}
                   aria-hidden={i !== index}
                 >
-                  <p className="hero-carousel__name">{s.name[locale]}</p>
-                  <p className="hero-carousel__ipa" lang="vi">
-                    {s.phonetic[locale]}
-                  </p>
+                  <img className="hero-carousel__img" src={s.imageUrl} alt="" />
+                  <div className="hero-carousel__overlay">
+                    <p className="hero-carousel__name">{s.name[locale]}</p>
+                    <p className="hero-carousel__ipa" lang="vi">
+                      {s.phonetic[locale]}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

@@ -1,9 +1,9 @@
-export const zh = {
+﻿export const zh = {
   translation: {
     app: {
-      name: 'Sắc Việt',
+      name: 'ULIS Echoes',
       sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
     },
     nav: {
       cuisine: '美食',
@@ -42,8 +42,8 @@ export const zh = {
       forms: 'Google 表单反馈',
       join: '加入项目',
       faq: '常见问题',
-      rights: '© 2026 Sắc Việt',
-      draft: '内容为草稿，等待 ULIS 审核',
+      rights: '© 2026 ULIS Echoes',
+      draft: '内容为草稿，等待社区审核',
       credit: '图库图片：替换为真实图片后补记来源',
       placeholder: '（筹备中）',
     },
@@ -54,8 +54,8 @@ export const zh = {
     },
     landing: {
       hero: {
-        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
-        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // 信任文案 —— 诚实、中性的表述（不再声明教师审校）。
+        trustChip: '由语言专业学生社区编写',
         // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
         title: 'Tinh hoa Việt bằng sáu thứ tiếng',
         // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
@@ -76,7 +76,7 @@ export const zh = {
         step3: { title: '用六种语言开口', body: '用情景脚本和音频自信交流。' },
       },
       value: {
-        title: '为什么选择 Sắc Việt',
+        title: '为什么选择 ULIS Echoes',
         card1: {
           titlePre: '节省',
           num: '60–80%',
@@ -95,7 +95,7 @@ export const zh = {
         },
         card4: {
           title: '学术严谨，安心使用',
-          body: '内容由语言专业学生编写，等待 ULIS 教师审核。',
+          body: '内容由语言专业学生编写，经社区投票与审核。',
         },
       },
       ratings: {
@@ -114,9 +114,9 @@ export const zh = {
         draftNote: '示意草稿内容——正式上线前将替换为真实用户评价并取得许可。',
         t1: {
           name: 'Minh Anh',
-          role: '英语语言专业学生，ULIS',
+          role: '英语语言专业学生',
           quote:
-            '以前我翻译菜名全靠机器翻译，经常出错。有了 Sắc Việt，我能查到标准音标，还有可以直接开口用的完整介绍句。这是我第一次看到把介绍越南文化所需的一切集中在一个地方。',
+            '以前我翻译菜名全靠机器翻译，经常出错。有了 ULIS Echoes，我能查到标准音标，还有可以直接开口用的完整介绍句。这是我第一次看到把介绍越南文化所需的一切集中在一个地方。',
         },
         t2: {
           name: 'Tuấn Kiệt',
@@ -137,11 +137,11 @@ export const zh = {
         open: '打开问题 {{n}}',
         close: '关闭问题 {{n}}',
         q1: {
-          q: 'Sắc Việt 上的译文准确吗？',
-          a: '内容由语言专业学生编写、社区投票，并由 ULIS 各系教师审核。每个新建议在通过前都会清楚显示"待审阅"状态，让你准确知道每条内容的可信度。',
+          q: 'ULIS Echoes 上的译文准确吗？',
+          a: '内容由语言专业学生编写、社区投票并审核。每个新建议在通过前都会清楚显示"待审阅"状态，让你准确知道每条内容的可信度。',
         },
         q2: {
-          q: '使用 Sắc Việt 要收费吗？',
+          q: '使用 ULIS Echoes 要收费吗？',
           a: '不需要。浏览、搜索、阅读内容和学习翻卡完全免费。用邮箱登录同样免费——登录只是为了解锁收藏、笔记和书签等个人存储功能。',
         },
         q3: {
@@ -149,7 +149,7 @@ export const zh = {
           a: '六种语言：越南语、英语、中文、韩语、日语、法语，并配有合适的音标（IPA、拼音、罗马字等）。界面和内容会同步切换。',
         },
         q4: {
-          q: 'Sắc Việt 适合谁？',
+          q: 'ULIS Echoes 适合谁？',
           a: '语言专业学生、导游、想练口语的学习者，以及想在旅游、带团或介绍美食前先弄懂越南文化与饮食的国际游客。如果你曾译错菜名、或介绍古迹时语塞，这里正是为你准备的。',
         },
         q5: {
@@ -166,7 +166,7 @@ export const zh = {
         intro: '一个动作：注册参与内容共建。',
         factsAria: '参与的好处',
         factFree: '免费访问',
-        factReview: '内容经 ULIS 教师审核',
+        factReview: '内容经社区审核',
         factLanguages: '6 种语言，真实情境',
         nameLabel: '姓名',
         namePlaceholder: '例如：Minh Anh',
@@ -290,7 +290,7 @@ export const zh = {
       },
       emptyTitle: '未找到 “{{query}}”',
       emptyHint: '请尝试其他关键词，或下方建议。',
-      emptyPrompt: '输入关键词，在 Sắc Việt 上搜索美食、风俗、节日、词汇与讲解稿。',
+      emptyPrompt: '输入关键词，在 ULIS Echoes 上搜索美食、风俗、节日、词汇与讲解稿。',
       error: '无法加载搜索结果，请稍后重试。',
       retry: '重试',
     },
@@ -367,7 +367,7 @@ export const zh = {
       unsavedToLibrary: '已从我的学习库移除',
     },
     meta: {
-      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
         '用 6 种语言探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
     },

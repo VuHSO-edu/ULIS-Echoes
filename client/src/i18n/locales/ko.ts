@@ -1,9 +1,9 @@
-export const ko = {
+﻿export const ko = {
   translation: {
     app: {
-      name: 'Sắc Việt',
+      name: 'ULIS Echoes',
       sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
     },
     nav: {
       cuisine: '요리',
@@ -42,8 +42,8 @@ export const ko = {
       forms: 'Google Forms 의견',
       join: '프로젝트 참여',
       faq: 'FAQ',
-      rights: '© 2026 Sắc Việt',
-      draft: '내용은 검토 대기 중인 초안입니다 (ULIS)',
+      rights: '© 2026 ULIS Echoes',
+      draft: '내용은 커뮤니티 검토 대기 중인 초안입니다',
       credit: '이미지 라이브러리: 실제 사진으로 교체한 뒤 출처를 표시합니다',
       placeholder: '(준비 중)',
     },
@@ -54,8 +54,8 @@ export const ko = {
     },
     landing: {
       hero: {
-        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
-        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
+        trustChip: '언어 전공 학생 커뮤니티가 집필한 콘텐츠',
         // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
         title: 'Tinh hoa Việt bằng sáu thứ tiếng',
         // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
@@ -77,7 +77,7 @@ export const ko = {
         step3: { title: '6개 언어로 말하기', body: '상황별 스크립트와 음성으로 자신 있게.' },
       },
       value: {
-        title: 'Sắc Việt를 선택하는 이유',
+        title: 'ULIS Echoes를 선택하는 이유',
         card1: {
           titlePre: '검색 시간',
           num: '60–80%',
@@ -96,7 +96,7 @@ export const ko = {
         },
         card4: {
           title: '학술적 정확성에 안심',
-          body: '언어 전공 학생이 집필하고 ULIS 교수의 검수 절차를 거칩니다.',
+          body: '언어 전공 학생이 집필하고 커뮤니티 투표와 검수를 거치는 콘텐츠입니다.',
         },
       },
       ratings: {
@@ -116,9 +116,9 @@ export const ko = {
           '예시용 초안 내용입니다 — 공개 전에 실제 후기와 허락으로 교체됩니다.',
         t1: {
           name: 'Minh Anh',
-          role: 'ULIS 영어언어학과 학생',
+          role: '영어언어학과 학생',
           quote:
-            '전에는 음식 이름을 기계 번역으로 옮기느라 자주 틀렸어요. Sắc Việt 덕에 표준 발음 기호와 바로 입에 올릴 수 있는 소개문을 모두 찾을 수 있었어요. 베트남 문화를 영어로 소개하는 데 필요한 모든 게 한곳에 모인 건 처음입니다.',
+            '전에는 음식 이름을 기계 번역으로 옮기느라 자주 틀렸어요. ULIS Echoes 덕에 표준 발음 기호와 바로 입에 올릴 수 있는 소개문을 모두 찾을 수 있었어요. 베트남 문화를 영어로 소개하는 데 필요한 모든 게 한곳에 모인 건 처음입니다.',
         },
         t2: {
           name: 'Tuấn Kiệt',
@@ -139,11 +139,11 @@ export const ko = {
         open: '질문 {{n}} 열기',
         close: '질문 {{n}} 닫기',
         q1: {
-          q: 'Sắc Việt의 번역 정확한가요?',
-          a: '내용은 언어 전공 학생이 집필하고 커뮤니티 투표와 ULIS 각 학과 교수의 검수를 거칩니다. 새 제안은 승인 전에 항상 "검토 대기" 상태로 표시되어, 항목별 신뢰도를 정확히 알 수 있습니다.',
+          q: 'ULIS Echoes의 번역 정확한가요?',
+          a: '내용은 언어 전공 학생이 집필하고 커뮤니티 투표와 검수를 거칩니다. 새 제안은 승인 전에 항상 "검토 대기" 상태로 표시되어, 항목별 신뢰도를 정확히 알 수 있습니다.',
         },
         q2: {
-          q: 'Sắc Việt 이용에 비용이 드나요?',
+          q: 'ULIS Echoes 이용에 비용이 드나요?',
           a: '아니요. 탐색, 검색, 콘텐츠 열람, 단어 카드 학습은 모두 완전히 무료입니다. 이메일 로그인도 무료이며, 즐겨찾기·메모·북마크 같은 개인 저장 기능을 위한 것일 뿐입니다.',
         },
         q3: {
@@ -151,7 +151,7 @@ export const ko = {
           a: '6개 언어: 베트남어, 영어, 중국어, 한국어, 일본어, 프랑스어와 그에 맞는 발음 표기(IPA, 병음, 로마자 등)를 제공합니다. 인터페이스와 콘텐츠 모두 함께 전환됩니다.',
         },
         q4: {
-          q: 'Sắc Việt은 누구를 위한 건가요?',
+          q: 'ULIS Echoes은 누구를 위한 건가요?',
           a: '언어 전공 학생, 여행 가이드, 회화 학습자, 그리고 투어·가이드·음식 소개 전에 베트남의 문화와 음식을 제대로 알고 싶은 국제 방문객을 위한 곳입니다. 음식 이름을 잘못 번역했거나 유적 소개가 막막했던 적 있다면, 바로 여기가 그 자리입니다.',
         },
         q5: {
@@ -168,7 +168,7 @@ export const ko = {
         intro: '한 가지 행동: 콘텐츠 개발에 참여 신청하세요.',
         factsAria: '참여 혜택',
         factFree: '무료 이용',
-        factReview: 'ULIS 교수진 감수 콘텐츠',
+        factReview: '커뮤니티 감수 콘텐츠',
         factLanguages: '6개 언어, 실제 상황',
         nameLabel: '이름',
         namePlaceholder: '예: Minh Anh',
@@ -292,7 +292,7 @@ export const ko = {
       },
       emptyTitle: '“{{query}}” 검색 결과가 없습니다',
       emptyHint: '다른 키워드나 아래 추천 항목을 시도해 보세요.',
-      emptyPrompt: '키워드를 입력해 Sắc Việt에서 음식, 풍습, 축제, 어휘와 해설 스크립트를 찾아보세요.',
+      emptyPrompt: '키워드를 입력해 ULIS Echoes에서 음식, 풍습, 축제, 어휘와 해설 스크립트를 찾아보세요.',
       error: '검색 결과를 불러오지 못했습니다. 나중에 다시 시도해 주세요.',
       retry: '다시 시도',
     },
@@ -369,7 +369,7 @@ export const ko = {
       unsavedToLibrary: '내 라이브러리에서 삭제되었습니다',
     },
     meta: {
-      title: 'Sắc Việt — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
         '베트남 음식과 문화 어휘 및 해설을 6개 언어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
     },
