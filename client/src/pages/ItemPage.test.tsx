@@ -17,6 +17,7 @@ import { App } from '../App';
 import { ThemeProvider } from '../lib/theme';
 import { fetchItem, type ItemData } from '../lib/item';
 import { fetchCatalog } from '../lib/catalog';
+import { fetchSuggestions as fetchCommunity } from '../lib/community';
 import { ApiError } from '../lib/api';
 import { AuthProvider } from '../lib/auth';
 import { ToastProvider } from '../lib/toast';
@@ -26,6 +27,16 @@ import { i18n } from '../i18n';
 vi.mock('../lib/item', () => ({ fetchItem: vi.fn() }));
 // App-level test mount Landing → MainContentSection → catalog. Mock để không gọi backend.
 vi.mock('../lib/catalog', () => ({ fetchCatalog: vi.fn() }));
+// ItemPage (ticket 24) mount CommunitySection → mock community để không gọi backend.
+vi.mock('../lib/community', () => ({
+  fetchSuggestions: vi.fn(),
+  fetchComments: vi.fn(),
+  createSuggestion: vi.fn(),
+  createComment: vi.fn(),
+  deleteComment: vi.fn(),
+  upvoteSuggestion: vi.fn(),
+  unvoteSuggestion: vi.fn(),
+}));
 // Auth (ticket 12): fetchMe treo (status=loading) — khỏi gọi backend khi mount.
 vi.mock('../lib/authApi', () => ({
   fetchMe: vi.fn(),
@@ -128,6 +139,10 @@ describe('Ticket 08 — Item page /item/:slug', () => {
     );
     catalogMock.mockReset();
     catalogMock.mockImplementation(neverResolveCatalog);
+    vi.mocked(fetchCommunity).mockReset();
+    vi.mocked(fetchCommunity).mockImplementation(
+      () => new Promise<{ suggestions: never[] }>(() => {}),
+    );
     vi.mocked(fetchMe).mockReset();
     vi.mocked(fetchMe).mockImplementation(
       () => new Promise<{ user: null }>(() => {}),

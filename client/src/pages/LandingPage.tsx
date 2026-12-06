@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { MainContentSection } from '../components/content/MainContentSection';
 import { FlipCardDemoSection } from '../components/content/FlipCardDemoSection';
 import { ScriptLibrarySection } from '../components/script/ScriptLibrarySection';
+import { CommunitySection } from '../components/community/CommunitySection';
 
 export function LandingPage() {
   const { t } = useTranslation();
@@ -20,6 +21,8 @@ export function LandingPage() {
       <FlipCardDemoSection />
       {/* Script Library (ticket 18) */}
       <ScriptLibrarySection />
+      {/* Cộng đồng đề xuất bản dịch (ticket 24) */}
+      <CommunitySection />
       {/* Value Props */}
       {/* Community */}
       {/* Ratings · Testimonial · FAQ */}

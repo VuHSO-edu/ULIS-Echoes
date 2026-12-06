@@ -1,0 +1,360 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) */
+/* critique: P5 H4 E5 S4 R5 V5 — Community: huy hiệu status · row hairline · upvote/comment · comments collapse · suggest modal. */
+
+/* =========================================================================
+   Sắc Việt — community.css: cộng đồng đề xuất bản dịch (ticket 24 · §7.7)
+   Danh sách suggestion row hairline (giống library-row) · huy hiệu status chip
+   (reviewed = accent-wash/strong · pending = well/muted) với role=status ·
+   upvote nút icon+count (is-voted) · comment collapse mới nhất trước + "Xem
+   thêm" (US64) · form viết comment ≤500 có counter · modal đề xuất 4 trường
+   (reuse login-overlay/dialog · §6.15). Chỉ transform + opacity (10a).
+   ========================================================================= */
+
+.community-section {
+  padding-block: var(--space-2xl) var(--section-gap);
+  scroll-margin-top: calc(var(--header-h-lg) + var(--space-sm));
+}
+.community-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.community-section__title {
+  font-size: var(--text-section);
+}
+.community-section__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+}
+.community-section__empty {
+  color: var(--text-muted);
+}
+.community-section__skeleton {
+  height: 320px;
+  border-radius: var(--radius-l);
+  background-color: var(--surface-well);
+  color: var(--text-primary);
+  animation: community-shimmer 1.6s var(--ease-in-out) infinite;
+}
+@keyframes community-shimmer {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Danh sách (row hairline — §7.7) ---------- */
+.community-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.community-card {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--border-rule);
+}
+.community-card:last-child {
+  border-bottom: 1px solid var(--border-rule);
+}
+.community-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+}
+.community-card__avatar {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in oklab, var(--color-ink-900) 22%, transparent);
+  color: var(--avatar-ink);
+  background-color: var(--avatar-0);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-head);
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.community-card__author {
+  font-weight: var(--weight-strong);
+}
+.community-badge {
+  margin-inline-start: auto;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+.community-badge--reviewed {
+  background-color: var(--accent-wash);
+  color: var(--accent-strong);
+}
+.community-badge--pending {
+  background-color: var(--surface-well);
+  color: var(--text-secondary);
+}
+
+.community-card__line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.community-card__term {
+  font-weight: var(--weight-head);
+}
+.community-card__arrow {
+  color: var(--text-muted);
+}
+.community-card__translation {
+  font-family: var(--font-ipa);
+  color: var(--text-secondary);
+}
+.community-card__lang {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  color: var(--accent-strong);
+  background-color: var(--accent-wash);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-full);
+  align-self: center;
+}
+.community-card__context {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  max-width: 72ch;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Actions: upvote + comment toggle ---------- */
+.community-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xs);
+}
+.community-upvote,
+.community-comments-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.community-upvote:hover,
+.community-comments-toggle:hover {
+  background-color: var(--surface-raised);
+  color: var(--accent-strong);
+}
+.community-upvote:active,
+.community-comments-toggle:active {
+  color: var(--accent-press);
+}
+.community-upvote.is-voted {
+  color: var(--accent-strong);
+  background-color: var(--accent-wash);
+}
+.community-upvote__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Comments (collapse §6.13) ---------- */
+.community-comments {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-m);
+  background-color: var(--surface-raised);
+}
+.community-comments__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  color: var(--text-secondary);
+  margin: 0;
+}
+.community-comments__status,
+.community-comments__empty {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.community-comments__error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+.community-comments__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.community-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+.community-comment__avatar {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in oklab, var(--color-ink-900) 22%, transparent);
+  color: var(--avatar-ink);
+  background-color: var(--avatar-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-head);
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.community-comment__body {
+  display: grid;
+  gap: var(--space-2xs);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.community-comment__meta {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.community-comment__author {
+  font-weight: var(--weight-strong);
+  color: var(--text-secondary);
+}
+.community-comment__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+.community-comments__delete {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.community-comments__delete:hover {
+  color: var(--color-danger);
+}
+
+.community-comments__more {
+  justify-self: start;
+  font-size: var(--text-sm);
+  color: var(--link-visited);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.community-comments__more:hover {
+  color: var(--accent-press);
+}
+
+/* ---------- Form viết comment (≤500 counter, gating) ---------- */
+.community-comment-form {
+  display: grid;
+  gap: var(--space-xs);
+  border-top: 1px solid var(--border-rule);
+  padding-top: var(--space-sm);
+}
+.community-comment-form__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  color: var(--text-secondary);
+}
+.community-comment-form__area {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  padding: var(--space-sm);
+  border: 1px solid var(--border-rule-strong);
+  border-radius: var(--radius-m);
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.community-comment-form__area:focus {
+  outline: 2px solid var(--focus-visible);
+  outline-offset: 2px;
+}
+.community-comment-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.community-comment-form__count {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.community-comment-form__count[data-over='true'] {
+  color: var(--color-danger);
+  font-weight: var(--weight-strong);
+}
+
+/* ---------- Modal đề xuất (reuse login-overlay/dialog · §6.15) ---------- */
+.community-suggest {
+  width: min(520px, 100%);
+}
+.community-suggest__fields {
+  display: grid;
+  gap: var(--space-sm);
+}
+.community-suggest__count {
+  display: inline-block;
+  justify-self: end;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.community-suggest__count.is-over {
+  color: var(--color-danger);
+  font-weight: var(--weight-strong);
+}
+.community-suggest__select {
+  appearance: auto;
+  cursor: pointer;
+}
+.community-suggest__area {
+  min-height: 96px;
+  resize: vertical;
+  padding-block: var(--space-sm);
+  line-height: 1.5;
+  font-family: var(--font-body);
+}
+.community-suggest__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}

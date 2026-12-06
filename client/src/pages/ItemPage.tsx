@@ -9,6 +9,7 @@ import { ItemTabs } from '../components/item/ItemTabs';
 import { ItemArticle } from '../components/item/ItemArticle';
 import { ItemVocabulary } from '../components/item/ItemVocabulary';
 import { ItemSkeleton } from '../components/item/ItemSkeleton';
+import { CommunitySection } from '../components/community/CommunitySection';
 
 /**
  * Trang chi tiết `/item/:slug` (ticket 08 · US15/16/56/57/69):
@@ -77,6 +78,9 @@ export function ItemPage() {
           </aside>
         </div>
       )}
+
+      {/* Community — feed đầy đủ cũng trên trang item (ticket 24 · §7.7) */}
+      {data && <CommunitySection />}
     </div>
   );
 }

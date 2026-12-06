@@ -18,6 +18,7 @@ import { STORAGE_KEY as LANG_KEY } from './i18n';
 import { THEME_STORAGE_KEY } from './lib/themeService';
 import { fetchCatalog } from './lib/catalog';
 import { fetchItem } from './lib/item';
+import { fetchSuggestions as fetchCommunity } from './lib/community';
 import { fetchMe, logout } from './lib/authApi';
 
 // Auth (ticket 12): AuthProvider chạy fetchMe khi mount. Smoke test chỉ cần
@@ -42,6 +43,18 @@ vi.mock('./lib/item', () => ({
   fetchItem: vi.fn(),
 }));
 
+// Landing + ItemPage (ticket 24) mount CommunitySection → mock community để
+// smoke test chrome không phụ thuộc network (giống catalog/item).
+vi.mock('./lib/community', () => ({
+  fetchSuggestions: vi.fn(),
+  fetchComments: vi.fn(),
+  createSuggestion: vi.fn(),
+  createComment: vi.fn(),
+  deleteComment: vi.fn(),
+  upvoteSuggestion: vi.fn(),
+  unvoteSuggestion: vi.fn(),
+}));
+
 function neverResolve() {
   return new Promise<import('./lib/catalog').CatalogData>(() => {});
 }
@@ -52,6 +65,10 @@ function neverResolveItem() {
 
 function neverResolveMe() {
   return new Promise<{ user: null }>(() => {});
+}
+
+function neverResolveCommunity() {
+  return new Promise<{ suggestions: import('./lib/community').Suggestion[] }>(() => {});
 }
 
 function renderApp(entry = '/') {
@@ -74,6 +91,8 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
     vi.mocked(fetchMe).mockImplementation(neverResolveMe);
     vi.mocked(logout).mockReset();
     vi.mocked(logout).mockResolvedValue({ loggedOut: true });
+    vi.mocked(fetchCommunity).mockReset();
+    vi.mocked(fetchCommunity).mockImplementation(neverResolveCommunity);
   });
 
   it('trang chủ render: wordmark + slogan ngắn verbatim + footer', async () => {
