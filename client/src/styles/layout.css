@@ -53,6 +53,27 @@
   cursor: not-allowed;
 }
 
+/* ticket 30 sweep — R6-F10 chỉ dành cho CONTENT links; chrome (logo · nav ·
+   button) giữ màu riêng, không bị a:visited (base 0,1,1) phủ ink-700 + gạch chân.
+   Specificity cao hơn + đặt TRƯỚC :hover (layout.css nguồn sau base.css). */
+.brand:visited,
+.site-nav__link:visited,
+.btn:visited {
+  text-decoration: none;
+}
+.brand:visited {
+  color: var(--text-primary);
+}
+.site-nav__link:visited {
+  color: var(--nav-link-color);
+}
+.btn--primary:visited {
+  color: var(--btn-primary-ink);
+}
+.btn--secondary:visited {
+  color: var(--btn-secondary-ink);
+}
+
 /* ---------- Header (site-header · search-led bar) ---------- */
 .site-header {
   position: sticky;
@@ -146,7 +167,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  height: 40px;
+  height: 44px; /* ticket 30: hit-target ≥44px (§3.3-39b); coarse 48px xuống dưới */
   padding: 0 var(--space-sm);
   border-radius: var(--radius-full);
   color: var(--text-primary);
@@ -386,5 +407,17 @@
 @media (max-width: 640px) {
   .brand__slogan {
     display: none;
+  }
+}
+
+/* ticket 30 — hit-target ≥48px trên con trỏ thô (coarse, §3.3-39b): nút điều
+   khiển header (burger · lang · theme · search) không dưới 48px — không giãn
+   khối (chỉ min-height, transform/opacity 10a). */
+@media (pointer: coarse) {
+  .site-header__burger,
+  .lang-switch__trigger,
+  .theme-switch__trigger,
+  .searchbar__pill {
+    min-height: 48px;
   }
 }

@@ -4,11 +4,13 @@
 
 **Blocked by:** 04, 08
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Trang 404 riêng giữ header/footer + "Về trang chủ" cho mọi link sai (US69)
-- [ ] Responsive đúng bảng breakpoint; mobile hit-target ≥48px; không orphan (title)
-- [ ] Chạy `sloplint` cho mọi CSS/HTML không còn lỗi (gate Floor trắng)
-- [ ] Copy khóa lock đúng nguyên văn khắp code (test assert — Bản A, slogan, CTA, US46)
-- [ ] Focus-visible tức thì, reduced-motion tôn trọng (carousel tĩnh, flipcard không ép)
-- [ ] Liệt kê các điểm open còn lại rõ ràng (không tự mở scope mới)
+- [x] Trang 404 riêng giữ header/footer + "Về trang chủ" cho mọi link sai (US69) — `*` route + NotFoundPage; slug sai `/item/:slug` đổ 404 (ItemPage.test)
+- [x] Responsive đúng bảng breakpoint; mobile hit-target ≥48px; không orphan (title) — 3 mốc 1024/800/640; header controls 44px + min-height 48px coarse; `text-wrap: balance`
+- [x] Chạy `sloplint` cho mọi CSS/HTML không còn lỗi (gate Floor trắng) — 0 FAIL / 1 WARN F7 baseline; test `uiSweep.test.ts`
+- [x] Copy khóa lock đúng nguyên văn khắp code (test assert — Bản A, slogan, CTA, US46) — `copyLock.test.ts`
+- [x] Focus-visible tức thì, reduced-motion tôn trọng (carousel tĩnh, flipcard không ép)
+- [x] Liệt kê các điểm open còn lại rõ ràng (không tự mở scope mới) — `30-open.md`
+
+**Sửa thêm (sweep phát hiện):** R6-F10 chỉ áp cho content link — chrome (brand · site-nav · btn) reset `:visited` trong layout.css (ticket 29 để sót, cascade phủ cả nav/logo/button).
