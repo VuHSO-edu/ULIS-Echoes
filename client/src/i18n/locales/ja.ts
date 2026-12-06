@@ -44,6 +44,7 @@ export const ja = {
       faq: 'よくある質問',
       rights: '© 2026 Sắc Việt',
       draft: '内容はレビュー待ちの草稿です（ULIS）',
+      credit: '写真提供: 実際の画像に差し替えた際にクレジットを追記します',
       placeholder: '（準備中）',
     },
     notFound: {

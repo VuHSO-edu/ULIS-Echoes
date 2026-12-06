@@ -44,6 +44,7 @@ export const zh = {
       faq: '常见问题',
       rights: '© 2026 Sắc Việt',
       draft: '内容为草稿，等待 ULIS 审核',
+      credit: '图库图片：替换为真实图片后补记来源',
       placeholder: '（筹备中）',
     },
     notFound: {

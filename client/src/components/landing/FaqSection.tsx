@@ -18,7 +18,7 @@ export function FaqSection() {
   const [open, setOpen] = useState<string>('q1');
 
   return (
-    <section className="faq" aria-labelledby="faq-title" data-testid="faq">
+    <section id="faq" className="faq" aria-labelledby="faq-title" data-testid="faq">
       <div className="container faq__grid">
         <div className="faq__head">
           <h2 id="faq-title" className="faq__title">

@@ -44,6 +44,7 @@ export const ko = {
       faq: 'FAQ',
       rights: '© 2026 Sắc Việt',
       draft: '내용은 검토 대기 중인 초안입니다 (ULIS)',
+      credit: '이미지 라이브러리: 실제 사진으로 교체한 뒤 출처를 표시합니다',
       placeholder: '(준비 중)',
     },
     notFound: {

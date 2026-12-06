@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { LotusLogo } from '../Logo';
 
 /**
- * Footer — mast (design §6.6). Wordmark lớn trên, 3 khối link + liên hệ placeholder
- * (email/phone + Facebook · Zalo · Instagram), legal + chú thích nháp. Dữ liệu liên
- * hệ là placeholder `data-slot` — hiển thị đúng trạng thái chờ, không làm thành thật.
+ * Footer — mast (design §6.6 · ticket 28). Wordmark lớn trên, 3 khối link +
+ * liên hệ placeholder (email/phone + Facebook · Zalo · Instagram), legal +
+ * credit ảnh library + chú thích nháp. Mọi "kênh thật" chưa có dữ liệu đều là
+ * placeholder `data-slot` (href="#" + màu muted) — hiển thị ĐÚNG trạng thái
+ * chờ, không làm thành thật (16-placeholder). Anchor #partner/#faq trỏ tới CTA
+ * và FAQ trên landing. Hiện đồng nhất mọi route qua Layout (kể cả 404).
  */
 export function Footer() {
   const { t } = useTranslation();
@@ -31,9 +34,10 @@ export function Footer() {
           <div className="site-footer__col">
             <h3>{t('footer.project')}</h3>
             <ul>
-              <li><a href="#" data-slot="partners-link">{t('footer.join')}</a></li>
+              <li><Link to="/#partner">{t('footer.join')}</Link></li>
+              {/* Google Forms — URL thật chờ material: placeholder data-slot, không bịa. */}
               <li><a href="#" data-slot="google-forms-url">{t('footer.forms')}</a></li>
-              <li><a href="#" data-slot="faq-anchor">{t('footer.faq')}</a></li>
+              <li><Link to="/#faq">{t('footer.faq')}</Link></li>
             </ul>
           </div>
 
@@ -42,15 +46,18 @@ export function Footer() {
             <ul>
               <li data-slot="contact-email">{t('footer.email')} · {t('footer.placeholder')}</li>
               <li data-slot="contact-phone">{t('footer.phone')} · {t('footer.placeholder')}</li>
-              <li data-slot="contact-facebook">{t('footer.facebook')}</li>
-              <li data-slot="contact-zalo">{t('footer.zalo')}</li>
-              <li data-slot="contact-instagram">{t('footer.instagram')}</li>
+              {/* Mạng xã hội — chưa có kênh thật: placeholder href="#" (16-placeholder). */}
+              <li><a href="#" data-slot="social-facebook">{t('footer.facebook')}</a></li>
+              <li><a href="#" data-slot="social-zalo">{t('footer.zalo')}</a></li>
+              <li><a href="#" data-slot="social-instagram">{t('footer.instagram')}</a></li>
             </ul>
           </div>
         </div>
 
         <div className="site-footer__legal">
           <p>{t('footer.rights')}</p>
+          {/* Credit ảnh library (76) — chờ ảnh thật thay placeholder để ghi nguồn. */}
+          <p>{t('footer.credit')}</p>
           <p>{t('footer.draft')}</p>
         </div>
       </div>

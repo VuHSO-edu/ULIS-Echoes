@@ -44,6 +44,7 @@ export const vi = {
       faq: 'FAQ',
       rights: '© 2026 Sắc Việt',
       draft: 'Nội dung là bản nháp chờ kiểm duyệt ULIS',
+      credit: 'Ảnh thư viện: chờ thay ảnh thật để ghi credit',
       placeholder: '(chờ cập nhật)',
     },
     notFound: {

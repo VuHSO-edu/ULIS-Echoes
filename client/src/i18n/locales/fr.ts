@@ -44,6 +44,7 @@ export const fr = {
       faq: 'FAQ',
       rights: '© 2026 Sắc Việt',
       draft: 'Contenu provisoire, en attente de relecture ULIS',
+      credit: 'Photos : mention à ajouter quand les images réelles remplaceront les visuels',
       placeholder: '(à venir)',
     },
     notFound: {
