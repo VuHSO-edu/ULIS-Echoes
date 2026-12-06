@@ -52,7 +52,29 @@ export const fr = {
       home: 'Retour à l’accueil',
     },
     landing: {
-      heroReveal: 'Le contenu principal est en construction (ticket 06+).',
+      hero: {
+        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
+        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
+        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
+        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
+        // của meta.description (F10 — không tự dịch).
+        intro:
+          'Découvrez le vocabulaire et les présentations de la cuisine et de la culture vietnamiennes en 6 langues. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
+        exploreCta: 'Explorer maintenant',
+        partnerCta: 'Rejoindre le projet',
+        carouselPlay: 'Démarrer le défilement automatique',
+        carouselPause: 'Mettre en pause le défilement automatique',
+        prev: 'Image précédente',
+        next: 'Image suivante',
+        slide: 'Image {{index}}/{{total}} — {{name}}',
+      },
+      steps: {
+        title: 'Comment utiliser',
+        step1: { title: 'Trouver le bon sens', body: 'Vocabulaire et explications en six langues, avec prononciation.' },
+        step2: { title: 'Apprendre avec les cartes', body: 'Retournez les cartes pour retenir sens et usage.' },
+        step3: { title: 'Parler en six langues', body: 'Scénarios et audio pour guider avec confiance.' },
+      },
     },
     content: {
       mainTitle: 'Contenu principal',

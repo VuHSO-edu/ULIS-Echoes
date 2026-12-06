@@ -114,7 +114,7 @@ export function MyLibraryPage() {
         </>
       ) : (
         // Nội dung bị chặn — popup login đang dở (guest / chưa phục hồi session).
-        <p className="library-page__blocked">{t('landing.heroReveal')}</p>
+        <p className="library-page__blocked">{t('auth.gating.library')}</p>
       )}
     </div>
   );

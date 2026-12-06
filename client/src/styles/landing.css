@@ -1,0 +1,270 @@
+/* Hallmark · theme: Sen Sắc (locked brand system, project spec) · pre-emit critique: P5 H4 E5 S4 R5 V5 · waivers: - */
+/* critique: P5 H4 E5 S4 R5 V5 — Hero Stage (trust chip verbatim US46 · H1 doc-authored · intro Bản A · search · 2 CTA · carousel ⏸) + Steps §7.2/§7.3. */
+
+/* =========================================================================
+   Sắc Việt — landing.css: Hero + "Cách dùng" (Steps) — ticket 25.
+   Hero: Stage 6+6 cột, carousel type-at-scale §5.3 (không vẽ chủ thể),
+   auto 5s crossfade + ⏸ SVG (F28), hover/focus dừng, reduced-motion tĩnh.
+   Chỉ transform/opacity; token component theo tokens.css.
+   ========================================================================= */
+
+/* ---------- Hero (Stage §7.2) ---------- */
+.hero {
+  padding-block: var(--space-2xl) var(--section-gap);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--gap-columns);
+  align-items: center;
+}
+.hero__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-lg);
+}
+.hero__title {
+  font-size: var(--text-display);
+}
+
+/* Trust chip — verbatim US46, role=status (ở component). Chip chữ + check icon. */
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--accent-wash);
+  color: var(--accent-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  line-height: 1.4;
+}
+.hero__chip svg {
+  flex-shrink: 0;
+}
+
+/* Intro Bản A (copy khóa) — lead, cuộn dòng tự nhiên (F6-intro). */
+.hero__intro {
+  max-width: 58ch;
+  font-size: var(--text-lead);
+  color: var(--text-secondary);
+}
+
+.hero__search {
+  width: 100%;
+  max-width: 560px;
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+/* Marketing 48px cho CẢ 2 nút (§6.1) — secondary mặc định 36px ở nơi khác. */
+.hero__cta {
+  height: var(--btn-h-lg);
+  padding-inline: var(--space-lg);
+}
+
+/* Reveal hero — 1 lần/trang, stagger 60ms (§7.2). */
+.hero-reveal {
+  --reveal-delay: 0ms;
+}
+.hero__title.hero-reveal {
+  --reveal-delay: 60ms;
+}
+.hero__intro.hero-reveal {
+  --reveal-delay: 120ms;
+}
+.hero__search.hero-reveal {
+  --reveal-delay: 180ms;
+}
+.hero__ctas.hero-reveal {
+  --reveal-delay: 240ms;
+}
+.hero__visual.hero-reveal {
+  --reveal-delay: 180ms;
+}
+
+/* ---------- Carousel (§6.11) ---------- */
+.hero-carousel {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.hero-carousel__stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background-color: var(--surface-well);
+  color: var(--text-primary);
+}
+.hero-carousel__slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  text-align: center;
+  background-color: var(--surface-well);
+  color: var(--text-primary);
+  opacity: 1;
+  transition: opacity var(--dur-long) var(--ease-in-out);
+}
+/* Ẩn slide không active CHỈ khi JS chạy (check 62 — content hiện khi script chết,
+   cùng pattern `.js .hero-reveal` ở base.css). `.is-active` do React đặt (chỉ tồn
+   tại khi JS chạy) nên vế `:not(.is-active)` phải nằm sau `.js`. */
+.js .hero-carousel__slide:not(.is-active) {
+  opacity: 0;
+}
+.hero-carousel__slide.is-active {
+  opacity: 1;
+}
+/* Type-at-scale (§5.3): chữ display serif to + phiên âm — không vẽ chủ thể. */
+.hero-carousel__name {
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-display-s);
+}
+.hero-carousel__ipa {
+  font-family: var(--font-ipa);
+  font-size: var(--text-lead);
+  color: var(--text-secondary);
+}
+.hero-carousel__caption {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.hero-carousel__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+.hero-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.hero-carousel__btn:hover {
+  background-color: var(--surface-raised);
+  color: var(--accent-strong);
+}
+.hero-carousel__btn:active {
+  background-color: var(--surface-raised);
+}
+.hero-carousel__dots {
+  display: flex;
+  gap: var(--space-2xs);
+}
+.hero-carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--border-rule-strong);
+  color: transparent;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.hero-carousel__dot:hover {
+  background-color: var(--text-muted);
+}
+.hero-carousel__dot.is-active {
+  background-color: var(--accent-strong);
+}
+
+/* =========================================================================
+   Steps ("Cách dùng" §7.3) — `<ol>` thật, số tròn display font.
+   ========================================================================= */
+.steps {
+  padding-block: 0 var(--section-gap-l);
+}
+.steps__title {
+  font-size: var(--text-section);
+  margin-bottom: var(--space-xl);
+}
+.steps__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.steps__item {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--surface-raised);
+  border-radius: var(--radius-l);
+  color: var(--text-primary);
+}
+.steps__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-wash);
+  color: var(--accent-signal);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-title);
+  line-height: 1;
+}
+.steps__item-title {
+  font-size: var(--text-title);
+}
+.steps__item-body {
+  color: var(--text-secondary);
+}
+
+/* =========================================================================
+   Responsive (§16): ≤1024 hero chồng cột / steps 2 cột · ≤800 steps 2 hàng ·
+   ≤640 mọi grid 1 cột + CTA full-width.
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .hero__visual {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  .steps__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .steps {
+    padding-bottom: var(--space-2xl);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: var(--space-xl);
+  }
+  .hero__ctas {
+    width: 100%;
+  }
+  .hero__cta {
+    flex: 1 1 100%;
+  }
+  .steps__list {
+    grid-template-columns: 1fr;
+  }
+}

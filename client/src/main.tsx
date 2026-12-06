@@ -16,6 +16,11 @@ import './styles/library.css';
 import './styles/script.css';
 import './styles/search.css';
 import './styles/community.css';
+import './styles/landing.css';
+
+// "JS đang chạy" — bật reveal hero (base.css `.js .hero-reveal`). Không có class
+// này khi script chết → nội dung hiện mặc định (gate 62). Đặt trước render.
+document.documentElement.classList.add('js');
 
 // i18n bất đồng bộ (tài nguyên nội bộ) — khởi tạo XONG mới render chrome (M8):
 // initImmediate:false + chờ promise → không có frame đầu hiện key `t(...)` chưa dịch.

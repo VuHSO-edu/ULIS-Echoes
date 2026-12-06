@@ -52,7 +52,29 @@ export const ko = {
       home: '홈으로',
     },
     landing: {
-      heroReveal: '본 콘텐츠는 구축 중입니다 (ticket 06+).',
+      hero: {
+        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
+        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
+        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
+        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
+        // của meta.description (F10 — không tự dịch).
+        intro:
+          '베트남 음식과 문화 어휘 및 해설을 6개 언어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
+        exploreCta: '지금 둘러보기',
+        partnerCta: '프로젝트에 함께하기',
+        carouselPlay: '자동 재생 시작',
+        carouselPause: '자동 재생 일시정지',
+        prev: '이전 이미지',
+        next: '다음 이미지',
+        slide: '이미지 {{index}}/{{total}} — {{name}}',
+      },
+      steps: {
+        title: '사용 방법',
+        step1: { title: '정확한 뜻 찾기', body: '6개 언어 어휘와 해설, 표준 발음 포함.' },
+        step2: { title: '뒤집개 카드로 학습', body: '카드를 뒤집어 뜻과 쓰임을 기억하세요.' },
+        step3: { title: '6개 언어로 말하기', body: '상황별 스크립트와 음성으로 자신 있게.' },
+      },
     },
     content: {
       mainTitle: '주요 콘텐츠',

@@ -52,7 +52,39 @@ export const vi = {
       home: 'Về trang chủ',
     },
     landing: {
-      heroReveal: 'Nội dung chính đang được dựng (ticket 06+).',
+      hero: {
+        // Chữ tin cậy — verbatim US46 (R4-F2); giữ tiếng Việt mọi locale.
+        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // H1 doc-authored đã client xác nhận (F2-H1) — copy: verbatim; chưa có
+        // bản dịch nên giữ tiếng Việt mọi locale (như slogan).
+        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
+        // Intro Bản A (spec khóa) — nguyên văn ở vi; các locale khác tái dùng bản
+        // dịch đã review của meta.description (§7.2 — F10, không tự dịch).
+        intro:
+          'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.',
+        exploreCta: 'Khám phá ngay',
+        partnerCta: 'Đồng hành cùng dự án',
+        carouselPlay: 'Bắt đầu tự chạy ảnh',
+        carouselPause: 'Tạm dừng tự chạy ảnh',
+        prev: 'Ảnh trước',
+        next: 'Ảnh sau',
+        slide: 'Ảnh {{index}}/{{total}} — {{name}}',
+      },
+      steps: {
+        title: 'Cách dùng',
+        step1: {
+          title: 'Tra cứu đúng nghĩa',
+          body: 'Tra đúng nghĩa theo sáu thứ tiếng, kèm phiên âm.',
+        },
+        step2: {
+          title: 'Học với thẻ lật',
+          body: 'Lật thẻ để ghi nhớ nghĩa và cách dùng.',
+        },
+        step3: {
+          title: 'Nói bằng sáu thứ tiếng',
+          body: 'Kịch bản và phát âm giúp tự tin giao lưu.',
+        },
+      },
     },
     content: {
       mainTitle: 'Nội dung chính',

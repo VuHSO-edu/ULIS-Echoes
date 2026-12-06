@@ -52,7 +52,29 @@ export const ja = {
       home: 'ホームへ',
     },
     landing: {
-      heroReveal: 'メインコンテンツは構築中です（ticket 06+）。',
+      hero: {
+        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
+        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
+        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
+        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
+        // của meta.description (F10 — không tự dịch).
+        intro:
+          'ベトナムの食と文化の語彙と解説を6言語で。正しい意味、標準の発音、自信を持ったガイドを。',
+        exploreCta: '今すぐ見る',
+        partnerCta: 'プロジェクトに参加',
+        carouselPlay: '自動再生を開始',
+        carouselPause: '自動再生を一時停止',
+        prev: '前の画像',
+        next: '次の画像',
+        slide: '画像 {{index}}/{{total}} — {{name}}',
+      },
+      steps: {
+        title: '使い方',
+        step1: { title: '正しい意味を調べる', body: '6言語の語彙と解説、標準発音つき。' },
+        step2: { title: 'カードをめくって学ぶ', body: 'カードをめくり意味と使い方を覚える。' },
+        step3: { title: '6言語で話す', body: 'シナリオと音声で自信を持って案内。' },
+      },
     },
     content: {
       mainTitle: '主なコンテンツ',

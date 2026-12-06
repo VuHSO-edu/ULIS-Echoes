@@ -52,7 +52,41 @@ export const en = {
       home: 'Back to home',
     },
     landing: {
-      heroReveal: 'Main content is being built (ticket 06+).',
+      hero: {
+        // Trust string — verbatim US46 (R4-F2): keeps the Vietnamese wording in
+        // every locale (no "ULIS verified" variant). Not translated on purpose.
+        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // H1 doc-authored, client-confirmed (F2-H1) — copy: verbatim; no
+        // approved translations yet, so the Vietnamese headline stays for all.
+        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
+        // Intro = locked Bản A. vi uses the full verbatim line; each other
+        // locale reuses the already-reviewed meta.description translation
+        // (§7.2 — F10: never self-translate authoritative copy).
+        intro:
+          'Discover Vietnamese food and culture vocabulary and presentations in 6 languages. Look up the right meaning, hear clear pronunciation, and tour with confidence.',
+        exploreCta: 'Explore now',
+        partnerCta: 'Join the project',
+        carouselPlay: 'Start auto-play',
+        carouselPause: 'Pause auto-play',
+        prev: 'Previous image',
+        next: 'Next image',
+        slide: 'Image {{index}}/{{total}} — {{name}}',
+      },
+      steps: {
+        title: 'How to use',
+        step1: {
+          title: 'Look up the right meaning',
+          body: 'Words and guides in six languages with clear pronunciation.',
+        },
+        step2: {
+          title: 'Learn with flipcards',
+          body: 'Flip cards to remember meaning and usage.',
+        },
+        step3: {
+          title: 'Speak in six languages',
+          body: 'Scripts and audio to tour with confidence.',
+        },
+      },
     },
     content: {
       mainTitle: 'Main content',

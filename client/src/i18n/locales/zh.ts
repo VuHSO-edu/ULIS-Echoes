@@ -52,7 +52,28 @@ export const zh = {
       home: '返回首页',
     },
     landing: {
-      heroReveal: '主要内容正在建设中（ticket 06+）。',
+      hero: {
+        // Trust string — verbatim US46 (R4-F2): giữ tiếng Việt mọi locale.
+        trustChip: 'Được kiểm duyệt bởi giảng viên ULIS',
+        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
+        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
+        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
+        // của meta.description (F10 — không tự dịch).
+        intro: '用 6 种语言探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
+        exploreCta: '立即探索',
+        partnerCta: '加入项目',
+        carouselPlay: '开始自动播放',
+        carouselPause: '暂停自动播放',
+        prev: '上一张图片',
+        next: '下一张图片',
+        slide: '图片 {{index}}/{{total}} — {{name}}',
+      },
+      steps: {
+        title: '使用方法',
+        step1: { title: '查出正确含义', body: '六种语言的词汇与讲解，附标准发音。' },
+        step2: { title: '用翻卡学习', body: '翻卡记忆词义与用法。' },
+        step3: { title: '用六种语言开口', body: '用情景脚本和音频自信交流。' },
+      },
     },
     content: {
       mainTitle: '主要内容',
