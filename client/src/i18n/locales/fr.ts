@@ -75,6 +75,93 @@ export const fr = {
         step2: { title: 'Apprendre avec les cartes', body: 'Retournez les cartes pour retenir sens et usage.' },
         step3: { title: 'Parler en six langues', body: 'Scénarios et audio pour guider avec confiance.' },
       },
+      value: {
+        title: 'Pourquoi Sắc Việt',
+        card1: {
+          titlePre: 'Économisez',
+          num: '60–80 %',
+          titlePost: 'de temps de recherche',
+          body: 'Termes, phonétique et phrases d’introduction réunis — fini le va-et-vient entre outils de traduction.',
+        },
+        card2: {
+          title: 'Transmettre la vraie âme culturelle',
+          point1: { num: '82 %', label: 'ont du mal à traduire les noms de plats' },
+          point2: { num: '78 %', label: 'ont du mal à présenter les sites' },
+          body: 'Des traductions porteuses de contexte culturel pour raconter juste, pas seulement changer les mots.',
+        },
+        card3: {
+          title: 'Guider et échanger à l’international sans stress',
+          body: 'Des scénarios prêts à l’emploi avec audio pour régler sa voix et guider avec fluidité.',
+        },
+        card4: {
+          title: 'Tranquille sur la rigueur académique',
+          body: 'Des contenus rédigés par des étudiants en langues, en attente de relecture par les enseignants de l’ULIS.',
+        },
+      },
+      ratings: {
+        overallLabel: 'Satisfaction globale',
+        overall: '4.9',
+        denominator: '5.0',
+        starsLabel: '5 étoiles sur 5',
+        ux: { label: 'Interface facile', value: '4.8' },
+        content: { label: 'Contenu utile', value: '4.9' },
+        lang: { label: 'Multilingue', value: '4.9' },
+        note: 'Notes d’illustration issues d’un brouillon — données réelles à venir.',
+      },
+      testimonials: {
+        title: 'Ce que disent les utilisateurs',
+        // 46a — afficher honnêtement l’état de brouillon, ne jamais les faire passer pour réels.
+        draftNote:
+          'Contenu de brouillon illustratif — remplacé par de vrais avis, autorisés, avant publication.',
+        t1: {
+          name: 'Minh Anh',
+          role: 'Étudiante en langue anglaise, ULIS',
+          quote:
+            'Avant, je traduisais les noms de plats avec la machine et je me trompais tout le temps. Avec Sắc Việt, je trouve la phonétique standard et une phrase d’introduction complète que je peux dire telle quelle. C’est la première fois que je vois tout ce dont j’ai besoin pour présenter la culture vietnamienne en anglais réuni au même endroit.',
+        },
+        t2: {
+          name: 'Tuấn Kiệt',
+          role: 'Guide touristique',
+          quote:
+            'Mon groupe chinois a adoré le passage où je présentais le Phở en chinois à partir du scénario modèle. Quelques écoutes de l’audio et je guidais avec beaucoup plus d’aisance. Une bibliothèque de scénarios comme celle-ci me fait gagner énormément de temps de préparation.',
+        },
+        t3: {
+          name: 'Yuna',
+          role: 'Étudiante sud-coréenne',
+          quote:
+            "J'ai appris le vietnamien avec les cartes du Tết — le mot, le sens, la phonétique, et la signification culturelle derrière. Cette façon d'apprendre se retient beaucoup mieux, et je réutilise ces phrases pour présenter le tout à mes amis chez moi.",
+        },
+      },
+      faq: {
+        title: 'Questions fréquentes',
+        draftNote: 'Brouillon — en attente de relecture.',
+        open: 'Ouvrir la question {{n}}',
+        close: 'Fermer la question {{n}}',
+        q1: {
+          q: 'Les traductions sur Sắc Việt sont-elles fiables ?',
+          a: 'Les contenus sont rédigés par des étudiants en langues, votés par la communauté et relus par les enseignants des facultés de l’ULIS. Chaque nouvelle proposition affiche clairement un statut « En cours de relecture » tant qu’elle n’est pas validée, pour connaître précisément la fiabilité de chaque contenu.',
+        },
+        q2: {
+          q: 'L’utilisation de Sắc Việt est-elle payante ?',
+          a: 'Non. La navigation, la recherche, la lecture des contenus et les cartes de vocabulaire sont entièrement gratuites. La connexion par e-mail est gratuite aussi — elle sert simplement à accéder aux fonctions de stockage personnel comme les favoris, notes et signets.',
+        },
+        q3: {
+          q: 'Quelles langues sont prises en charge ?',
+          a: 'Six langues : vietnamien, anglais, chinois, coréen, japonais et français, avec une phonétique adaptée à chaque système (IPA, pinyin, romaji, romanisation). L’interface et les contenus basculent ensemble.',
+        },
+        q4: {
+          q: 'À qui s’adresse Sắc Việt ?',
+          a: 'Aux étudiants en langues, guides touristiques, apprenants de la conversation et visiteurs internationaux qui veulent comprendre la culture et la gastronomie vietnamiennes avant de voyager, guider ou présenter un plat. Si vous avez déjà mal traduit un nom de plat ou hésité devant un site, c’est exactement votre outil.',
+        },
+        q5: {
+          q: 'Combien de contenus sont disponibles ?',
+          a: 'Au stade actuel, chaque catégorie propose un thème phare : Phở (gastronomie), Nouvel An lunaire (culture) et Temple de la Littérature – Académie impériale (architecture). Les autres groupes affichent « Bientôt disponible » et s’enrichiront progressivement.',
+        },
+        q6: {
+          q: 'Comment contribuer ou signaler une erreur de traduction ?',
+          a: 'Utilisez le bouton « + Proposer une nouvelle traduction », votez et commentez sous une proposition, ou envoyez-la via le formulaire Google Forms en pied de page. Chaque avis — même minime — rend le fond encore plus exact.',
+        },
+      },
     },
     content: {
       mainTitle: 'Contenu principal',

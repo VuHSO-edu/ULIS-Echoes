@@ -232,6 +232,307 @@
 }
 
 /* =========================================================================
+   Value Props (§7.6, ticket 26) — Bento 2×2 (8/4 + 4/8, lead tile to hơn).
+   Số liệu = chữ tabular to (--accent-signal) — nơi DUY NHẤT có 60–80%/82%/78%.
+   Card paper-1 + hairline (chọn 1 trong 2, không shadow). Responsive 1 cột.
+   ========================================================================= */
+.value {
+  padding-block: var(--space-xl) var(--section-gap-s);
+}
+.value__title {
+  font-size: var(--text-section);
+  margin-bottom: var(--space-xl);
+}
+.value__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.value__card--span8 {
+  grid-column: span 8;
+}
+.value__card--span4 {
+  grid-column: span 4;
+}
+.value__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-l);
+  color: var(--text-primary);
+}
+.value__card--lead {
+  padding: var(--space-2xl);
+}
+.value__icon {
+  display: inline-flex;
+  color: var(--accent-strong);
+}
+.value__card-title {
+  font-size: var(--text-title);
+  max-width: 24ch;
+}
+.value__num {
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-signal);
+  white-space: nowrap;
+}
+.value__card-title .value__num {
+  font-size: var(--text-display-s);
+}
+.value__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+.value__point {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+.value__point .value__num {
+  font-size: var(--text-title);
+}
+.value__point-label {
+  color: var(--text-secondary);
+}
+.value__card--lead .value__card-body {
+  color: var(--text-secondary);
+}
+
+/* =========================================================================
+   Ratings (§7.8a, ticket 26) — band GIẤY ẤM paper-2, không fill đỏ (F1/F2/F4).
+   Figure "4.9/5.0" tabular display-s accent + 5 sao SVG gold + label ink-500.
+   3 thẻ số 4.8/4.9/4.9 chia hairline dọc. Chú thích "điểm minh họa".
+   ========================================================================= */
+.ratings {
+  padding-block: var(--section-gap-s) var(--section-gap);
+}
+.ratings__band {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-xl) var(--space-2xl);
+  background-color: var(--surface-well);
+  border-radius: var(--radius-l);
+  color: var(--text-primary);
+}
+.ratings__figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2xs);
+  text-align: center;
+}
+.ratings__score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-signal);
+}
+.ratings__overall {
+  font-size: var(--text-display-s);
+  font-weight: var(--weight-head);
+  line-height: 1;
+}
+.ratings__slash {
+  font-size: var(--text-title);
+  color: var(--text-muted);
+}
+.ratings__den {
+  font-size: var(--text-lead);
+  color: var(--text-secondary);
+}
+.ratings__stars {
+  display: flex;
+  gap: var(--space-2xs);
+  color: var(--color-gold);
+}
+.ratings__caption {
+  color: var(--text-secondary);
+}
+.ratings__sub {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.ratings__sub-card {
+  margin: 0;
+  padding-inline: var(--space-md);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2xs);
+  text-align: center;
+  border-left: 1px solid var(--border-rule);
+}
+.ratings__sub-card:first-child {
+  border-left: 0;
+}
+.ratings__sub-value {
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-display-s);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.ratings__sub-label {
+  color: var(--text-secondary);
+}
+.ratings__note {
+  margin-top: var(--space-sm);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* =========================================================================
+   Testimonial (§7.8b, ticket 26) — Grid 3 quote, avatar INITIAL 96px
+   (spec slot, không stock-face — F9), nội dung NHÁP có chú thích (46a).
+   ========================================================================= */
+.testimonial {
+  padding-block: var(--section-gap) var(--space-xl);
+}
+.testimonial__head {
+  max-width: 720px;
+  margin-bottom: var(--space-lg);
+}
+.testimonial__title {
+  font-size: var(--text-section);
+}
+.testimonial__draft,
+.faq__draft {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.testimonial__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.testimonial__card {
+  margin: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background-color: var(--surface-raised);
+  border-radius: var(--radius-l);
+  color: var(--text-primary);
+}
+.testimonial__card > svg {
+  color: var(--accent-signal);
+}
+.testimonial__quote {
+  color: var(--text-primary);
+}
+.testimonial__byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.testimonial__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-rule);
+  background-color: var(--accent-wash);
+  color: var(--accent-signal);
+  font-family: var(--font-display);
+  font-weight: var(--weight-head);
+  font-size: var(--text-title);
+}
+.testimonial__who {
+  display: grid;
+  gap: var(--space-3xs);
+}
+.testimonial__name {
+  font-weight: var(--weight-strong);
+}
+.testimonial__role {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* =========================================================================
+   FAQ (§7.8c, ticket 26) — head trái 4 cột + accordion phải 8 cột.
+   1 mở một lúc; content opacity + 2px slide 240ms (chiều cao tức thì — 10a);
+   chevron xoay khi mở; chú thích nháp (46a).
+   ========================================================================= */
+.faq {
+  padding-block: var(--space-xl) var(--section-gap);
+}
+.faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-lg);
+}
+.faq__title {
+  font-size: var(--text-section);
+  margin-bottom: var(--space-sm);
+}
+.faq__list {
+  display: grid;
+  border-top: 1px solid var(--border-rule);
+}
+.faq__item {
+  border-bottom: 1px solid var(--border-rule);
+}
+.faq__question {
+  margin: 0;
+}
+.faq__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  padding-block: var(--space-md);
+  text-align: left;
+  font-weight: var(--weight-strong);
+  font-size: var(--text-title);
+  color: var(--text-primary);
+}
+.faq__toggle svg {
+  flex-shrink: 0;
+  color: var(--accent-strong);
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+.faq__item.is-open .faq__toggle svg {
+  transform: rotate(180deg);
+}
+.faq__answer {
+  display: grid;
+  gap: var(--space-sm);
+  opacity: 0;
+  translate: 0 -2px;
+  transition:
+    opacity 240ms var(--ease-in-out),
+    translate 240ms var(--ease-in-out);
+}
+.faq__item.is-open .faq__answer {
+  opacity: 1;
+  translate: none;
+}
+.faq__answer-text {
+  color: var(--text-secondary);
+  padding-bottom: var(--space-md);
+}
+
+/* =========================================================================
    Responsive (§16): ≤1024 hero chồng cột / steps 2 cột · ≤800 steps 2 hàng ·
    ≤640 mọi grid 1 cột + CTA full-width.
    ========================================================================= */
@@ -246,11 +547,28 @@
   .steps__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .value__card--lead {
+    padding: var(--space-xl);
+  }
 }
 
 @media (max-width: 800px) {
   .steps {
     padding-bottom: var(--space-2xl);
+  }
+  .ratings__band {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .testimonial__grid {
+    grid-template-columns: 1fr;
+  }
+  .faq__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .ratings {
+    padding-block: var(--space-2xl);
   }
 }
 
@@ -266,5 +584,24 @@
   }
   .steps__list {
     grid-template-columns: 1fr;
+  }
+  .value__grid {
+    grid-template-columns: 1fr;
+  }
+  .value__card--span8,
+  .value__card--span4 {
+    grid-column: span 1;
+  }
+  .ratings__sub {
+    grid-template-columns: 1fr;
+  }
+  .ratings__sub-card {
+    border-top: 1px solid var(--border-rule);
+    border-left: 0;
+    padding-block: var(--space-sm);
+    padding-inline: 0;
+  }
+  .ratings__sub-card:first-child {
+    border-top: 0;
   }
 }

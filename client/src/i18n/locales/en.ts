@@ -87,6 +87,93 @@ export const en = {
           body: 'Scripts and audio to tour with confidence.',
         },
       },
+      value: {
+        title: 'Why Sắc Việt',
+        card1: {
+          titlePre: 'Save',
+          num: '60–80%',
+          titlePost: 'lookup time',
+          body: 'Terms, phonetics and intro sentences in one place — no more hopping through machine translation.',
+        },
+        card2: {
+          title: 'Carry the real cultural soul',
+          point1: { num: '82%', label: 'find dish names hard to translate' },
+          point2: { num: '78%', label: 'feel awkward presenting landmarks' },
+          body: 'Translations carry cultural context so you tell the story right, not just swap words.',
+        },
+        card3: {
+          title: 'Tour and chat abroad with confidence',
+          body: 'Ready scenario scripts with audio so you can tune your voice and lead tours fluently.',
+        },
+        card4: {
+          title: 'Peace of mind on academic accuracy',
+          body: 'Content written by language students, pending review by ULIS lecturers.',
+        },
+      },
+      ratings: {
+        overallLabel: 'Overall satisfaction',
+        overall: '4.9',
+        denominator: '5.0',
+        starsLabel: '5 out of 5 stars',
+        ux: { label: 'Easy interface', value: '4.8' },
+        content: { label: 'Useful content', value: '4.9' },
+        lang: { label: 'Multilingual support', value: '4.9' },
+        note: 'Illustrative scores from a draft review — real data to come.',
+      },
+      testimonials: {
+        title: 'What users say',
+        // 46a — show the draft state honestly, never "real quotes".
+        draftNote:
+          'Illustrative draft content — final quotes require real users and approval before publishing.',
+        t1: {
+          name: 'Minh Anh',
+          role: 'English Language Student, ULIS',
+          quote:
+            'I used to put dish names through machine translation and got them wrong all the time. With Sắc Việt I can look up the standard phonetics and a full intro line I can actually say. It is the first place that gathers everything I need to present Vietnamese culture in English.',
+        },
+        t2: {
+          name: 'Tuấn Kiệt',
+          role: 'Tour guide',
+          quote:
+            'My Chinese group loved it most when I introduced Phở in Mandarin straight from a sample script. A few listens to the audio and I was guiding with confidence. A scenario library like this saves me a lot of preparation time.',
+        },
+        t3: {
+          name: 'Yuna',
+          role: 'Student from South Korea',
+          quote:
+            'I learned Vietnamese with the Tết flipcards — characters, meaning, phonetics, and the cultural story behind it. This way of learning sticks much better, and I reuse those sentences to share with friends back home.',
+        },
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        draftNote: 'Draft — pending review.',
+        open: 'Open question {{n}}',
+        close: 'Close question {{n}}',
+        q1: {
+          q: 'How accurate are the translations on Sắc Việt?',
+          a: 'Content is written by language students, voted by the community and reviewed by lecturers across ULIS faculties. Every new suggestion clearly shows a "Pending review" status until approved, so you always know the reliability of each item.',
+        },
+        q2: {
+          q: 'Does Sắc Việt cost anything?',
+          a: 'No. Browsing, searching, reading content and studying flipcards are all completely free. Signing in with an email is free too — it only unlocks personal storage features such as favorites, notes and bookmarks.',
+        },
+        q3: {
+          q: 'Which languages are supported?',
+          a: 'Six languages: Vietnamese, English, Chinese, Korean, Japanese and French, with phonetics in the fitting script (IPA, Pinyin, Romaji, romanization). Both the interface and the content switch together.',
+        },
+        q4: {
+          q: 'Who is Sắc Việt for?',
+          a: 'Language students, tour guides, learners of everyday communication, and international visitors who want the Vietnamese food and culture right before touring, guiding or introducing dishes. If you have ever mis-translated a dish name or felt stuck introducing a landmark, this is for you.',
+        },
+        q5: {
+          q: 'How much content is available now?',
+          a: 'At this early stage each category has one flagship topic: Phở (Cuisine), Lunar New Year (Culture) and the Temple of Literature – Imperial Academy (Architecture). Other groups show "Coming soon" and will keep growing.',
+        },
+        q6: {
+          q: 'How can I contribute or report a translation issue?',
+          a: 'Use the "Suggest a new translation" button, vote and comment under any suggestion, or send it through the Google Form in the footer. Every bit of feedback — however small — makes the content pool more accurate.',
+        },
+      },
     },
     content: {
       mainTitle: 'Main content',

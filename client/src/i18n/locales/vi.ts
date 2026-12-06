@@ -85,6 +85,92 @@ export const vi = {
           body: 'Kịch bản và phát âm giúp tự tin giao lưu.',
         },
       },
+      value: {
+        title: 'Vì sao chọn Sắc Việt',
+        card1: {
+          titlePre: 'Tiết kiệm',
+          num: '60–80%',
+          titlePost: 'thời gian tra cứu',
+          body: 'Thuật ngữ, phiên âm và câu giới thiệu gom về một nơi — không còn lục tìm qua Google Dịch.',
+        },
+        card2: {
+          title: 'Truyền tải đúng cái hồn văn hóa',
+          point1: { num: '82%', label: 'khó dịch đúng tên món' },
+          point2: { num: '78%', label: 'khó giới thiệu di tích' },
+          body: 'Bản dịch có ngữ cảnh văn hóa giúp kể chuyện đúng, không chỉ dịch chữ.',
+        },
+        card3: {
+          title: 'Tự tin dẫn tour & giao lưu quốc tế',
+          body: 'Kịch bản mẫu theo tình huống cùng file nghe để bạn chỉnh giọng và dẫn tour lưu loát.',
+        },
+        card4: {
+          title: 'An tâm về độ chuẩn học thuật',
+          body: 'Nội dung do sinh viên ngôn ngữ biên soạn, chờ kiểm duyệt bởi giảng viên ULIS.',
+        },
+      },
+      ratings: {
+        overallLabel: 'Mức hài lòng tổng thể',
+        overall: '4.9',
+        denominator: '5.0',
+        starsLabel: '5 sao trên 5',
+        ux: { label: 'Giao diện dễ dùng', value: '4.8' },
+        content: { label: 'Nội dung hữu ích', value: '4.9' },
+        lang: { label: 'Hỗ trợ đa ngôn ngữ', value: '4.9' },
+        note: 'Điểm minh họa từ bản đánh giá nháp — chờ dữ liệu thật.',
+      },
+      testimonials: {
+        title: 'Người dùng nói gì',
+        // 46a — hiển thị ĐÚNG trạng thái nháp, không "cho là thật".
+        draftNote: 'Nội dung minh họa (bản nháp) — chờ lời thật và kiểm duyệt trước khi công khai.',
+        t1: {
+          name: 'Minh Anh',
+          role: 'Sinh viên Ngôn ngữ Anh, ULIS',
+          quote:
+            'Trước đây tôi dịch tên món ăn toàn tra Google Dịch nên sai lung tung. Có Sắc Việt, tôi tra được cả phiên âm chuẩn lẫn cả câu giới thiệu món để dùng luôn khi nói. Lần đầu tôi thấy một nơi gom đủ mọi thứ mình cần khi giới thiệu văn hóa Việt bằng tiếng Anh.',
+        },
+        t2: {
+          name: 'Tuấn Kiệt',
+          role: 'Hướng dẫn viên du lịch',
+          quote:
+            'Nhóm khách Trung Quốc thích nhất đoạn tôi giới thiệu Phở bằng tiếng Trung từ kịch bản mẫu. Tôi chỉnh giọng theo file nghe vài lần là dẫn tour tự tin hẳn. Có thư viện kịch bản theo tình huống như thế này, tôi đỡ rất nhiều thời gian chuẩn bị.',
+        },
+        t3: {
+          name: 'Yuna',
+          role: 'Du học sinh Hàn Quốc',
+          quote:
+            'Tôi học tiếng Việt qua thẻ lật chủ đề Tết — vừa có chữ, có nghĩa, có phiên âm, lại hiểu được ý nghĩa văn hóa đằng sau. Cách học này dễ nhớ hơn hẳn, và tôi cũng dùng luôn những câu đó để giới thiệu với bạn bè ở quê nhà.',
+        },
+      },
+      faq: {
+        title: 'Câu hỏi thường gặp',
+        draftNote: 'Bản nháp — chờ review.',
+        open: 'Mở câu hỏi {{n}}',
+        close: 'Đóng câu hỏi {{n}}',
+        q1: {
+          q: 'Bản dịch trên Sắc Việt có chuẩn không?',
+          a: 'Nội dung trên Sắc Việt do sinh viên chuyên ngành ngôn ngữ biên soạn, được cộng đồng bình chọn và kiểm duyệt bởi giảng viên các khoa tại ULIS. Với mọi đề xuất mới, bạn luôn thấy rõ trạng thái "Đang chờ rà soát" ở bài chưa được duyệt — để biết chính xác mức độ tin cậy của từng nội dung.',
+        },
+        q2: {
+          q: 'Sử dụng Sắc Việt có mất phí không?',
+          a: 'Không. Truy cập, tìm kiếm, đọc nội dung và học thẻ từ vựng đều hoàn toàn miễn phí. Đăng nhập bằng email cũng miễn phí — chỉ cần thế để mở các tính năng lưu trữ cá nhân như yêu thích, ghi chú và bookmark.',
+        },
+        q3: {
+          q: 'Hỗ trợ những ngôn ngữ nào?',
+          a: 'Sáu ngôn ngữ: tiếng Việt, tiếng Anh, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Pháp, kèm phiên âm theo hệ chữ phù hợp (IPA, Pinyin, Romaji, romanization). Cả giao diện lẫn nội dung đều được chuyển ngữ đồng bộ.',
+        },
+        q4: {
+          q: 'Sắc Việt phù hợp với ai?',
+          a: 'Sinh viên ngôn ngữ, hướng dẫn viên du lịch, người học giao tiếp và cả khách quốc tế muốn hiểu đúng văn hóa – ẩm thực Việt trước khi đi tour, dẫn tour hoặc giới thiệu món ăn. Nếu bạn từng "dịch sai tên món ăn" hay lúng túng khi giới thiệu di tích, đây chính là nơi dành cho bạn.',
+        },
+        q5: {
+          q: 'Hiện có bao nhiêu nội dung?',
+          a: 'Ở giai đoạn đầu, mỗi danh mục có một chủ đề tiêu biểu: Phở (Ẩm thực), Tết Nguyên Đán (Văn hóa), Văn Miếu – Quốc Tử Giám (Kiến trúc). Các nhóm còn lại hiển thị "Sắp cập nhật" và sẽ liên tục được mở rộng theo lộ trình.',
+        },
+        q6: {
+          q: 'Làm sao để đóng góp hoặc báo lỗi bản dịch?',
+          a: 'Dùng nút "+ Đề xuất bản dịch mới", bình chọn và bình luận ngay dưới bài đề xuất, hoặc gửi qua Google Forms ở chân trang. Mọi ý kiến — dù nhỏ — đều giúp kho nội dung ngày càng chuẩn hơn.',
+        },
+      },
     },
     content: {
       mainTitle: 'Nội dung chính',
