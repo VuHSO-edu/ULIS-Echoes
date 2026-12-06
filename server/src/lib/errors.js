@@ -24,6 +24,11 @@ export function unauthorized(message = 'Yêu cầu đăng nhập để tiếp t�
   return new HttpError(401, 'UNAUTHORIZED', message, options);
 }
 
+/** Lỗi 403 — tài nguyên của người khác (đã đăng nhập nhưng không được phép). */
+export function forbidden(message = 'Bạn không có quyền thực hiện thao tác này', options) {
+  return new HttpError(403, 'FORBIDDEN', message, options);
+}
+
 /** Lỗi 404 — không tìm thấy tài nguyên. */
 export function notFound(message = 'Không tìm thấy tài nguyên', options) {
   return new HttpError(404, 'NOT_FOUND', message, options);

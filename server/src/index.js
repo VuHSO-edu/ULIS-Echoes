@@ -7,6 +7,7 @@ import { bootItem } from './content/item.js';
 import { bootScripts } from './content/scripts.js';
 import { bootSearch } from './content/search.js';
 import { bootLibrary } from './library/library.js';
+import { bootCommunity } from './community/community.js';
 
 // Dev/prod dùng DB file (ticket 3 sẽ seed); test dùng ':memory:' qua createStore riêng.
 const db = createStore({ path: config.database.path });
@@ -21,6 +22,7 @@ const app = createApp({
     bootScripts(a);
     bootSearch(a);
     bootLibrary(a);
+    bootCommunity(a);
   },
 });
 
