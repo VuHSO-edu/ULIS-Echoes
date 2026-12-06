@@ -14,6 +14,7 @@ import { ValuePropsSection } from '../components/landing/ValuePropsSection';
 import { RatingsSection } from '../components/landing/RatingsSection';
 import { TestimonialSection } from '../components/landing/TestimonialSection';
 import { FaqSection } from '../components/landing/FaqSection';
+import { PartnerFormSection } from '../components/landing/PartnerFormSection';
 
 export function LandingPage() {
   return (
@@ -37,6 +38,7 @@ export function LandingPage() {
       <TestimonialSection />
       <FaqSection />
       {/* CTA đối tác (ticket 27) */}
+      <PartnerFormSection />
       {/* Footer nằm ở Layout */}
     </div>
   );

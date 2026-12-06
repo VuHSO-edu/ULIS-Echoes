@@ -533,6 +533,86 @@
 }
 
 /* =========================================================================
+   CTA — Đồng hành cùng dự án (§6.17/§7.9, ticket 27) — band GIẤY ẤM paper-2,
+   fields 7fr cạnh facts 5fr; inputs 48px (tái dùng .login-field auth.css);
+   nút "Gửi" = outline (btn--secondary — primary của trang thuộc hero, F5-nút).
+   Validation inline lỗi ĐẦU field; chuẩn UI copy §15; section id="partner".
+   ========================================================================= */
+.partner {
+  padding-block: var(--space-xl) var(--section-gap);
+}
+.partner__title {
+  font-size: var(--text-section);
+}
+.partner__intro {
+  color: var(--text-secondary);
+  max-width: 60ch;
+  margin-bottom: var(--space-lg);
+}
+.partner__band {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--space-xl) var(--space-2xl);
+  background-color: var(--surface-well);
+  border-radius: var(--radius-l);
+  color: var(--text-primary);
+}
+.partner__form {
+  display: grid;
+  align-content: start;
+}
+.partner__area {
+  min-height: 120px;
+  padding-block: var(--space-sm);
+  resize: vertical;
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+.partner__max {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+.partner__count {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  justify-self: end;
+}
+.partner__count.is-over {
+  color: var(--color-danger);
+}
+.partner__error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+.partner__facts {
+  display: flex;
+  align-items: center;
+}
+.partner__facts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.partner__fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.partner__fact svg {
+  flex-shrink: 0;
+  color: var(--accent-strong);
+}
+.partner__submit {
+  justify-self: start;
+  margin-top: var(--space-sm);
+}
+
+/* =========================================================================
    Responsive (§16): ≤1024 hero chồng cột / steps 2 cột · ≤800 steps 2 hàng ·
    ≤640 mọi grid 1 cột + CTA full-width.
    ========================================================================= */
@@ -570,6 +650,10 @@
   .ratings {
     padding-block: var(--space-2xl);
   }
+  .partner__band {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
 }
 
 @media (max-width: 640px) {
@@ -603,5 +687,8 @@
   }
   .ratings__sub-card:first-child {
     border-top: 0;
+  }
+  .partner__band {
+    padding: var(--space-lg);
   }
 }
