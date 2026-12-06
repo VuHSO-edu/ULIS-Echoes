@@ -252,6 +252,11 @@
   color: var(--text-primary);
   padding: var(--space-xs) 0;
 }
+/* R6-F10: visited = ink-700 + giữ gạch chân (item.css/body base). Đặt TRƯỚC :hover
+   để hover (cùng specificity, nguồn sau) vẫn thắng — tránh nhầm active/CTA. */
+.site-menu-overlay__nav a:visited {
+  color: var(--link-visited);
+}
 .site-menu-overlay__nav a:hover {
   color: var(--accent-strong);
 }
@@ -310,6 +315,11 @@
 .site-footer__col a {
   color: var(--text-primary);
   font-size: var(--text-sm);
+}
+/* R6-F10: visited = ink-700 (không accent-strong) + gạch chân nền. Đặt trước :hover
+   để hover (0,2,1, nguồn sau) vẫn thắng — feedback 1 tín hiệu (11) không mất. */
+.site-footer__col a:visited {
+  color: var(--link-visited);
 }
 .site-footer__col a:hover {
   color: var(--accent-strong);

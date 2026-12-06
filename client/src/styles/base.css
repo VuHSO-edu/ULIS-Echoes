@@ -109,14 +109,14 @@ a {
   color: var(--text-primary);
   text-decoration: none;
 }
-a:hover {
-  color: var(--accent-strong);
-}
 /* Link đã thăm = ink-700 + giữ gạch chân (R6-F10) */
 a:visited {
   color: var(--link-visited);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--accent-strong);
 }
 
 /* Focus-visible tức thì (15) — không fade-in, ring ≥3:1 */
