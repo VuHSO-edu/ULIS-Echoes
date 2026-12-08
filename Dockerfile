@@ -15,7 +15,7 @@ COPY server/package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY server/src ./src
-COPY server/data ./data
+RUN mkdir -p ./data
 COPY --from=builder /build/dist ./public
 
 EXPOSE 4000
