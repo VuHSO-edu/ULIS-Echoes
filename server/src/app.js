@@ -1,4 +1,7 @@
 import express from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import { config as defaultConfig } from './config.js';
@@ -36,6 +39,21 @@ export function createApp({ db, config = defaultConfig, boot } = {}) {
 
   // Route của từng ticket
   if (typeof boot === 'function') boot(app);
+
+  // Phục vụ frontend SPA khi chạy production (trong container hoặc sau build)
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const staticDir = [
+    path.resolve(__dirname, '../public'),
+    path.resolve(__dirname, '../../client/dist'),
+  ].find((dir) => fs.existsSync(path.join(dir, 'index.html')));
+
+  if (staticDir) {
+    app.use(express.static(staticDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      res.sendFile(path.join(staticDir, 'index.html'));
+    });
+  }
 
   // Mọi request chưa khớp route → 404 theo envelope
   app.use((req, res, next) => {

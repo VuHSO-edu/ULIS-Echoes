@@ -1,0 +1,13 @@
+node_modules
+*/node_modules
+.git
+.gitignore
+.scratch
+.hallmark
+.impeccable
+.openidea
+docs
+client/dist
+client/src/**/*.test.*
+server/test
+*.md

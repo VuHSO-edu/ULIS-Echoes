@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: ulis-echoes
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+      - "9010:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+    volumes:
+      - ./server/data:/app/data
