@@ -19,4 +19,4 @@ RUN mkdir -p ./data
 COPY --from=builder /build/dist ./public
 
 EXPOSE 4000
-CMD ["node", "src/index.js"]
+CMD ["sh", "-c", "node src/seed/run.js && node src/index.js"]
