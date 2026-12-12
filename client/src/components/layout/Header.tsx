@@ -34,7 +34,10 @@ export function Header() {
           onClick={closeMenu}
         >
           <LotusLogo size={28} className="brand__mark" />
-          <span className="brand__word">{t('app.name')}</span>
+          <span className="brand__text">
+            <span className="brand__word">{t('app.name')}</span>
+            <span className="brand__slogan">{t('app.sloganShort')}</span>
+          </span>
         </Link>
 
         <SearchBar onCameraClick={() => setCameraOpen(true)} />
@@ -45,9 +48,6 @@ export function Header() {
           </Link>
           <Link to="/#culture" className="site-nav__link" onClick={closeMenu}>
             {t('nav.culture')}
-          </Link>
-          <Link to="/#architecture" className="site-nav__link" onClick={closeMenu}>
-            {t('nav.architecture')}
           </Link>
         </nav>
 
@@ -75,7 +75,6 @@ export function Header() {
             <nav className="site-menu-overlay__nav" aria-label={t('nav.home')}>
               <Link to="/#cuisine" onClick={() => setMenuOpen(false)}>{t('nav.cuisine')}</Link>
               <Link to="/#culture" onClick={() => setMenuOpen(false)}>{t('nav.culture')}</Link>
-              <Link to="/#architecture" onClick={() => setMenuOpen(false)}>{t('nav.architecture')}</Link>
             </nav>
             <SearchBar
               onNavigate={closeMenu}

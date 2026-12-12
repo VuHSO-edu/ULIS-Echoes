@@ -2,12 +2,12 @@
   translation: {
     app: {
       name: 'ULIS Echoes',
-      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganShort: 'Chuẩn thuật ngữ – Trọn hồn Việt',
+      sloganFull: 'ULIS Echoes — Chuẩn thuật ngữ – Trọn hồn Việt',
     },
     nav: {
       cuisine: 'Ẩm thực',
-      culture: 'Văn hóa',
+      culture: 'Văn hóa và Phong tục',
       architecture: 'Kiến trúc',
       search: 'Tìm món ăn, phong tục, lễ hội…',
       login: 'Đăng nhập',
@@ -42,7 +42,7 @@
       forms: 'Google Forms góp ý',
       join: 'Đồng hành cùng dự án',
       faq: 'FAQ',
-      rights: '© 2026 ULIS Echoes',
+      rights: '©2026 ULIS Echoes - Nhóm 07 CNTT&TT',
       draft: 'Nội dung là bản nháp chờ cộng đồng rà soát',
       credit: 'Ảnh thư viện: chờ thay ảnh thật để ghi credit',
       placeholder: '(chờ cập nhật)',

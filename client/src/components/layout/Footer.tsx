@@ -27,7 +27,6 @@ export function Footer() {
             <ul>
               <li><Link to="/#cuisine">{t('nav.cuisine')}</Link></li>
               <li><Link to="/#culture">{t('nav.culture')}</Link></li>
-              <li><Link to="/#architecture">{t('nav.architecture')}</Link></li>
             </ul>
           </div>
 
@@ -43,14 +42,35 @@ export function Footer() {
 
           <div className="site-footer__col">
             <h3>{t('footer.contact')}</h3>
-            <ul>
-              <li data-slot="contact-email">{t('footer.email')} · {t('footer.placeholder')}</li>
-              <li data-slot="contact-phone">{t('footer.phone')} · {t('footer.placeholder')}</li>
-              {/* Mạng xã hội — chưa có kênh thật: placeholder href="#" (16-placeholder). */}
-              <li><a href="#" data-slot="social-facebook">{t('footer.facebook')}</a></li>
-              <li><a href="#" data-slot="social-zalo">{t('footer.zalo')}</a></li>
-              <li><a href="#" data-slot="social-instagram">{t('footer.instagram')}</a></li>
+            <ul className="site-footer__contact-list">
+              <li>
+                <span aria-hidden="true">📍</span>
+                <span>Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội.</span>
+              </li>
+              <li>
+                <span aria-hidden="true">👤</span>
+                <span>Nghiêm Đức Anh (Leader).</span>
+              </li>
+              <li>
+                <span aria-hidden="true">✉️</span>
+                <a href="mailto:ducsanh06@gmail.com">ducsanh06@gmail.com</a>
+              </li>
+              <li>
+                <span aria-hidden="true">📱</span>
+                <a href="tel:0981925506">0981925506</a>
+              </li>
             </ul>
+            <div className="site-footer__socials">
+              <a href="#" className="site-footer__social-btn" data-slot="social-facebook" aria-label={t('footer.facebook')}>
+                {t('footer.facebook')}
+              </a>
+              <a href="#" className="site-footer__social-btn" data-slot="social-zalo" aria-label={t('footer.zalo')}>
+                {t('footer.zalo')}
+              </a>
+              <a href="#" className="site-footer__social-btn" data-slot="social-instagram" aria-label={t('footer.instagram')}>
+                {t('footer.instagram')}
+              </a>
+            </div>
           </div>
         </div>
 

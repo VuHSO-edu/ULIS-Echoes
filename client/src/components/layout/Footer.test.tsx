@@ -26,15 +26,15 @@ describe('Ticket 28 — Footer (§6.6)', () => {
   it('mast wordmark + 3 khối link (Khám phá · Dự án · Liên hệ)', () => {
     renderFooter();
     const footer = screen.getByTestId('footer');
-    expect(within(footer).getByText('Sắc Việt')).toBeInTheDocument();
+    expect(within(footer).getByText('ULIS Echoes')).toBeInTheDocument();
     expect(within(footer).getByRole('heading', { name: 'Khám phá' })).toBeInTheDocument();
     expect(within(footer).getByRole('heading', { name: 'Dự án' })).toBeInTheDocument();
     expect(within(footer).getByRole('heading', { name: 'Liên hệ' })).toBeInTheDocument();
 
-    // Khám phá — 3 link tới anchor mục trên landing.
+    // Khám phá — 2 link tới anchor mục trên landing.
     expect(screen.getByRole('link', { name: 'Ẩm thực' })).toHaveAttribute('href', '/#cuisine');
-    expect(screen.getByRole('link', { name: 'Văn hóa' })).toHaveAttribute('href', '/#culture');
-    expect(screen.getByRole('link', { name: 'Kiến trúc' })).toHaveAttribute('href', '/#architecture');
+    expect(screen.getByRole('link', { name: 'Văn hóa và Phong tục' })).toHaveAttribute('href', '/#culture');
+    expect(screen.queryByRole('link', { name: 'Kiến trúc' })).not.toBeInTheDocument();
   });
 
   it('Dự án: "Đồng hành" → /#partner · FAQ → /#faq (anchor landing thật)', () => {
@@ -50,11 +50,12 @@ describe('Ticket 28 — Footer (§6.6)', () => {
     expect(forms).toHaveAttribute('href', '#');
   });
 
-  it('Liên hệ: email/phone placeholder + 3 kênh xã hội là link placeholder (đang chờ, không giả kênh thật)', () => {
+  it('Liên hệ: thông tin liên hệ thật + 3 nút mạng xã hội tượng trưng', () => {
     renderFooter();
-    // Email/phone hiển thị trạng thái chờ rõ ràng.
-    expect(screen.getByText('Email · (chờ cập nhật)')).toBeInTheDocument();
-    expect(screen.getByText('Điện thoại · (chờ cập nhật)')).toBeInTheDocument();
+    expect(screen.getByText('Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội.')).toBeInTheDocument();
+    expect(screen.getByText('Nghiêm Đức Anh (Leader).')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'ducsanh06@gmail.com' })).toHaveAttribute('href', 'mailto:ducsanh06@gmail.com');
+    expect(screen.getByRole('link', { name: '0981925506' })).toHaveAttribute('href', 'tel:0981925506');
 
     // 3 kênh xã hội — link placeholder (href="#") + data-slot marker.
     for (const [name, slot] of [
@@ -66,13 +67,11 @@ describe('Ticket 28 — Footer (§6.6)', () => {
       expect(link).toHaveAttribute('href', '#');
       expect(link).toHaveAttribute('data-slot', slot);
     }
-    // Không có URL thật nào lọt vào footer.
-    expect(screen.queryByText(/facebook\.com|zalo\.me|instagram\.com|mailto:/i)).not.toBeInTheDocument();
   });
 
   it('Legal: bản quyền + credit ảnh library + chú thích nháp (76-credit)', () => {
     renderFooter();
-    expect(screen.getByText('© 2026 Sắc Việt')).toBeInTheDocument();
+    expect(screen.getByText('©2026 ULIS Echoes - Nhóm 07 CNTT&TT')).toBeInTheDocument();
     expect(screen.getByText('Ảnh thư viện: chờ thay ảnh thật để ghi credit')).toBeInTheDocument();
     expect(screen.getByText('Nội dung là bản nháp chờ cộng đồng rà soát')).toBeInTheDocument();
   });
