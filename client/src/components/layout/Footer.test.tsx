@@ -69,10 +69,10 @@ describe('Ticket 28 — Footer (§6.6)', () => {
     }
   });
 
-  it('Legal: bản quyền + credit ảnh library + chú thích nháp (76-credit)', () => {
+  it('Legal: bản quyền', () => {
     renderFooter();
     expect(screen.getByText('©2026 ULIS Echoes - Nhóm 07 CNTT&TT')).toBeInTheDocument();
-    expect(screen.getByText('Ảnh thư viện: chờ thay ảnh thật để ghi credit')).toBeInTheDocument();
-    expect(screen.getByText('Nội dung là bản nháp chờ cộng đồng rà soát')).toBeInTheDocument();
+    expect(screen.queryByText('Ảnh thư viện: chờ thay ảnh thật để ghi credit')).not.toBeInTheDocument();
+    expect(screen.queryByText('Nội dung là bản nháp chờ cộng đồng rà soát')).not.toBeInTheDocument();
   });
 });

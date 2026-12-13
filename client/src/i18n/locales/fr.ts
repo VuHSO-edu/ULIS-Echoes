@@ -2,8 +2,8 @@
   translation: {
     app: {
       name: 'ULIS Echoes',
-      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganShort: 'Essence de la cuisine & culture vietnamiennes',
+      sloganFull: 'ULIS Echoes — Essence de la cuisine & culture vietnamiennes',
     },
     nav: {
       cuisine: 'Cuisine',
@@ -56,12 +56,9 @@
       hero: {
         // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
         trustChip: 'Écrit par une communauté d’étudiants en langues',
-        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
-        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
-        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
-        // của meta.description (F10 — không tự dịch).
+        title: 'L’essence du Vietnam multilingue',
         intro:
-          'Découvrez le vocabulaire et les présentations de la cuisine et de la culture vietnamiennes en 6 langues. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
+          'Découvrez le vocabulaire et les présentations multilingues de la cuisine et de la culture vietnamiennes. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
         exploreCta: 'Explorer maintenant',
         partnerCta: 'Rejoindre le projet',
         carouselPlay: 'Démarrer le défilement automatique',
@@ -72,9 +69,9 @@
       },
       steps: {
         title: 'Comment utiliser',
-        step1: { title: 'Trouver le bon sens', body: 'Vocabulaire et explications en six langues, avec prononciation.' },
+        step1: { title: 'Trouver le bon sens', body: 'Vocabulaire et explications multilingues, avec prononciation.' },
         step2: { title: 'Apprendre avec les cartes', body: 'Retournez les cartes pour retenir sens et usage.' },
-        step3: { title: 'Parler en six langues', body: 'Scénarios et audio pour guider avec confiance.' },
+        step3: { title: 'Parler en plusieurs langues', body: 'Scénarios et audio pour guider avec confiance.' },
       },
       value: {
         title: 'Pourquoi ULIS Echoes',
@@ -169,7 +166,7 @@
         factsAria: 'Pourquoi participer',
         factFree: 'Accès gratuit',
         factReview: 'Contenus relus par la communauté',
-        factLanguages: '6 langues, situations réelles',
+        factLanguages: 'Multilingue, situations réelles',
         nameLabel: 'Nom complet',
         namePlaceholder: 'ex. Minh Anh',
         emailLabel: 'Email de contact',
@@ -370,9 +367,9 @@
       unsavedToLibrary: 'Retiré de Ma bibliothèque',
     },
     meta: {
-      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — Essence de la cuisine & culture vietnamiennes',
       description:
-        'Découvrez le vocabulaire et les présentations de la cuisine et de la culture vietnamiennes en 6 langues. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
+        'Découvrez le vocabulaire et les présentations multilingues de la cuisine et de la culture vietnamiennes. Trouvez le bon sens, écoutez la prononciation, guidez avec confiance.',
     },
     pages: {
       search: 'Recherche',

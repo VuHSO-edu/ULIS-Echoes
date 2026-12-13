@@ -56,13 +56,9 @@
       hero: {
         // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
         trustChip: 'Nội dung do cộng đồng sinh viên ngôn ngữ biên soạn',
-        // H1 doc-authored đã client xác nhận (F2-H1) — copy: verbatim; chưa có
-        // bản dịch nên giữ tiếng Việt mọi locale (như slogan).
-        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
-        // Intro Bản A (spec khóa) — nguyên văn ở vi; các locale khác tái dùng bản
-        // dịch đã review của meta.description (§7.2 — F10, không tự dịch).
+        title: 'Tinh hoa Việt đa ngôn ngữ',
         intro:
-          'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.',
+          'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam đa ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.',
         exploreCta: 'Khám phá ngay',
         partnerCta: 'Đồng hành cùng dự án',
         carouselPlay: 'Bắt đầu tự chạy ảnh',
@@ -75,14 +71,14 @@
         title: 'Cách dùng',
         step1: {
           title: 'Tra cứu đúng nghĩa',
-          body: 'Tra đúng nghĩa theo sáu thứ tiếng, kèm phiên âm.',
+          body: 'Tra đúng nghĩa đa ngôn ngữ, kèm phiên âm.',
         },
         step2: {
           title: 'Học với thẻ lật',
           body: 'Lật thẻ để ghi nhớ nghĩa và cách dùng.',
         },
         step3: {
-          title: 'Nói bằng sáu thứ tiếng',
+          title: 'Nói đa ngôn ngữ',
           body: 'Kịch bản và phát âm giúp tự tin giao lưu.',
         },
       },
@@ -178,7 +174,7 @@
         factsAria: 'Lợi ích khi tham gia',
         factFree: 'Miễn phí truy cập',
         factReview: 'Nội dung do cộng đồng rà soát',
-        factLanguages: '6 ngôn ngữ, chọn tình huống thật',
+        factLanguages: 'Đa ngôn ngữ, chọn tình huống thật',
         nameLabel: 'Họ và tên',
         namePlaceholder: 'Ví dụ: Minh Anh',
         emailLabel: 'Email liên hệ',
@@ -381,7 +377,7 @@
     meta: {
       title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
       description:
-        'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế.',
+        'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam đa ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế.',
     },
     pages: {
       search: 'Tìm kiếm',

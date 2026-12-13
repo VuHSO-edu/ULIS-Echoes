@@ -2,8 +2,8 @@
   translation: {
     app: {
       name: 'ULIS Echoes',
-      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganShort: '베트남 음식과 문화의 정수',
+      sloganFull: 'ULIS Echoes — 베트남 음식과 문화의 정수',
     },
     nav: {
       cuisine: '요리',
@@ -56,12 +56,9 @@
       hero: {
         // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
         trustChip: '언어 전공 학생 커뮤니티가 집필한 콘텐츠',
-        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
-        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
-        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
-        // của meta.description (F10 — không tự dịch).
+        title: '다국어로 전하는 베트남의 정수',
         intro:
-          '베트남 음식과 문화 어휘 및 해설을 6개 언어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
+          '베트남 음식과 문화 어휘 및 해설을 다국어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
         exploreCta: '지금 둘러보기',
         partnerCta: '프로젝트에 함께하기',
         carouselPlay: '자동 재생 시작',
@@ -72,9 +69,9 @@
       },
       steps: {
         title: '사용 방법',
-        step1: { title: '정확한 뜻 찾기', body: '6개 언어 어휘와 해설, 표준 발음 포함.' },
+        step1: { title: '정확한 뜻 찾기', body: '다국어 어휘와 해설, 표준 발음 포함.' },
         step2: { title: '뒤집개 카드로 학습', body: '카드를 뒤집어 뜻과 쓰임을 기억하세요.' },
-        step3: { title: '6개 언어로 말하기', body: '상황별 스크립트와 음성으로 자신 있게.' },
+        step3: { title: '다국어로 말하기', body: '상황별 스크립트와 음성으로 자신 있게.' },
       },
       value: {
         title: 'ULIS Echoes를 선택하는 이유',
@@ -169,7 +166,7 @@
         factsAria: '참여 혜택',
         factFree: '무료 이용',
         factReview: '커뮤니티 감수 콘텐츠',
-        factLanguages: '6개 언어, 실제 상황',
+        factLanguages: '다국어, 실제 상황',
         nameLabel: '이름',
         namePlaceholder: '예: Minh Anh',
         emailLabel: '연락 이메일',
@@ -369,9 +366,9 @@
       unsavedToLibrary: '내 라이브러리에서 삭제되었습니다',
     },
     meta: {
-      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — 베트남 음식과 문화의 정수',
       description:
-        '베트남 음식과 문화 어휘 및 해설을 6개 언어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
+        '베트남 음식과 문화 어휘 및 해설을 다국어로 만나보세요. 정확한 뜻, 표준 발음, 자신 있는 투어 진행.',
     },
     pages: {
       search: '검색',

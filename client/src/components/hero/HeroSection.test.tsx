@@ -21,7 +21,7 @@ import { HeroSection } from './HeroSection';
 import { HowToSection } from './HowToSection';
 
 const VI_INTRO =
-  'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.';
+  'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam đa ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.';
 
 /** Tên ảnh đang ACTIVE (slide .is-active) — không bị nhiễu bởi slide ẩn. */
 function activeSlideName(): string {
@@ -67,7 +67,7 @@ describe('Ticket 25 — Hero', () => {
     renderHero();
     const hero = screen.getByTestId('hero');
     expect(within(hero).getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Tinh hoa Việt bằng sáu thứ tiếng',
+      'Tinh hoa Việt đa ngôn ngữ',
     );
     expect(within(hero).getByText(VI_INTRO)).toBeInTheDocument();
   });
@@ -191,7 +191,7 @@ describe('Ticket 25 — Cách dùng (Steps)', () => {
     expect(headings.map((h) => h.textContent)).toEqual([
       'Tra cứu đúng nghĩa',
       'Học với thẻ lật',
-      'Nói bằng sáu thứ tiếng',
+      'Nói đa ngôn ngữ',
     ]);
 
     // Số 1–3 hiện (aria-hidden nhưng hiển thị số text)

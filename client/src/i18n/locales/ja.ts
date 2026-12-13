@@ -2,8 +2,8 @@
   translation: {
     app: {
       name: 'ULIS Echoes',
-      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganShort: 'ベトナムの食と文化の真髄',
+      sloganFull: 'ULIS Echoes — ベトナムの食と文化の真髄',
     },
     nav: {
       cuisine: '料理',
@@ -56,12 +56,9 @@
       hero: {
         // Chữ tin cậy — trung thực, trung tính (không claim kiểm duyệt giảng viên).
         trustChip: '言語系の学生コミュニティによる執筆',
-        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
-        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
-        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
-        // của meta.description (F10 — không tự dịch).
+        title: '多言語で伝えるベトナムの真髄',
         intro:
-          'ベトナムの食と文化の語彙と解説を6言語で。正しい意味、標準の発音、自信を持ったガイドを。',
+          'ベトナムの食と文化の語彙と解説を多言語で。正しい意味、標準の発音、自信を持ったガイドを。',
         exploreCta: '今すぐ見る',
         partnerCta: 'プロジェクトに参加',
         carouselPlay: '自動再生を開始',
@@ -72,9 +69,9 @@
       },
       steps: {
         title: '使い方',
-        step1: { title: '正しい意味を調べる', body: '6言語の語彙と解説、標準発音つき。' },
+        step1: { title: '正しい意味を調べる', body: '多言語の語彙と解説、標準発音つき。' },
         step2: { title: 'カードをめくって学ぶ', body: 'カードをめくり意味と使い方を覚える。' },
-        step3: { title: '6言語で話す', body: 'シナリオと音声で自信を持って案内。' },
+        step3: { title: '多言語で話す', body: 'シナリオと音声で自信を持って案内。' },
       },
       value: {
         title: 'ULIS Echoesを選ぶ理由',
@@ -169,7 +166,7 @@
         factsAria: '参加のメリット',
         factFree: '無料で利用',
         factReview: 'コミュニティが監修する内容',
-        factLanguages: '6言語・実際の場面',
+        factLanguages: '多言語・実際の場面',
         nameLabel: '氏名',
         namePlaceholder: '例: Minh Anh',
         emailLabel: '連絡先メール',
@@ -369,9 +366,9 @@
       unsavedToLibrary: 'マイライブラリから削除しました',
     },
     meta: {
-      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — ベトナムの食と文化の真髄',
       description:
-        'ベトナムの食と文化の語彙と解説を6言語で。正しい意味、標準の発音、自信を持ったガイドを。',
+        'ベトナムの食と文化の語彙と解説を多言語で。正しい意味、標準の発音、自信を持ったガイドを。',
     },
     pages: {
       search: '検索',

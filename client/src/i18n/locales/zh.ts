@@ -2,8 +2,8 @@
   translation: {
     app: {
       name: 'ULIS Echoes',
-      sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt',
-      sloganFull: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      sloganShort: '越南美食与文化精粹',
+      sloganFull: 'ULIS Echoes — 越南美食与文化精粹',
     },
     nav: {
       cuisine: '美食',
@@ -56,11 +56,8 @@
       hero: {
         // 信任文案 —— 诚实、中性的表述（不再声明教师审校）。
         trustChip: '由语言专业学生社区编写',
-        // H1 doc-authored đã confirm (F2-H1) — copy: verbatim, giữ tiếng Việt.
-        title: 'Tinh hoa Việt bằng sáu thứ tiếng',
-        // Intro Bản A (spec khóa) — locale này tái dùng bản dịch đã review
-        // của meta.description (F10 — không tự dịch).
-        intro: '用 6 种语言探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
+        title: '多语种呈现越南精粹',
+        intro: '用多语种探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
         exploreCta: '立即探索',
         partnerCta: '加入项目',
         carouselPlay: '开始自动播放',
@@ -71,9 +68,9 @@
       },
       steps: {
         title: '使用方法',
-        step1: { title: '查出正确含义', body: '六种语言的词汇与讲解，附标准发音。' },
+        step1: { title: '查出正确含义', body: '多语种的词汇与讲解，附标准发音。' },
         step2: { title: '用翻卡学习', body: '翻卡记忆词义与用法。' },
-        step3: { title: '用六种语言开口', body: '用情景脚本和音频自信交流。' },
+        step3: { title: '用多语种开口', body: '用情景脚本和音频自信交流。' },
       },
       value: {
         title: '为什么选择 ULIS Echoes',
@@ -167,7 +164,7 @@
         factsAria: '参与的好处',
         factFree: '免费访问',
         factReview: '内容经社区审核',
-        factLanguages: '6 种语言，真实情境',
+        factLanguages: '多语种，真实情境',
         nameLabel: '姓名',
         namePlaceholder: '例如：Minh Anh',
         emailLabel: '联系邮箱',
@@ -367,9 +364,9 @@
       unsavedToLibrary: '已从我的学习库移除',
     },
     meta: {
-      title: 'ULIS Echoes — Tinh hoa ẩm thực & văn hóa Việt',
+      title: 'ULIS Echoes — 越南美食与文化精粹',
       description:
-        '用 6 种语言探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
+        '用多语种探索越南美食与文化的词汇和讲解。查对含义、听标准发音、自信带队讲解。',
     },
     pages: {
       search: '搜索',

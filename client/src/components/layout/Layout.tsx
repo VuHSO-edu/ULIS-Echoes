@@ -18,7 +18,7 @@ export function Layout() {
     document.documentElement.lang = i18n.resolvedLanguage || 'vi';
     document.title = t('meta.title');
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
-  }, [t]);
+  }, [t, i18n.resolvedLanguage]);
 
   // Nav 3 danh mục + footer trỏ `/#cuisine|#culture|#architecture`. React Router
   // điều hướng bằng history.pushState nên trình duyệt KHÔNG tự cuộn tới hash

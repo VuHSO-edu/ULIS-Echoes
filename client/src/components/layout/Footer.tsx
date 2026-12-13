@@ -76,9 +76,6 @@ export function Footer() {
 
         <div className="site-footer__legal">
           <p>{t('footer.rights')}</p>
-          {/* Credit ảnh library (76) — chờ ảnh thật thay placeholder để ghi nguồn. */}
-          <p>{t('footer.credit')}</p>
-          <p>{t('footer.draft')}</p>
         </div>
       </div>
     </footer>
