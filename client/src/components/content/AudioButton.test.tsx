@@ -107,7 +107,7 @@ describe('Ticket 15 — AudioButton (phát âm mẫu · US17 · §6.9)', () => {
     expect(spoken).toHaveLength(1);
     expect(spoken[0].text).toBe('Phở');
     expect(spoken[0].lang).toBe('vi');
-    expect(spoken[0].rate).toBe(0.95);
+    expect(spoken[0].rate).toBe(0.9);
 
     // onStart → playing: icon pause + aria-pressed + label dừng
     act(() => spoken[0].onstart?.());

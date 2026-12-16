@@ -1,8 +1,8 @@
 /**
  * Taxonomy tĩnh — "dải phân loại của spec" cho khu vực Nội dung chính (landing).
- * Nguồn: design §7.4 (Main Content — 3 danh mục + subgroup tabs) + schema items.category.
+ * Nguồn: design §7.4 + yêu cầu gộp Kiến trúc vào Văn hóa và Phong tục (2 nhóm lớn).
  *
- * - 3 danh mục theo thứ tự hiển thị: cuisine · culture · architecture.
+ * - 2 danh mục theo thứ tự hiển thị: cuisine · culture.
  * - Mỗi danh mục liệt kê ĐỦ nhóm con (kể cả nhóm CHƯA có dữ liệu — để client vẽ
  *   thẻ "Sắp cập nhật" theo US10 / R3-F4.
  * - `key` của subgroup TRÙNG `items.subgroup_key` trong DB (khớp để merge item preview).
@@ -29,17 +29,18 @@ const TAXONOMY = [
   },
   {
     key: 'culture',
-    label: mk('Văn hóa', 'Culture', '文化', '문화', '文化', 'Culture'),
+    label: mk(
+      'Văn hóa và Phong tục',
+      'Culture & Customs',
+      '文化与习俗',
+      '문화와 풍습',
+      '文化と習俗',
+      'Culture et coutumes',
+    ),
     subgroups: [
       { key: 'customs', label: mk('Phong tục', 'Customs', '习俗', '풍습', '習俗', 'Coutumes') },
       { key: 'traditional_festival', label: mk('Lễ hội', 'Festivals', '节日', '축제', '祭り', 'Fêtes') },
       { key: 'traditional_costume', label: mk('Trang phục', 'Traditional costume', '传统服饰', '전통 의상', '伝統衣装', 'Costume traditionnel') },
-    ],
-  },
-  {
-    key: 'architecture',
-    label: mk('Kiến trúc', 'Architecture', '建筑', '건축', '建築', 'Architecture'),
-    subgroups: [
       { key: 'traditional_building', label: mk('Công trình truyền thống', 'Traditional buildings', '传统建筑', '전통 건축', '伝統建築', 'Architecture traditionnelle') },
       { key: 'historical_site', label: mk('Di tích', 'Historic sites', '历史古迹', '유적지', '史跡', 'Sites historiques') },
     ],

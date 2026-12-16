@@ -7,7 +7,7 @@
     },
     nav: {
       cuisine: 'Cuisine',
-      culture: 'Culture',
+      culture: 'Culture & Customs',
       architecture: 'Architecture',
       search: 'Search dishes, customs, festivals…',
       login: 'Log in',

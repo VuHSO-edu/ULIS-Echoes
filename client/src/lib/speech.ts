@@ -25,6 +25,7 @@ export function speechSupported(): boolean {
 
 /** Chọn giọng đọc phù hợp nhất theo mã ngôn ngữ (ưu tiên vi-VN). */
 function pickVoice(synth: SpeechSynthesis, lang: string): SpeechSynthesisVoice | null {
+  if (typeof synth.getVoices !== 'function') return null;
   const voices = synth.getVoices();
   if (!voices.length) return null;
   const prefix = lang.toLowerCase().split('-')[0];

@@ -5,7 +5,7 @@ import { createTestApp } from './helpers.js';
 import { bootCatalog } from '../src/content/catalog.js';
 import { seedAll } from '../src/seed/seed.js';
 
-test('catalog: 3 danh mục đủ nhóm con theo dải phân loại spec (mặc định vi)', async () => {
+test('catalog: 2 danh mục đủ nhóm con theo dải phân loại (mặc định vi)', async () => {
   const { app, db } = createTestApp(bootCatalog);
   seedAll(db, { verbose: false });
 
@@ -15,16 +15,17 @@ test('catalog: 3 danh mục đủ nhóm con theo dải phân loại spec (mặc 
   assert.equal(res.body.data.locale, 'vi');
 
   const cats = res.body.data.categories;
-  assert.deepEqual(cats.map((c) => c.key), ['cuisine', 'culture', 'architecture']);
+  assert.deepEqual(cats.map((c) => c.key), ['cuisine', 'culture']);
 
-  // Ẩm thực: 2 nhóm · Văn hóa: 3 nhóm · Kiến trúc: 2 nhóm (design §7.4)
+  // Ẩm thực: 2 nhóm · Văn hóa và Phong tục (gộp Kiến trúc): 5 nhóm
   assert.deepEqual(cats[0].subgroups.map((s) => s.key), ['street_food', 'traditional_dish']);
   assert.deepEqual(cats[1].subgroups.map((s) => s.key), [
     'customs',
     'traditional_festival',
     'traditional_costume',
+    'traditional_building',
+    'historical_site',
   ]);
-  assert.deepEqual(cats[2].subgroups.map((s) => s.key), ['traditional_building', 'historical_site']);
   db.close();
 });
 
@@ -52,14 +53,12 @@ test('catalog: item preview chỉ ở nhóm có dữ liệu, nhóm trống đán
   assert.ok('image_url' in pho.items[0], 'preview phải có trường image_url (nullable placeholder)');
   assert.equal(pho.items[0].subgroup_label, 'Món truyền thống');
 
-  // Culture: customs + traditional_costume trống; traditional_festival có tet
+  // Culture: customs, traditional_costume, traditional_building trống; traditional_festival có tet, historical_site có van-mieu
   assert.equal(group('culture', 'customs').empty, true);
   assert.equal(group('culture', 'traditional_costume').empty, true);
+  assert.equal(group('culture', 'traditional_building').empty, true);
   assert.equal(group('culture', 'traditional_festival').items[0].slug, 'tet');
-
-  // Architecture: traditional_building trống; historical_site có van-mieu
-  assert.equal(group('architecture', 'traditional_building').empty, true);
-  assert.equal(group('architecture', 'historical_site').items[0].slug, 'van-mieu');
+  assert.equal(group('culture', 'historical_site').items[0].slug, 'van-mieu');
   db.close();
 });
 
@@ -73,13 +72,12 @@ test('catalog: nhãn theo locale (en) — danh mục, nhóm con, tên item đề
 
   const cats = res.body.data.categories;
   assert.equal(cats[0].label, 'Cuisine');
-  assert.equal(cats[1].label, 'Culture');
-  assert.equal(cats[2].label, 'Architecture');
+  assert.equal(cats[1].label, 'Culture & Customs');
 
   const culture = cats[1].subgroups;
   assert.equal(culture.find((s) => s.key === 'traditional_festival').label, 'Festivals');
 
-  const vanMieu = cats[2].subgroups.find((s) => s.key === 'historical_site').items[0];
+  const vanMieu = culture.find((s) => s.key === 'historical_site').items[0];
   assert.equal(vanMieu.name, 'Temple of Literature – Imperial Academy');
   db.close();
 });
@@ -106,7 +104,7 @@ test('catalog: locale sai → fallback mềm về vi (không crash, vẫn envelo
     assert.equal(res.status, 200, `locale ${bad} phải không crash`);
     assert.equal(res.body.ok, true, `locale ${bad} → vẫn ok:true`);
     assert.equal(res.body.data.locale, 'vi', `locale ${bad} → fallback vi`);
-    assert.equal(res.body.data.categories.length, 3);
+    assert.equal(res.body.data.categories.length, 2);
   }
   db.close();
 });
@@ -128,7 +126,7 @@ test('catalog: thiếu tham số locale → mặc định vi (mềm) và nhãn d
   const res = await request(app).get('/api/content/catalog?locale=');
   assert.equal(res.status, 200);
   assert.equal(res.body.data.locale, 'vi');
-  assert.deepEqual(res.body.data.categories.map((c) => c.label), ['Ẩm thực', 'Văn hóa', 'Kiến trúc']);
+  assert.deepEqual(res.body.data.categories.map((c) => c.label), ['Ẩm thực', 'Văn hóa và Phong tục']);
   db.close();
 });
 

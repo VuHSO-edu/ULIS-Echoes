@@ -7,7 +7,7 @@
     },
     nav: {
       cuisine: 'Cuisine',
-      culture: 'Culture',
+      culture: 'Culture et coutumes',
       architecture: 'Architecture',
       search: 'Rechercher plats, coutumes, fêtes…',
       login: 'Se connecter',

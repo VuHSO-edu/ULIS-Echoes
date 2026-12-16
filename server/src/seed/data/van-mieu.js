@@ -6,7 +6,7 @@
  */
 export const vanMieuItem = {
   slug: 'van-mieu',
-  category: 'architecture',
+  category: 'culture',
   subgroup_key: 'historical_site',
   subgroup_label_vi: 'Di tích lịch sử',
   tags: 'di tích lịch sử · trường đại học đầu tiên · bia tiến sĩ',

@@ -19,13 +19,13 @@ const html = read('index.html');
 
 /* -------- Canonical copy — spec khóa (vi = nguồn sự thật) -------- */
 const CANON = {
-  sloganShort: 'Tinh hoa ẩm thực & văn hóa Việt', // R6-F1 slogan ngắn bắt buộc
-  heroTitle: 'Tinh hoa Việt bằng sáu thứ tiếng', // F2-H1 doc-authored
+  sloganShort: 'Chuẩn thuật ngữ – Trọn hồn Việt',
+  heroTitle: 'Tinh hoa Việt đa ngôn ngữ',
   exploreCta: 'Khám phá ngay', // F5-primary duy nhất
   partnerCta: 'Đồng hành cùng dự án',
   trustChip: 'Nội dung do cộng đồng sinh viên ngôn ngữ biên soạn', // trung thực, không claim giảng viên
   introBảnA:
-    'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam trong 6 ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.',
+    'Khám phá kho từ vựng và thuyết minh văn hóa – ẩm thực Việt Nam đa ngôn ngữ. Tra đúng nghĩa, nghe chuẩn phát âm, tự tin dẫn tour và giao lưu quốc tế — từ Phở, Tết cho tới Văn Miếu, tất cả ở một nơi.',
 } as const;
 
 /** Vi.string('x.y.z') → chuỗi nguyên văn (không dùng i18n runtime, đọc file thô). */
@@ -77,20 +77,18 @@ describe('Ticket 30 — Copy khóa lock (verbatim · 1-nguồn)', () => {
     expect(noComment).not.toContain('cộng đồng sinh viên ngôn ngữ');
   });
 
-  it('index.html: title + og:title dùng slogan ngắn nguyên văn (bootstrap SEO)', () => {
+  it('index.html: title + og:title dùng tên thương hiệu nguyên văn (bootstrap SEO)', () => {
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
-    expect(title).toBe(`Sắc Việt: ${CANON.sloganShort}`);
+    expect(title).toBe('ULIS Echoes: Tinh hoa ẩm thực & văn hóa Việt');
     const ogTitle = html.match(/property="og:title" content="([^"]+)"/)?.[1] ?? '';
-    expect(ogTitle).toBe(`Sắc Việt: ${CANON.sloganShort}`);
+    expect(ogTitle).toBe('ULIS Echoes: Tinh hoa ẩm thực & văn hóa Việt');
   });
 
-  it('slogan ngắn đã BỎ khỏi Header (theo yêu cầu client) — không hardcode', () => {
-    // Header giờ chỉ hiện wordmark; không được tiêu thụ sloganShort hay để chuỗi
-    // tiếng Việt lọt vào JSX (1-nguồn — R6-F1 deviation do client chỉ đạo).
+  it('slogan ngắn hiện trong Header qua key app.sloganShort (không hardcode)', () => {
     const header = read('src/components/layout/Header.tsx');
     const noComment = header.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-    expect(noComment).not.toContain('sloganShort');
-    expect(noComment).not.toContain('Tinh hoa ẩm thực');
+    expect(noComment).toContain("t('app.sloganShort')");
+    expect(noComment).not.toContain('Chuẩn thuật ngữ');
   });
 
   it('404 copy (US69): title/body/home nguyên văn 6 locale', () => {

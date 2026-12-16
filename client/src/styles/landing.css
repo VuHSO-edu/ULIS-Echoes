@@ -111,7 +111,7 @@
   place-content: end start;
   padding: var(--space-lg);
   background-color: var(--surface-well);
-  color: #ffffff;
+  color: var(--hero-overlay-ink);
   opacity: 1;
   transition: opacity var(--dur-long) var(--ease-in-out);
 }
@@ -128,13 +128,13 @@
   display: grid;
   gap: var(--space-2xs);
   text-align: left;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  text-shadow: var(--hero-text-shadow);
 }
 .hero-carousel__slide::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+  background: linear-gradient(to top, var(--hero-scrim-strong) 0%, var(--hero-scrim-soft) 55%, transparent 100%);
   pointer-events: none;
 }
 /* Ẩn slide không active CHỈ khi JS chạy (check 62 — content hiện khi script chết,
@@ -155,7 +155,7 @@
 .hero-carousel__ipa {
   font-family: var(--font-ipa);
   font-size: var(--text-lead);
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--hero-overlay-ink-soft);
 }
 .hero-carousel__caption {
   color: var(--text-muted);

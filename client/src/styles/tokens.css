@@ -307,4 +307,11 @@
   /* Footer */
   --footer-bg: var(--surface-raised);
   --footer-rule: var(--border-rule);
+
+  /* Hero carousel overlay */
+  --hero-overlay-ink: #FFFDFA;
+  --hero-overlay-ink-soft: oklch(0.985 0.008 75 / 0.9);
+  --hero-scrim-strong: oklch(0.145 0.012 55 / 0.68);
+  --hero-scrim-soft: oklch(0.145 0.012 55 / 0.15);
+  --hero-text-shadow: 0 2px 12px oklch(0.145 0.012 55 / 0.65);
 }

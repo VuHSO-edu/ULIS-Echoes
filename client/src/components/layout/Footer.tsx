@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LotusLogo } from '../Logo';
+import { Icon } from '../icons';
 
 /**
  * Footer — mast (design §6.6 · ticket 28). Wordmark lớn trên, 3 khối link +
@@ -44,19 +45,19 @@ export function Footer() {
             <h3>{t('footer.contact')}</h3>
             <ul className="site-footer__contact-list">
               <li>
-                <span aria-hidden="true">📍</span>
+                <Icon name="map-pin" size={16} className="site-footer__contact-icon" />
                 <span>Số 2, Phạm Văn Đồng, Cầu Giấy, Hà Nội.</span>
               </li>
               <li>
-                <span aria-hidden="true">👤</span>
+                <Icon name="user" size={16} className="site-footer__contact-icon" />
                 <span>Nghiêm Đức Anh (Leader).</span>
               </li>
               <li>
-                <span aria-hidden="true">✉️</span>
+                <Icon name="mail" size={16} className="site-footer__contact-icon" />
                 <a href="mailto:ducsanh06@gmail.com">ducsanh06@gmail.com</a>
               </li>
               <li>
-                <span aria-hidden="true">📱</span>
+                <Icon name="phone" size={16} className="site-footer__contact-icon" />
                 <a href="tel:0981925506">0981925506</a>
               </li>
             </ul>

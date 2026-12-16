@@ -6,8 +6,7 @@ import { ComingSoonCard } from './ComingSoonCard';
 /** Tên gốc EN nhỏ cạnh H3 danh mục (§7.4 — label taxonomial, không phải eyebrow). */
 const EN_ORIGINAL: Record<string, string> = {
   cuisine: 'Cuisine',
-  culture: 'Culture',
-  architecture: 'Architecture',
+  culture: 'Culture & Customs',
 };
 
 interface CategoryBlockProps {

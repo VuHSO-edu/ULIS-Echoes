@@ -7,7 +7,7 @@
     },
     nav: {
       cuisine: '요리',
-      culture: '문화',
+      culture: '문화와 풍습',
       architecture: '건축',
       search: '음식, 풍습, 축제 검색…',
       login: '로그인',

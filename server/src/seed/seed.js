@@ -51,6 +51,8 @@ function seedItems(db) {
       item.image_url,
       item.sort_order,
     );
+    // Đảm bảo item cũ đã seed trước đó (ví dụ van-mieu từng ở architecture) được đồng bộ category mới.
+    run(db, 'UPDATE items SET category = ? WHERE slug = ? AND category != ?', item.category, item.slug, item.category);
     const itemId = get(db, 'SELECT id FROM items WHERE slug = ?', item.slug).id;
 
     for (const locale of LOCALES) {

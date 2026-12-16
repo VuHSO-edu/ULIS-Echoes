@@ -31,7 +31,11 @@ export type IconName =
   | 'trash'
   | 'edit'
   | 'back'
-  | 'rotate';
+  | 'rotate'
+  | 'map-pin'
+  | 'user'
+  | 'mail'
+  | 'phone';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   search: (
@@ -131,6 +135,30 @@ const PATHS: Record<IconName, React.ReactNode> = {
   rotate: (
     <>
       <path d="M20 8V4l-1.5 1.5A8 8 0 0 0 4.7 8M4 16v4l1.5-1.5A8 8 0 0 0 19.3 16" />
+    </>
+  ),
+  'map-pin': (
+    <>
+      <path d="M12 21s-6-5.2-6-10.5a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2.25" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 19.5c.8-3.2 3.5-5 7-5s6.2 1.8 7 5" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4.5 7 7.5 5.5L19.5 7" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="7" y="2.5" width="10" height="19" rx="2" />
+      <path d="M11 18.5h2" />
     </>
   ),
 };

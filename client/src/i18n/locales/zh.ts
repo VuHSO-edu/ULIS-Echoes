@@ -7,7 +7,7 @@
     },
     nav: {
       cuisine: '美食',
-      culture: '文化',
+      culture: '文化与习俗',
       architecture: '建筑',
       search: '搜索美食、习俗、节日…',
       login: '登录',

@@ -110,7 +110,7 @@ describe('Ticket 26 — FAQ (§7.8c)', () => {
     // Câu 1 mở sẵn (default), 5 câu còn lại đóng.
     expect(toggles[0]).toHaveAttribute('aria-expanded', 'true');
     toggles.slice(1).forEach((b) => expect(b).toHaveAttribute('aria-expanded', 'false'));
-    expect(screen.getByText('Bản dịch trên Sắc Việt có chuẩn không?')).toBeInTheDocument();
+    expect(screen.getByText('Bản dịch trên ULIS Echoes có chuẩn không?')).toBeInTheDocument();
 
     // Bấm câu 2 → câu 2 mở, câu 1 đóng (aria-hidden + is-open).
     fireEvent.click(toggles[1]);

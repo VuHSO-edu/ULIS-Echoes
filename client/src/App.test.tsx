@@ -98,11 +98,10 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
   it('trang chủ render: wordmark (không slogan cạnh logo) + footer', async () => {
     renderApp('/');
 
-    // Wordmark hiện qua header; slogan ngắn đã BỎ cạnh logo theo yêu cầu client
-    // (deviation R6-F1/US65). Assert vắng mặt để khóa hành vi hiện tại.
+    // Wordmark + slogan ngắn hiện qua header theo yêu cầu mới.
     const header = within(screen.getByTestId('header'));
-    expect(header.getByText('Sắc Việt')).toBeInTheDocument();
-    expect(header.queryByText('Tinh hoa ẩm thực & văn hóa Việt')).not.toBeInTheDocument();
+    expect(header.getByText('ULIS Echoes')).toBeInTheDocument();
+    expect(header.getByText('Chuẩn thuật ngữ – Trọn hồn Việt')).toBeInTheDocument();
 
     // Header + Footer đều hiện qua Layout
     expect(screen.getByTestId('header')).toBeInTheDocument();
@@ -227,7 +226,7 @@ describe('Ticket 04 — skeleton frontend (Sắc Việt)', () => {
     // CheckLIST ticket 04 mục 4: title · meta description · OG · favicon hiện diện.
     const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
 
-    expect(html).toMatch(/<title>Sắc Việt: Tinh hoa ẩm thực & văn hóa Việt<\/title>/);
+    expect(html).toMatch(/<title>ULIS Echoes: Tinh hoa ẩm thực & văn hóa Việt<\/title>/);
     expect(html).toMatch(/name="description"/);
     expect(html).toMatch(/property="og:title"/);
     expect(html).toMatch(/property="og:image"/);

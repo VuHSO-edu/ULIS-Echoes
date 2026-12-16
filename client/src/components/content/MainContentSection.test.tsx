@@ -40,17 +40,11 @@ const viCatalog: CatalogData = {
     },
     {
       key: 'culture',
-      label: 'Văn hóa',
+      label: 'Văn hóa và Phong tục',
       subgroups: [
         { key: 'customs', label: 'Phong tục', empty: true, items: [] },
         { key: 'traditional_festival', label: 'Lễ hội', empty: false, items: [makeItem('tet', 'Tết Nguyên Đán', 'Lễ hội truyền thống')] },
         { key: 'traditional_costume', label: 'Trang phục', empty: true, items: [] },
-      ],
-    },
-    {
-      key: 'architecture',
-      label: 'Kiến trúc',
-      subgroups: [
         { key: 'traditional_building', label: 'Công trình truyền thống', empty: true, items: [] },
         { key: 'historical_site', label: 'Di tích', empty: false, items: [makeItem('van-mieu', 'Văn Miếu Quốc Tử Giám', 'Di tích lịch sử')] },
       ],
@@ -72,17 +66,11 @@ const enCatalog: CatalogData = {
     },
     {
       key: 'culture',
-      label: 'Culture',
+      label: 'Culture & Customs',
       subgroups: [
         { key: 'customs', label: 'Customs', empty: true, items: [] },
         { key: 'traditional_festival', label: 'Festivals', empty: false, items: [makeItem('tet', 'Lunar New Year', 'Traditional festivals')] },
         { key: 'traditional_costume', label: 'Traditional costume', empty: true, items: [] },
-      ],
-    },
-    {
-      key: 'architecture',
-      label: 'Architecture',
-      subgroups: [
         { key: 'traditional_building', label: 'Traditional buildings', empty: true, items: [] },
         { key: 'historical_site', label: 'Historic sites', empty: false, items: [makeItem('van-mieu', 'Temple of Literature and Imperial Academy', 'Historic sites')] },
       ],
@@ -106,16 +94,16 @@ describe('Ticket 06 — Main Content (landing)', () => {
     fetchMock.mockImplementation(async (locale?: string) => (locale === 'en' ? enCatalog : viCatalog));
   });
 
-  it('hiện đủ 3 danh mục + subgroup tabs + 3 item preview + 3 thẻ "Sắp cập nhật" gộp (vi)', async () => {
+  it('hiện đủ 2 danh mục + subgroup tabs + 3 item preview (vi)', async () => {
     renderSection();
     const section = await screen.findByTestId('content-section');
 
-    // 3 danh mục — heading H3 trong từng khối
+    // 2 danh mục — heading H3 trong từng khối (Kiến trúc gộp vào Văn hóa và Phong tục)
     expect(within(section).getByRole('region', { name: /Ẩm thực/ })).toBeInTheDocument();
-    expect(within(section).getByRole('region', { name: /Văn hóa/ })).toBeInTheDocument();
-    expect(within(section).getByRole('region', { name: /Kiến trúc/ })).toBeInTheDocument();
+    expect(within(section).getByRole('region', { name: /Văn hóa và Phong tục/ })).toBeInTheDocument();
+    expect(within(section).queryByRole('region', { name: /Kiến trúc/ })).not.toBeInTheDocument();
 
-    // subgroup tabs: 2 + 3 + 2 = 7 (đủ dải phân loại spec)
+    // subgroup tabs: 2 + 5 = 7 (đủ dải phân loại spec)
     expect(within(section).getAllByRole('tab')).toHaveLength(7);
 
     // 3 item preview (US11)

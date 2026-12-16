@@ -7,7 +7,7 @@
     },
     nav: {
       cuisine: '料理',
-      culture: '文化',
+      culture: '文化と習俗',
       architecture: '建築',
       search: '料理、風習、祭りを検索…',
       login: 'ログイン',

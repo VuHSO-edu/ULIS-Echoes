@@ -360,6 +360,11 @@
   font-size: var(--text-sm);
   color: var(--text-primary);
 }
+.site-footer__contact-icon {
+  flex-shrink: 0;
+  margin-top: var(--space-3xs);
+  color: var(--text-muted);
+}
 .site-footer__socials {
   display: flex;
   flex-wrap: wrap;
@@ -369,7 +374,7 @@
 .site-footer__social-btn {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: var(--space-2xs) var(--space-sm);
   border-radius: 999px;
   border: 1px solid var(--footer-rule);
   font-size: var(--text-xs);
