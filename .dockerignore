@@ -6,8 +6,13 @@ node_modules
 .hallmark
 .impeccable
 .openidea
+.vite
 docs
 client/dist
 client/src/**/*.test.*
+server/data
 server/test
+*.log
 *.md
+**/.env
+**/.env.*
